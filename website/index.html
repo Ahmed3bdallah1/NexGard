@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Architecture Overview — Flutter Docs</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <h1>Flutter Architecture</h1>
+        <p>Developer documentation</p>
+      </div>
+      <nav>
+        <div class="nav-group">Overview</div>
+        <a href="index.html" class="active">Architecture</a>
+        <a href="cursor-rules.html">Cursor Rules</a>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <div class="hero">
+        <h1>Application Architecture</h1>
+        <p>
+          A Flutter mobile application built with clean architecture, feature-based
+          modules, Riverpod state management, and consistent UI conventions.
+        </p>
+      </div>
+
+      <section id="overview">
+        <h2>Overview</h2>
+        <p>
+          The codebase is organized as a <strong>feature-first</strong> Flutter project.
+          Each feature owns its data, domain, and presentation layers. Shared concerns
+          (networking, theming, localization, DI) live outside features in
+          <code>lib/core</code>, <code>lib/config</code>, and <code>lib/ui</code>.
+        </p>
+        <div class="diagram">
+          <div class="flow">
+            <span>Presentation</span>
+            <span class="arrow">→</span>
+            <span>Domain (Use Cases)</span>
+            <span class="arrow">→</span>
+            <span>Data (Repositories)</span>
+            <span class="arrow">→</span>
+            <span>API / Local Storage</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="lib-structure">
+        <h2>Top-level <code>lib/</code> structure</h2>
+        <div class="tree">lib/
+├── config/              # App-wide config (colors, fonts, API paths, translations)
+├── core/                # Services, errors, enums, use-case base classes
+│   ├── errors/
+│   ├── enum/
+│   ├── service/         # Auth, theme, localization, API (Dio), local storage
+│   └── use_cases/
+├── features/            # Feature modules (see below)
+├── helper/              # Small utilities (riverpod extensions, validators)
+├── models/              # Cross-feature models (e.g. user)
+├── ui/                  # Shared widgets and UI helpers
+│   └── shared_widgets/
+├── gen/                 # Generated assets (flutter_gen)
+├── setup_services.dart  # get_it dependency injection registration
+└── main.dart            # App entry point</div>
+      </section>
+
+      <section id="feature-structure">
+        <h2>Feature module structure</h2>
+        <p>Every feature follows the same folder layout:</p>
+        <div class="tree">lib/features/&lt;feature_name&gt;/
+├── data/
+│   ├── data_source/       # API / local data access
+│   ├── repositories/      # Repository implementations (*_repo_impl.dart)
+│   └── models/            # DTOs with fromJson / toJson
+├── domain/
+│   ├── entities/          # Domain entities
+│   ├── repositories/      # Abstract repository contracts
+│   └── use_cases/         # Business logic (UseCaseParam / UseCaseNoParam)
+└── presentation/
+    ├── view/              # Screens (*_screen.dart, *_view.dart)
+    │   └── widgets/       # Feature-specific UI components
+    ├── managers/          # Riverpod providers + action mixins
+    └── utils/             # Display formatters, tab labels (optional)</div>
+
+        <h3>Layer responsibilities</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Layer</th>
+                <th>Contains</th>
+                <th>Depends on</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>data</strong></td>
+                <td>Data sources, repo implementations, DTO models</td>
+                <td>core (API service), domain contracts</td>
+              </tr>
+              <tr>
+                <td><strong>domain</strong></td>
+                <td>Entities, repo interfaces, use cases</td>
+                <td>core (Failure, UseCase) — no Flutter</td>
+              </tr>
+              <tr>
+                <td><strong>presentation</strong></td>
+                <td>Screens, widgets, providers, action mixins</td>
+                <td>domain use cases via get_it / Riverpod</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="features">
+        <h2>Feature domains</h2>
+        <p>Features map to product areas. Each is self-contained under <code>lib/features/</code>:</p>
+        <div class="card-grid">
+          <div class="card">
+            <h4>auth</h4>
+            <p>Login, registration, OTP, post-register onboarding flow.</p>
+          </div>
+          <div class="card">
+            <h4>root</h4>
+            <p>Main shell: bottom navigation, tab switching, shared header.</p>
+          </div>
+          <div class="card">
+            <h4>home</h4>
+            <p>Home dashboard, banners, quick actions, services entry.</p>
+          </div>
+          <div class="card">
+            <h4>home_services</h4>
+            <p>Home visit service booking and management.</p>
+          </div>
+          <div class="card">
+            <h4>appointments</h4>
+            <p>Clinic bookings, details, payment, cancellation, reschedule.</p>
+          </div>
+          <div class="card">
+            <h4>doctors</h4>
+            <p>Doctor listings, profiles, availability, booking entry.</p>
+          </div>
+          <div class="card">
+            <h4>specializations</h4>
+            <p>Medical specialty catalog and search.</p>
+          </div>
+          <div class="card">
+            <h4>family_members</h4>
+            <p>Family member CRUD for dependent bookings.</p>
+          </div>
+          <div class="card">
+            <h4>profile</h4>
+            <p>User profile hub and personal info editing.</p>
+          </div>
+          <div class="card">
+            <h4>medical_profile</h4>
+            <p>Chronic conditions, medications, medical file uploads.</p>
+          </div>
+          <div class="card">
+            <h4>medical_catalog</h4>
+            <p>Shared catalog picker (diseases, meds, allergies).</p>
+          </div>
+          <div class="card">
+            <h4>insurances</h4>
+            <p>Insurance add/view, gate screen, PDF/image attachments.</p>
+          </div>
+          <div class="card">
+            <h4>my_records</h4>
+            <p>Reports, prescriptions, X-rays list and detail views.</p>
+          </div>
+          <div class="card">
+            <h4>notifications</h4>
+            <p>In-app notification list and read state.</p>
+          </div>
+          <div class="card">
+            <h4>settings</h4>
+            <p>Language, theme, logout, account deletion.</p>
+          </div>
+          <div class="card">
+            <h4>splash / onboarding / verify</h4>
+            <p>App launch, first-run, and verification flows.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="presentation-patterns">
+        <h2>Presentation patterns</h2>
+
+        <h3>State management — Riverpod</h3>
+        <ul>
+          <li><code>FutureProvider</code> / <code>FutureProvider.autoDispose</code> for async data fetching.</li>
+          <li><code>StateProvider</code> for simple UI state (tabs, search query).</li>
+          <li>Providers live in <code>presentation/managers/*_provider.dart</code>.</li>
+          <li>Use <code>customWhen</code> (from <code>helper/riverpod.dart</code>) for loading/error/data UI.</li>
+        </ul>
+
+        <h3>Screen action mixins</h3>
+        <p>
+          Screens with many actions (navigation, sheets, form submit, provider invalidation)
+          extract logic into <code>*_actions_mixin.dart</code> under <code>presentation/managers/</code>.
+          The screen widget stays layout-only; the mixin owns flow orchestration.
+        </p>
+
+        <h3>Shared UI components</h3>
+        <p>Reusable widgets live in <code>lib/ui/shared_widgets/</code>:</p>
+        <p>
+          <span class="badge">CustomFilledButton</span>
+          <span class="badge">CustomOutlinedButton</span>
+          <span class="badge">CustomTextField</span>
+          <span class="badge">LoadingWidget</span>
+          <span class="badge">ShimmerEffect</span>
+          <span class="badge">ImageOrSvg</span>
+          <span class="badge">CustomErrorWidget</span>
+        </p>
+      </section>
+
+      <section id="data-flow">
+        <h2>Data flow example</h2>
+        <pre><code>Screen (ConsumerWidget)
+  └─ ref.watch(someProvider)
+       └─ FutureProvider → getIt&lt;FetchXUseCase&gt;().call()
+            └─ XRepoImpl → XDataSource → ApiService (Dio)
+                 └─ Either&lt;Failure, T&gt; → fold or throw in provider</code></pre>
+        <p>
+          Errors from the API are mapped to <code>Failure</code> in repository implementations.
+          Providers typically <code>throw</code> failures so <code>customWhen</code> shows retry UI.
+        </p>
+      </section>
+
+      <section id="config">
+        <h2>Configuration &amp; i18n</h2>
+        <ul>
+          <li><code>lib/config/api_path.dart</code> — all API endpoint paths.</li>
+          <li><code>lib/config/app_translation.dart</code> — EN/AR string maps for GetX <code>.tr</code>.</li>
+          <li><code>lib/config/app_font.dart</code> — typography tokens (<code>AppFont</code>).</li>
+          <li><code>lib/config/app_color.dart</code> — color palette.</li>
+          <li><code>lib/setup_services.dart</code> — registers all DI singletons with get_it.</li>
+        </ul>
+      </section>
+
+      <section id="conventions">
+        <h2>Key conventions (summary)</h2>
+        <ul>
+          <li>No <code>ScreenUtil</code> — use <code>Gap</code>, <code>Expanded</code>, fixed padding.</li>
+          <li>No static <code>Directionality</code> on screens — locale drives RTL/LTR.</li>
+          <li>All user strings via <code>.tr</code> with keys in <code>app_translation.dart</code>.</li>
+          <li><code>AppFont</code> for text; <code>withAlpha</code> for color opacity.</li>
+          <li><code>FormGroup</code> (reactive_forms) for multi-field forms.</li>
+          <li><code>ValueNotifier</code> + <code>ValueListenableBuilder</code> for local UI state.</li>
+          <li>Sliver-only children inside <code>CustomScrollView.slivers</code>.</li>
+        </ul>
+        <p>
+          Full rules for AI-assisted development:
+          <a href="cursor-rules.html">Cursor Rules documentation →</a>
+        </p>
+      </section>
+
+      <footer>
+        <p>Internal developer documentation. Open <code>index.html</code> in a browser or serve the <code>website/</code> folder locally.</p>
+      </footer>
+    </main>
+  </div>
+  <script src="js/main.js"></script>
+</body>
+</html>

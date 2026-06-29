@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cursor Rules — Flutter Docs</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <h1>Flutter Architecture</h1>
+        <p>Developer documentation</p>
+      </div>
+      <nav>
+        <div class="nav-group">Overview</div>
+        <a href="index.html">Architecture</a>
+        <a href="cursor-rules.html" class="active">Cursor Rules</a>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <div class="hero">
+        <h1>Cursor Rules</h1>
+        <p>
+          How to install and use the project rules file so Cursor AI follows
+          your architecture and coding conventions automatically.
+        </p>
+      </div>
+
+      <section id="what-are-cursor-rules">
+        <h2>What are Cursor Rules?</h2>
+        <p>
+          Cursor Rules are instruction files (typically <code>.mdc</code> format) that tell
+          the AI assistant how to write code for your project. When placed in the correct
+          folder, they are injected into every AI conversation so generated code matches
+          your structure, naming, and UI patterns.
+        </p>
+        <div class="alert alert-info">
+          Rules with <code>alwaysApply: true</code> in the frontmatter are included in
+          <strong>every</strong> agent request — ideal for architecture and style guides.
+        </div>
+      </section>
+
+      <section id="download">
+        <h2>Download the rules file</h2>
+        <p>
+          The generic project rules file is bundled in this documentation site.
+          Download it and place it in your repository as described below.
+        </p>
+
+        <div class="download-box">
+          <h3>project-instructions.mdc</h3>
+          <p style="color: var(--text-muted); margin: 8px 0 0;">
+            Architecture, UI conventions, feature structure, i18n, forms, and screen patterns.
+          </p>
+          <a href="rules/project-instructions.mdc" download="project-instructions.mdc" class="btn">
+            Download .mdc file
+          </a>
+        </div>
+      </section>
+
+      <section id="where-to-put">
+        <h2>Where to put the file</h2>
+        <p>
+          Cursor reads rules from the <code>.cursor/rules/</code> directory at the
+          <strong>root of your repository</strong> (same level as <code>pubspec.yaml</code>).
+        </p>
+
+        <div class="tree">your-project/
+├── .cursor/
+│   └── rules/
+│       └── project-instructions.mdc   ← place the file here
+├── lib/
+├── pubspec.yaml
+└── ...</div>
+
+        <h3>Installation steps</h3>
+        <ol class="steps">
+          <li>
+            <strong>Create the folder</strong> if it does not exist:
+            <pre><code>mkdir -p .cursor/rules</code></pre>
+            On Windows (PowerShell):
+            <pre><code>New-Item -ItemType Directory -Force -Path .cursor\rules</code></pre>
+          </li>
+          <li>
+            <strong>Copy or download</strong> <code>project-instructions.mdc</code> into
+            <code>.cursor/rules/</code>. You can rename it (e.g.
+            <code>my-project-instructions.mdc</code>) — the filename is arbitrary;
+            Cursor loads all <code>.mdc</code> files in that folder.
+          </li>
+          <li>
+            <strong>Keep the frontmatter</strong> at the top of the file:
+            <pre><code>---
+alwaysApply: true
+---</code></pre>
+            This ensures rules apply to every AI session without manually @-mentioning the file.
+          </li>
+          <li>
+            <strong>Restart or open a new chat</strong> in Cursor so the rules are picked up.
+            You do not need to add anything to <code>pubspec.yaml</code> — rules are IDE-only.
+          </li>
+          <li>
+            <strong>Customize</strong> the file for your team: add feature-specific notes,
+            API conventions, or design tokens. Commit <code>.cursor/rules/</code> to git
+            so all developers share the same AI context.
+          </li>
+        </ol>
+      </section>
+
+      <section id="mdc-format">
+        <h2>.mdc file format</h2>
+        <p>
+          <code>.mdc</code> files are Markdown with optional YAML frontmatter:
+        </p>
+        <pre><code>---
+alwaysApply: true          # Include in every request
+# OR
+description: "Use when working on auth screens"
+globs: lib/features/auth/**  # Auto-attach when editing matching files
+---
+
+# Your rules content (Markdown)
+
+## Section title
+- Bullet point instructions
+- Code conventions...</code></pre>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Frontmatter key</th>
+                <th>Purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>alwaysApply: true</code></td>
+                <td>Rules always included (recommended for global architecture guide)</td>
+              </tr>
+              <tr>
+                <td><code>description</code></td>
+                <td>Helps the agent decide when to apply optional rules</td>
+              </tr>
+              <tr>
+                <td><code>globs</code></td>
+                <td>Auto-attach when files matching the pattern are in context</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="rules-summary">
+        <h2>What the rules file covers</h2>
+        <div class="card-grid">
+          <div class="card">
+            <h4>Feature structure</h4>
+            <p>data / domain / presentation folder layout and naming.</p>
+          </div>
+          <div class="card">
+            <h4>UI components</h4>
+            <p>CustomFilledButton, LoadingWidget, ImageOrSvg, AppFont, etc.</p>
+          </div>
+          <div class="card">
+            <h4>Layout</h4>
+            <p>No ScreenUtil, Gap/Expanded, no static Directionality.</p>
+          </div>
+          <div class="card">
+            <h4>State</h4>
+            <p>Riverpod customWhen, ValueNotifier, action mixins.</p>
+          </div>
+          <div class="card">
+            <h4>Forms &amp; i18n</h4>
+            <p>FormGroup, app_translation.dart, .tr / .trParams.</p>
+          </div>
+          <div class="card">
+            <h4>Scroll views</h4>
+            <p>CustomScrollView sliver rules, horizontal SingleChildScrollView.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="multiple-rules">
+        <h2>Multiple rule files</h2>
+        <p>
+          You can split rules into several <code>.mdc</code> files in the same folder:
+        </p>
+        <div class="tree">.cursor/rules/
+├── project-instructions.mdc    # alwaysApply: true (global)
+├── api-conventions.mdc         # globs: lib/**/data/**
+└── ui-patterns.mdc             # globs: lib/**/presentation/**</div>
+        <p>
+          Prefer one comprehensive <code>alwaysApply</code> file for core conventions,
+          and optional scoped files for specialized areas.
+        </p>
+      </section>
+
+      <section id="verify">
+        <h2>Verify rules are working</h2>
+        <ul>
+          <li>Open Cursor → <strong>Settings → Rules</strong> (or check Project Rules in chat).</li>
+          <li>Confirm your file appears under project rules.</li>
+          <li>Ask the agent to create a new feature screen — output should use mixins, AppFont, .tr, and the feature folder structure.</li>
+        </ul>
+      </section>
+
+      <section id="related">
+        <h2>Related documentation</h2>
+        <p>
+          <a href="index.html">← Architecture overview</a> — full app structure, feature list, and data flow.
+        </p>
+      </section>
+
+      <footer>
+        <p>
+          Rules file path in this repo:
+          <code>website/rules/project-instructions.mdc</code>
+          → copy to <code>.cursor/rules/</code> in your Flutter project root.
+        </p>
+      </footer>
+    </main>
+  </div>
+  <script src="js/main.js"></script>
+</body>
+</html>

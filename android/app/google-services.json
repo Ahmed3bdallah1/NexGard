@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "417883565595",
+    "project_id": "PetsZone-project-1",
+    "storage_bucket": "PetsZone-project-1.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:417883565595:android:c3467739ed0a91a08ed2be",
+        "android_client_info": {
+          "package_name": "com.qeema.PetsZone"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAbyVAS27dJv6ahQXC5uhmCKlmxcjAS3Ts"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
