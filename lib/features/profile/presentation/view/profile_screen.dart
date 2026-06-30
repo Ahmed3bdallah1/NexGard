@@ -16,7 +16,6 @@ class ProfileScreen extends ConsumerStatefulWidget {
 
 class _ProfileScreenState extends ConsumerState<ProfileScreen>
     with ProfileScreenActionsMixin<ProfileScreen> {
-  static const _pageBg = Color(0xFFF5F6F8);
   static const _navReserve = 88.0;
 
   @override
@@ -24,9 +23,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen>
     final user = ref.watch(userProvider);
     final bottomInset = MediaQuery.paddingOf(context).bottom;
 
-    return ColoredBox(
-      color: _pageBg,
-      child: CustomScrollView(
+    return CustomScrollView(
         slivers: [
           SliverToBoxAdapter(
             child: ProfileHeader(
@@ -55,7 +52,6 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen>
             ),
           ),
         ],
-      ),
     );
   }
 }

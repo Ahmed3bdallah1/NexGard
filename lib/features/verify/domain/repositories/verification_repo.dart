@@ -9,8 +9,10 @@ abstract class VerificationRepo {
 
   String get sendTo;
 
-  /// When non-null, verify uses POST auth/verify-otp with userId + code (post-register flow).
-  String? get userId => null;
+  /// Email or phone used with POST auth/verify-otp and auth/resend-otp.
+  String? get identifier => sendTo;
+
+  String? get userId => identifier;
 
   Future<Either<Failure, bool>> verify(String code, {String? emailOrPhone});
 

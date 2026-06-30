@@ -10,7 +10,7 @@ class SettingsMenuTile extends StatelessWidget {
     required this.subtitle,
     required this.onTap,
     this.iconBackgroundColor = const Color(0xFFE8F5F0),
-    this.iconColor = const Color(0xFF3C9070),
+    this.iconColor = AppColor.primary,
     this.titleColor = const Color(0xFF212121),
   });
 

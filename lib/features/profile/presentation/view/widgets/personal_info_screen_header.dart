@@ -6,40 +6,45 @@ class PersonalInfoScreenHeader extends StatelessWidget {
   const PersonalInfoScreenHeader({
     super.key,
     required this.onBack,
-    this.backgroundColor = const Color(0xFFD0ECE3),
   });
 
   final VoidCallback onBack;
-  final Color backgroundColor;
 
   @override
   Widget build(BuildContext context) {
-    final topPad = MediaQuery.paddingOf(context).top;
-
-    return Container(
-      width: double.infinity,
-      padding: EdgeInsets.fromLTRB(8, topPad + 8, 16, 16),
-      decoration: BoxDecoration(
-        color: backgroundColor,
-        borderRadius: const BorderRadius.vertical(
-          bottom: Radius.circular(20),
-        ),
-      ),
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(4, 8, 4, 0),
       child: Row(
         children: [
-          IconButton(
-            onPressed: onBack,
-            icon: const Icon(Icons.arrow_back_ios_new_rounded),
-            color: const Color(0xFF212121),
+          Material(
+            color: Colors.transparent,
+            child: InkWell(
+              onTap: onBack,
+              borderRadius: BorderRadius.circular(24),
+              splashFactory: InkRipple.splashFactory,
+              splashColor: Colors.white.withAlpha(26),
+              highlightColor: Colors.white.withAlpha(13),
+              child: const Padding(
+                padding: EdgeInsets.all(8),
+                child: Icon(
+                  Icons.arrow_back_ios_new_rounded,
+                  color: Colors.white,
+                  size: 20,
+                ),
+              ),
+            ),
           ),
           Expanded(
             child: Text(
-              'Personal info'.tr,
+              'Personal information'.tr,
               textAlign: TextAlign.center,
-              style: AppFont.font18W700Black,
+              style: AppFont.font16W600NearlyWhite.copyWith(
+                fontWeight: FontWeight.w700,
+                fontSize: 18,
+              ),
             ),
           ),
-          const SizedBox(width: 48),
+          const SizedBox(width: 36),
         ],
       ),
     );

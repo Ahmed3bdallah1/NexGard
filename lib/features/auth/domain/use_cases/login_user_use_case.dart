@@ -1,60 +1,54 @@
 import 'package:fpdart/fpdart.dart';
+import '../../../../../config/api_path.dart';
 import '../../../../../core/errors/failure.dart';
 import '../../../../../core/use_cases/use_case.dart';
 import '../../../../../models/user_model.dart';
 import '../repositories/auth_repo.dart';
 
-class RequestLoginOtpUseCase extends UseCaseParam<void, String> {
-  final AuthRepo authRepo;
-
-  RequestLoginOtpUseCase(this.authRepo);
-
-  @override
-  Future<Either<Failure, void>> call(String phone) {
-    return authRepo.requestLoginOtp(phone);
-  }
-}
-
-class VerifyLoginOtpUseCase
+class LoginUseCase
     extends UseCaseParam<UserAuthResponseModel, Map<String, String>> {
   final AuthRepo authRepo;
 
-  VerifyLoginOtpUseCase(this.authRepo);
+  LoginUseCase(this.authRepo);
 
   @override
   Future<Either<Failure, UserAuthResponseModel>> call(
       Map<String, String> param) {
-    return authRepo.verifyLoginOtp(
-      phone: param['phone']!,
-      code: param['code']!,
+    return authRepo.login(
+      email: param['email']!,
+      password: param['password']!,
     );
   }
 }
 
-class VerifyRegistrationOtpUseCase
+class VerifyOtpUseCase
     extends UseCaseParam<UserAuthResponseModel, Map<String, String>> {
   final AuthRepo authRepo;
 
-  VerifyRegistrationOtpUseCase(this.authRepo);
+  VerifyOtpUseCase(this.authRepo);
 
   @override
   Future<Either<Failure, UserAuthResponseModel>> call(
       Map<String, String> param) {
-    return authRepo.verifyRegistrationOtp(
-      userId: param['userId']!,
+    return authRepo.verifyOtp(
+      identifier: param['identifier']!,
       code: param['code']!,
+      purpose: param['purpose'] ?? AuthOtpPurpose.verifyAccount,
     );
   }
 }
 
-class ResendRegistrationOtpUseCase extends UseCaseParam<bool, String> {
+class ResendOtpUseCase extends UseCaseParam<bool, Map<String, String>> {
   final AuthRepo authRepo;
 
-  ResendRegistrationOtpUseCase(this.authRepo);
+  ResendOtpUseCase(this.authRepo);
 
   @override
-  Future<Either<Failure, bool>> call(String userId) {
-    return authRepo.resendRegistrationOtp(userId);
+  Future<Either<Failure, bool>> call(Map<String, String> param) {
+    return authRepo.resendOtp(
+      identifier: param['identifier']!,
+      purpose: param['purpose'] ?? AuthOtpPurpose.verifyAccount,
+    );
   }
 }
 

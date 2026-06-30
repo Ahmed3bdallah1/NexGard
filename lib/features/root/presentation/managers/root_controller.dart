@@ -28,7 +28,7 @@ class RootController extends StateNotifier<int> {
 
 enum RootTab {
   home,
-  bookings,
-  records,
-  profile,
+  pets,
+  rewards,
+  more,
 }

@@ -1,6 +1,8 @@
+import 'package:NexGard/core/service/auth_service.dart';
+import 'package:NexGard/features/auth/data/auth_city_options.dart';
 import 'package:NexGard/features/profile/presentation/managers/personal_info_screen_actions_mixin.dart';
 import 'package:NexGard/features/profile/presentation/view/widgets/personal_info_screen_header.dart';
-import 'package:NexGard/ui/shared_widgets/birth_date_picker_field.dart';
+import 'package:NexGard/features/profile/presentation/view/widgets/profile_avatar_picker.dart';
 import 'package:NexGard/ui/shared_widgets/custom_filled_button.dart';
 import 'package:NexGard/ui/shared_widgets/custom_text_field.dart';
 import 'package:flutter/material.dart';
@@ -18,8 +20,6 @@ class PersonalInfoScreen extends ConsumerStatefulWidget {
 
 class _PersonalInfoScreenState extends ConsumerState<PersonalInfoScreen>
     with PersonalInfoScreenActionsMixin<PersonalInfoScreen> {
-  static const _primary = Color(0xFF3C9070);
-
   late final FormGroup formGroup;
   final ValueNotifier<bool> _isSubmitting = ValueNotifier(false);
   bool _prefilled = false;
@@ -29,13 +29,11 @@ class _PersonalInfoScreenState extends ConsumerState<PersonalInfoScreen>
     super.initState();
     formGroup = FormGroup({
       'fullName': FormControl<String>(validators: [Validators.required]),
-      'identityNumber': FormControl<String>(validators: [Validators.required]),
-      'dateOfBirth': FormControl<String>(validators: [Validators.required]),
-      'gender': FormControl<String>(validators: [Validators.required]),
-      'city': FormControl<String>(),
-      'address': FormControl<String>(),
       'email': FormControl<String>(disabled: true),
       'phone': FormControl<String>(disabled: true),
+      'city': FormControl<String>(),
+      'facebookLink': FormControl<String>(),
+      'instagramLink': FormControl<String>(),
     });
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (_prefilled) return;
@@ -59,138 +57,131 @@ class _PersonalInfoScreenState extends ConsumerState<PersonalInfoScreen>
   @override
   Widget build(BuildContext context) {
     final bottomPad = MediaQuery.paddingOf(context).bottom;
+    final user = ref.watch(userProvider);
+    final profileImage = user?.profileImage ?? user?.avatarUrl;
+    final linkIcon = Icon(
+      Icons.link_rounded,
+      color: Colors.white.withAlpha(179),
+      size: 20,
+    );
 
     return Scaffold(
-      backgroundColor: Colors.white,
-      body: Column(
-        children: [
-          PersonalInfoScreenHeader(onBack: onBack),
-          Expanded(
-            child: ReactiveForm(
-              formGroup: formGroup,
-              child: Column(
-                children: [
-                  Expanded(
-                    child: SingleChildScrollView(
-                      padding: const EdgeInsets.all(20),
-                      child: Column(
-                        children: [
-                          CustomTextField(
-                            style: 2,
-                            labelText: 'Full name'.tr,
-                            hintText: 'Enter your full name'.tr,
-                            formControlName: 'fullName',
-                            radius: 14,
-                          ),
-                          const Gap(18),
-                          CustomTextField(
-                            style: 2,
-                            labelText: 'Identity number'.tr,
-                            hintText: 'Enter identity number'.tr,
-                            formControlName: 'identityNumber',
-                            radius: 14,
-                          ),
-                          const Gap(18),
-                          const BirthDatePickerField(
-                            formControlName: 'dateOfBirth',
-                          ),
-                          const Gap(18),
-                          ReactiveDropdownField<String>(
-                            formControlName: 'gender',
-                            decoration: InputDecoration(
-                              labelText: 'Gender'.tr,
-                              filled: true,
-                              fillColor: Colors.white,
-                              border: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(14),
-                                borderSide: const BorderSide(
-                                  color: Color(0xFFE2E8F0),
-                                ),
-                              ),
-                              enabledBorder: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(14),
-                                borderSide: const BorderSide(
-                                  color: Color(0xFFE2E8F0),
-                                ),
+      backgroundColor: Colors.transparent,
+      body: SafeArea(
+        child: Column(
+          children: [
+            PersonalInfoScreenHeader(onBack: onBack),
+            Expanded(
+              child: ReactiveForm(
+                formGroup: formGroup,
+                child: Column(
+                  children: [
+                    Expanded(
+                      child: SingleChildScrollView(
+                        padding: const EdgeInsets.fromLTRB(20, 24, 20, 0),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            Center(
+                              child: ProfileAvatarPicker(
+                                imageUrl: profileImage,
+                                onTap: onPickProfilePhoto,
                               ),
                             ),
-                            items: [
-                              DropdownMenuItem(
-                                value: 'MALE',
-                                child: Text('Male'.tr),
-                              ),
-                              DropdownMenuItem(
-                                value: 'FEMALE',
-                                child: Text('Female'.tr),
-                              ),
-                            ],
-                          ),
-                          const Gap(18),
-                          CustomTextField(
-                            style: 2,
-                            labelText: 'City'.tr,
-                            hintText: 'Optional'.tr,
-                            formControlName: 'city',
-                            radius: 14,
-                          ),
-                          const Gap(18),
-                          CustomTextField(
-                            style: 2,
-                            labelText: 'Address'.tr,
-                            hintText: 'Optional'.tr,
-                            formControlName: 'address',
-                            radius: 14,
-                          ),
-                          const Gap(18),
-                          CustomTextField(
-                            style: 2,
-                            labelText: 'Email'.tr,
-                            hintText: '',
-                            formControlName: 'email',
-                            inputType: TextInputType.emailAddress,
-                            radius: 14,
-                          ),
-                          const Gap(18),
-                          CustomTextField(
-                            style: 2,
-                            labelText: 'Phone number'.tr,
-                            hintText: '',
-                            formControlName: 'phone',
-                            inputType: TextInputType.phone,
-                            radius: 14,
-                          ),
-                        ],
+                            const Gap(28),
+                            CustomTextField(
+                              style: 3,
+                              labelText: 'Full Name'.tr,
+                              hintText: 'Enter your full name'.tr,
+                              formControlName: 'fullName',
+                              radius: 12,
+                            ),
+                            const Gap(18),
+                            CustomTextField(
+                              style: 3,
+                              labelText: 'Email'.tr,
+                              hintText: 'Enter your email'.tr,
+                              formControlName: 'email',
+                              inputType: TextInputType.emailAddress,
+                              radius: 12,
+                            ),
+                            const Gap(18),
+                            CustomTextField(
+                              style: 3,
+                              labelText: 'Phone Number'.tr,
+                              hintText: 'Enter your phone Number'.tr,
+                              formControlName: 'phone',
+                              inputType: TextInputType.phone,
+                              radius: 12,
+                            ),
+                            const Gap(18),
+                            CustomTextField<String>(
+                              style: 3,
+                              labelText: 'City'.tr,
+                              hintText: 'Choose your city'.tr,
+                              formControlName: 'city',
+                              type: TextFieldType.selectable,
+                              radius: 12,
+                              items: authCityOptions
+                                  .map(
+                                    (city) => DropdownMenuItem<String>(
+                                      value: city,
+                                      child: Text(city.tr),
+                                    ),
+                                  )
+                                  .toList(),
+                            ),
+                            const Gap(18),
+                            CustomTextField(
+                              style: 3,
+                              labelText: 'Facebook Link'.tr,
+                              hintText: 'Enter your facebook link'.tr,
+                              formControlName: 'facebookLink',
+                              inputType: TextInputType.url,
+                              iconButton: linkIcon,
+                              radius: 12,
+                            ),
+                            const Gap(18),
+                            CustomTextField(
+                              style: 3,
+                              labelText: 'Instagram Link'.tr,
+                              hintText: 'Enter your instagram link'.tr,
+                              formControlName: 'instagramLink',
+                              inputType: TextInputType.url,
+                              iconButton: linkIcon,
+                              radius: 12,
+                            ),
+                          ],
+                        ),
                       ),
                     ),
-                  ),
-                  Padding(
-                    padding: EdgeInsets.fromLTRB(20, 8, 20, bottomPad + 24),
-                    child: ReactiveFormConsumer(
-                      builder: (context, form, _) {
-                        return ValueListenableBuilder<bool>(
-                          valueListenable: _isSubmitting,
-                          builder: (context, isSubmitting, _) {
-                            return CustomFilledButton(
-                              text: 'Save changes'.tr,
-                              height: 52,
-                              radius: 14,
-                              color: _primary,
-                              fontColor: Colors.white,
-                              fontWeight: FontWeight.w700,
-                              isLoading: isSubmitting,
-                              isValid: form.valid,
-                              onPressed: _submit,
-                            );
-                          },
-                        );
-                      },
+                    Padding(
+                      padding: EdgeInsets.fromLTRB(20, 16, 20, bottomPad + 24),
+                      child: ReactiveFormConsumer(
+                        builder: (context, form, _) {
+                          return ValueListenableBuilder<bool>(
+                            valueListenable: _isSubmitting,
+                            builder: (context, isSubmitting, _) {
+                              return CustomFilledButton(
+                                text: 'Save changes'.tr,
+                                textSize: 16,
+                                height: 54,
+                                radius: 12,
+                                isLoading: isSubmitting,
+                                isValid: form.valid,
+                                onPressed: _submit,
+                              );
+                            },
+                          );
+                        },
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

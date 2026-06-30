@@ -11,22 +11,12 @@ class AuthRepoImpl extends AuthRepo {
   AuthRepoImpl(this.dataSource);
 
   @override
-  Future<Either<Failure, void>> requestLoginOtp(String phone) async {
-    try {
-      await dataSource.requestLoginOtp(phone);
-      return const Right(null);
-    } catch (e) {
-      return Left(_mapError(e));
-    }
-  }
-
-  @override
-  Future<Either<Failure, UserAuthResponseModel>> verifyLoginOtp({
-    required String phone,
-    required String code,
+  Future<Either<Failure, UserAuthResponseModel>> login({
+    required String email,
+    required String password,
   }) async {
     try {
-      final res = await dataSource.verifyLoginOtp(phone: phone, code: code);
+      final res = await dataSource.login(email: email, password: password);
       return Right(res);
     } catch (e) {
       return Left(_mapError(e));
@@ -45,14 +35,16 @@ class AuthRepoImpl extends AuthRepo {
   }
 
   @override
-  Future<Either<Failure, UserAuthResponseModel>> verifyRegistrationOtp({
-    required String userId,
+  Future<Either<Failure, UserAuthResponseModel>> verifyOtp({
+    required String identifier,
     required String code,
+    required String purpose,
   }) async {
     try {
-      final res = await dataSource.verifyRegistrationOtp(
-        userId: userId,
+      final res = await dataSource.verifyOtp(
+        identifier: identifier,
         code: code,
+        purpose: purpose,
       );
       return Right(res);
     } catch (e) {
@@ -61,9 +53,12 @@ class AuthRepoImpl extends AuthRepo {
   }
 
   @override
-  Future<Either<Failure, bool>> resendRegistrationOtp(String userId) async {
+  Future<Either<Failure, bool>> resendOtp({
+    required String identifier,
+    required String purpose,
+  }) async {
     try {
-      await dataSource.resendRegistrationOtp(userId);
+      await dataSource.resendOtp(identifier: identifier, purpose: purpose);
       return const Right(true);
     } catch (e) {
       return Left(_mapError(e));
@@ -95,17 +90,6 @@ class AuthRepoImpl extends AuthRepo {
     try {
       await dataSource.deleteAccount();
       return const Right(null);
-    } catch (e) {
-      return Left(_mapError(e));
-    }
-  }
-
-  @override
-  Future<Either<Failure, UserAuthResponseModel>> refreshToken(
-      String refreshToken) async {
-    try {
-      final res = await dataSource.refreshToken(refreshToken);
-      return Right(res);
     } catch (e) {
       return Left(_mapError(e));
     }

@@ -56,8 +56,8 @@ Future setupLocator() async {
   getIt.registerLazySingleton<ImagePickerService>(
       () => ImagePickerServiceImpl());
 
-  getIt.registerLazySingleton<AttachmentFileService>(
-      () => AttachmentFileService());
+  // getIt.registerLazySingleton<AttachmentFileService>(
+  //     () => AttachmentFileService());
 
   getIt.registerLazySingleton<LocalAuthentication>(() => LocalAuthentication());
 
@@ -94,14 +94,12 @@ Future setupLocator() async {
       () => AuthDataSourceImpl(getIt<ApiService>()));
   getIt.registerLazySingleton<AuthRepo>(
       () => AuthRepoImpl(getIt<AuthDataSource>()));
-  getIt.registerLazySingleton<RequestLoginOtpUseCase>(
-      () => RequestLoginOtpUseCase(getIt<AuthRepo>()));
-  getIt.registerLazySingleton<VerifyLoginOtpUseCase>(
-      () => VerifyLoginOtpUseCase(getIt<AuthRepo>()));
-  getIt.registerLazySingleton<VerifyRegistrationOtpUseCase>(
-      () => VerifyRegistrationOtpUseCase(getIt<AuthRepo>()));
-  getIt.registerLazySingleton<ResendRegistrationOtpUseCase>(
-      () => ResendRegistrationOtpUseCase(getIt<AuthRepo>()));
+  getIt.registerLazySingleton<LoginUseCase>(
+      () => LoginUseCase(getIt<AuthRepo>()));
+  getIt.registerLazySingleton<VerifyOtpUseCase>(
+      () => VerifyOtpUseCase(getIt<AuthRepo>()));
+  getIt.registerLazySingleton<ResendOtpUseCase>(
+      () => ResendOtpUseCase(getIt<AuthRepo>()));
   getIt.registerLazySingleton<RegisterUserUseCase>(
       () => RegisterUserUseCase(getIt<AuthRepo>()));
   getIt.registerLazySingleton<LogOutUserUseCase>(
@@ -147,6 +145,6 @@ Future setupLocator() async {
   getIt.registerLazySingleton<UpdateProfileUseCase>(
       () => UpdateProfileUseCase(getIt<ProfileRepo>()));
 
-  /// Remote appointment (live call)
-  getIt.registerLazySingleton<ChatSocketService>(() => ChatSocketService());
+  // /// Remote appointment (live call)
+  // getIt.registerLazySingleton<ChatSocketService>(() => ChatSocketService());
 }

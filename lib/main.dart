@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'package:NexGard/config/app_theme.dart';
 import 'package:NexGard/setup_services.dart';
+import 'package:NexGard/ui/shared_widgets/app_background.dart';
 import 'package:NexGard/ui/ui.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -73,19 +74,20 @@ class MyApp extends ConsumerWidget {
                   child: widget,
                   builder: (context, ref, child) {
                     final hasConnection = ref.watch(isInternetOk);
-                    return AnnotatedRegion<SystemUiOverlayStyle>(
-                      value: UIHelper.getSystemOverlayStyle(
-                          ref.watch(isDarkModeProvider)),
-                      child: IndexedStack(
-                        index: kDebugMode
-                            ? 0
-                            : hasConnection
-                                ? 0
-                                : 1,
-                        children: [
-                          child!,
-                          const NoWifi(),
-                        ],
+                    return AppBackground(
+                      child: AnnotatedRegion<SystemUiOverlayStyle>(
+                        value: UIHelper.getSystemOverlayStyle(),
+                        child: IndexedStack(
+                          index: kDebugMode
+                              ? 0
+                              : hasConnection
+                                  ? 0
+                                  : 1,
+                          children: [
+                            child!,
+                            const NoWifi(),
+                          ],
+                        ),
                       ),
                     );
                   }),

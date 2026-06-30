@@ -74,7 +74,7 @@ class _RequiredPapersRegisterState extends State<RequiredPapersRegister> {
                   borderRadius: const BorderRadius.all(Radius.circular(8)),
                   value: 0.7,
                   color: AppColor.primary,
-                  backgroundColor: Colors.white,
+                  backgroundColor: Colors.transparent,
                 ),
                 const Gap(16),
                 Text('front id photo'.tr, style: AppFont.labelTextField),

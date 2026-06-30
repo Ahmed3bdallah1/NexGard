@@ -5,18 +5,14 @@ import '../../../../../core/errors/failure.dart';
 import '../../domain/repositories/verification_repo.dart';
 import '../data_sources/verification_data_source.dart';
 
-/// Repo for resend OTP after registration (verify handled by AuthNotifier).
 class AuthVerifyOtpRepoImpl extends VerificationRepo {
   final AuthVerifyOtpDataSource dataSource;
   @override
   final String sendTo;
-  @override
-  final String userId;
 
   AuthVerifyOtpRepoImpl({
     required this.dataSource,
     required this.sendTo,
-    required this.userId,
   });
 
   @override
@@ -27,7 +23,7 @@ class AuthVerifyOtpRepoImpl extends VerificationRepo {
   @override
   Future<Either<Failure, bool>> resend() async {
     try {
-      await dataSource.resend(userId);
+      await dataSource.resend(sendTo);
       return const Right(true);
     } catch (e) {
       if (e is DioException) {
@@ -44,5 +40,5 @@ class AuthVerifyOtpRepoImpl extends VerificationRepo {
   String get title => 'Verify OTP';
 
   @override
-  String get type => 'your phone';
+  String get type => 'your email';
 }

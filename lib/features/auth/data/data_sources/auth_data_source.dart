@@ -1,33 +1,31 @@
-
 import '../../../../../config/api_path.dart';
-import '../../../../../core/service/local_data_manager.dart';
 import '../../../../../core/service/webservice/dio_helper.dart';
 import '../../../../../models/user_model.dart';
 
 abstract class AuthDataSource {
-  Future<void> requestLoginOtp(String phone);
-
-  Future<UserAuthResponseModel> verifyLoginOtp({
-    required String phone,
-    required String code,
+  Future<UserAuthResponseModel> login({
+    required String email,
+    required String password,
   });
 
   Future<UserAuthResponseModel> register(Map<String, dynamic> data);
 
-  Future<UserAuthResponseModel> verifyRegistrationOtp({
-    required String userId,
+  Future<UserAuthResponseModel> verifyOtp({
+    required String identifier,
     required String code,
+    required String purpose,
   });
 
-  Future<void> resendRegistrationOtp(String userId);
+  Future<void> resendOtp({
+    required String identifier,
+    required String purpose,
+  });
 
   Future<UserModel> getMyProfile();
 
   Future<bool> logOut();
 
   Future<void> deleteAccount();
-
-  Future<UserAuthResponseModel> refreshToken(String refreshToken);
 }
 
 class AuthDataSourceImpl extends AuthDataSource {
@@ -35,42 +33,42 @@ class AuthDataSourceImpl extends AuthDataSource {
 
   AuthDataSourceImpl(this.apiService);
 
-  String _phoneField(Map<String, dynamic> data) =>
-      (data['phoneNumber'] ?? data['phone'])?.toString() ?? '';
+  Map<String, dynamic> _registerBody(Map<String, dynamic> data) {
+    final body = <String, dynamic>{
+      'fullName': data['fullName'] ?? data['name'],
+      'email': data['email'],
+      'password': data['password'],
+    };
 
-  Map<String, dynamic> _registerBody(Map<String, dynamic> data) => {
-        'fullName': data['fullName'] ?? data['name'],
-        'identityNumber': data['identityNumber'],
-        'dateOfBirth': data['dateOfBirth'],
-        'email': data['email'],
-        'phone': _phoneField(data),
-        'password': data['password'],
-        'preferredLanguage': data['preferredLanguage'] ?? 'ar',
-      };
+    final phone = (data['phoneNumber'] ?? data['phone'])?.toString().trim();
+    if (phone != null && phone.isNotEmpty) {
+      body['phone'] = phone;
+    }
 
-  @override
-  Future<void> requestLoginOtp(String phone) async {
-    await apiService.post(
-      url: ApiPath.login,
-      requestBody: {'phoneNumber': phone},
-      returnDataOnly: false,
-    );
+    for (final key in ['city', 'facebookLink', 'instagramLink']) {
+      final value = data[key]?.toString().trim();
+      if (value != null && value.isNotEmpty) {
+        body[key] = value;
+      }
+    }
+
+    return body;
   }
 
   @override
-  Future<UserAuthResponseModel> verifyLoginOtp({
-    required String phone,
-    required String code,
+  Future<UserAuthResponseModel> login({
+    required String email,
+    required String password,
   }) async {
     final res = await apiService.post(
-      url: ApiPath.loginVerifyOtp,
+      url: ApiPath.login,
       requestBody: {
-        'phoneNumber': phone,
-        'code': code,
+        'email': email.trim(),
+        'password': password,
       },
       returnDataOnly: false,
     );
-    return UserAuthResponseModel.fromJson(res);
+    return UserAuthResponseModel.fromJson(Map<String, dynamic>.from(res));
   }
 
   @override
@@ -84,16 +82,17 @@ class AuthDataSourceImpl extends AuthDataSource {
   }
 
   @override
-  Future<UserAuthResponseModel> verifyRegistrationOtp({
-    required String userId,
+  Future<UserAuthResponseModel> verifyOtp({
+    required String identifier,
     required String code,
+    required String purpose,
   }) async {
     final res = await apiService.post<Map<String, dynamic>>(
       url: ApiPath.verifyOtp,
       requestBody: {
-        'userId': int.parse(userId),
+        'identifier': identifier.trim(),
         'code': code,
-        'purpose': AuthOtpPurpose.verification,
+        'purpose': purpose,
       },
       returnDataOnly: false,
     );
@@ -101,12 +100,15 @@ class AuthDataSourceImpl extends AuthDataSource {
   }
 
   @override
-  Future<void> resendRegistrationOtp(String userId) async {
+  Future<void> resendOtp({
+    required String identifier,
+    required String purpose,
+  }) async {
     await apiService.post(
       url: ApiPath.resendOtp,
       requestBody: {
-        'userId': int.parse(userId),
-        'purpose': AuthOtpPurpose.verification,
+        'identifier': identifier.trim(),
+        'purpose': purpose,
       },
       returnDataOnly: false,
     );
@@ -118,15 +120,13 @@ class AuthDataSourceImpl extends AuthDataSource {
       url: ApiPath.me,
       returnDataOnly: true,
     );
-    return UserModel.fromJson(response);
+    return UserModel.fromJson(Map<String, dynamic>.from(response as Map));
   }
 
   @override
   Future<bool> logOut() async {
-    final refreshToken = dataManager.getRefreshToken();
     await apiService.post(
       url: ApiPath.logout,
-      requestBody: refreshToken == null ? null : {'refreshToken': refreshToken},
       returnDataOnly: false,
     );
     return true;
@@ -138,15 +138,5 @@ class AuthDataSourceImpl extends AuthDataSource {
       url: ApiPath.deleteAccount,
       returnDataOnly: false,
     );
-  }
-
-  @override
-  Future<UserAuthResponseModel> refreshToken(String refreshToken) async {
-    final res = await apiService.post(
-      url: ApiPath.refreshToken,
-      requestBody: {'refreshToken': refreshToken},
-      returnDataOnly: false,
-    );
-    return UserAuthResponseModel.fromJson(res);
   }
 }

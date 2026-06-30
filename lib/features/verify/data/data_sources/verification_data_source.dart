@@ -1,9 +1,8 @@
 import '../../../../../config/api_path.dart';
 import '../../../../../core/service/webservice/dio_helper.dart';
 
-/// Data source for patient/auth OTP endpoints after registration.
 abstract class AuthVerifyOtpDataSource {
-  Future<void> resend(String userId);
+  Future<void> resend(String identifier);
 }
 
 class AuthVerifyOtpDataSourceImpl implements AuthVerifyOtpDataSource {
@@ -12,12 +11,12 @@ class AuthVerifyOtpDataSourceImpl implements AuthVerifyOtpDataSource {
   AuthVerifyOtpDataSourceImpl(this.apiService);
 
   @override
-  Future<void> resend(String userId) async {
+  Future<void> resend(String identifier) async {
     await apiService.post<Map<String, dynamic>>(
       url: ApiPath.resendOtp,
       requestBody: {
-        'userId': int.parse(userId),
-        'purpose': AuthOtpPurpose.verification,
+        'identifier': identifier,
+        'purpose': AuthOtpPurpose.verifyAccount,
       },
       returnDataOnly: false,
     );
@@ -40,8 +39,12 @@ class VerifiyDataSourceImpl implements VerificationDataSource {
   @override
   Future<bool> verify(String code, {String? emailOrPhone}) async {
     final res = await apiService.post(
-      url: ApiPath.forgotPassword,
-      requestBody: {'code': code, 'phone': emailOrPhone},
+      url: ApiPath.resetPassword,
+      requestBody: {
+        'identifier': emailOrPhone,
+        'code': code,
+        'purpose': AuthOtpPurpose.resetPassword,
+      },
     );
     return res;
   }
@@ -53,8 +56,12 @@ class VerifiyDataSourceImpl implements VerificationDataSource {
 
   @override
   Future<bool> send({String? emailOrPhone}) async {
-    final res = await apiService.post(url: ApiPath.forgotPassword);
-    return res;
+    final res = await apiService.post(
+      url: ApiPath.forgotPassword,
+      requestBody: {'identifier': emailOrPhone},
+      returnDataOnly: false,
+    );
+    return res['success'] as bool? ?? true;
   }
 }
 
@@ -67,7 +74,11 @@ class CheckPhoneDataSourceImpl implements VerificationDataSource {
   Future<bool> verify(String code, {String? emailOrPhone}) async {
     final res = await apiService.post(
       url: ApiPath.resetPassword,
-      requestBody: {'code': code, 'phone': emailOrPhone},
+      requestBody: {
+        'identifier': emailOrPhone,
+        'code': code,
+        'purpose': AuthOtpPurpose.resetPassword,
+      },
     );
     return res;
   }
@@ -76,19 +87,19 @@ class CheckPhoneDataSourceImpl implements VerificationDataSource {
   Future<bool> resend({String? emailOrPhone}) async {
     final res = await apiService.post(
       url: ApiPath.forgotPassword,
-      requestBody: {'phone': emailOrPhone},
+      requestBody: {'identifier': emailOrPhone},
       returnDataOnly: false,
     );
-    return res['success'] as bool;
+    return res['success'] as bool? ?? true;
   }
 
   @override
-  Future<bool> send({String? emailOrPhone, Map<String, dynamic>? data}) async {
+  Future<bool> send({String? emailOrPhone}) async {
     final res = await apiService.post(
       url: ApiPath.forgotPassword,
-      requestBody: {'phone': emailOrPhone},
+      requestBody: {'identifier': emailOrPhone},
       returnDataOnly: false,
     );
-    return res['success'] as bool;
+    return res['success'] as bool? ?? true;
   }
 }

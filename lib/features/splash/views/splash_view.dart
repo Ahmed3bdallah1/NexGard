@@ -100,52 +100,52 @@ class _SplashViewState extends ConsumerState<SplashView>
           }
         },
       ),
-      body: Container(
-        decoration: BoxDecoration(
-            gradient: LinearGradient(
-                colors: [
-              Color(0xFF1E5CAE),
-              Color(0xFFF29C476),
-            ],
-                begin: AlignmentGeometry.topCenter,
-                end: AlignmentGeometry.bottomCenter)),
-        child: provider.customWhen(
-            refreshable: splashProvider.future,
-            ref: ref,
-            data: (data) {
-              return Center(
-                child: ScaleTransition(
-                  scale: _animation,
-                  child: const LogoWidget(),
-                ),
-              );
-            },
-            error: (o, b) {
-              return Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Flexible(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        const LogoWidget(),
-                        CustomErrorWidget(
-                          object: o,
-                          stackTrace: b,
-                          onRetry: () => ref.refresh(splashProvider.future),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              );
-            },
-            loading: () => Center(
+      body: Stack(
+        children: [
+          Image.asset(
+            "assets/base/app_background.png",
+            fit: BoxFit.cover,
+            width: double.infinity,
+            height: double.infinity,
+          ),
+          provider.customWhen(
+              refreshable: splashProvider.future,
+              ref: ref,
+              data: (data) {
+                return Center(
                   child: ScaleTransition(
                     scale: _animation,
                     child: const LogoWidget(),
                   ),
-                )),
+                );
+              },
+              error: (o, b) {
+                return Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Flexible(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          const LogoWidget(),
+                          CustomErrorWidget(
+                            object: o,
+                            stackTrace: b,
+                            onRetry: () => ref.refresh(splashProvider.future),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                );
+              },
+              loading: () => Center(
+                    child: ScaleTransition(
+                      scale: _animation,
+                      child: const LogoWidget(),
+                    ),
+                  )),
+        ],
       ),
     );
   }

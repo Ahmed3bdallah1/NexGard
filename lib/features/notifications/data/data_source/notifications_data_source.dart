@@ -30,7 +30,7 @@ class NotificationsDataSourceImpl implements NotificationsDataSource {
   @override
   Future<void> markAsRead(int id) async {
     await apiService.patch(
-      url: ApiPath.notificationRead(id),
+      url: ApiPath.notificationRead(id.toString()),
       returnDataOnly: false,
     );
   }

@@ -1,15 +1,17 @@
-import 'package:NexGard/config/app_font.dart';
 import 'package:NexGard/features/home/presentation/view/home_screen.dart';
-import 'package:NexGard/features/profile/presentation/view/profile_screen.dart';
+import 'package:NexGard/features/pets/presentation/view/pets_screen.dart';
+import 'package:NexGard/features/more/presentation/view/more_screen.dart';
+import 'package:NexGard/features/rewards/presentation/view/rewards_screen.dart';
 import 'package:NexGard/features/root/presentation/managers/root_controller.dart';
 import 'package:NexGard/features/root/presentation/managers/root_provider.dart';
 import 'package:NexGard/features/root/presentation/managers/root_view_actions_mixin.dart';
 import 'package:NexGard/features/root/presentation/utils/root_nav_items.dart';
-import 'package:NexGard/features/root/presentation/view/widgets/team_up_bottom_nav_bar.dart';
+import 'package:NexGard/features/root/presentation/view/widgets/nexgard_bottom_nav_bar.dart';
 import 'package:NexGard/packages/flutter_close_app.dart';
+import 'package:NexGard/ui/ui.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-
+import 'package:get/get.dart';
 class RootView extends ConsumerStatefulWidget {
   const RootView({super.key});
 
@@ -19,8 +21,6 @@ class RootView extends ConsumerStatefulWidget {
 
 class _RootViewState extends ConsumerState<RootView>
     with RootViewActionsMixin<RootView> {
-  static const _navActive = Color(0xFF3D8B71);
-  static const _navInactive = Color(0xFF999999);
   static const _tabCount = 4;
 
   @override
@@ -39,34 +39,31 @@ class _RootViewState extends ConsumerState<RootView>
       ),
       child: Scaffold(
         extendBody: true,
-        backgroundColor: Colors.white,
+        backgroundColor: Colors.transparent,
         bottomNavigationBar: hideNavBar
             ? null
-            : TeamUpBottomNavBar(
-                labelTextStyle: AppFont.font14W500Black,
-                barHeight: 90,
-                horizontalPadding: 10,
-                selectedIndex: selectedIndex,
-                itemPadding:
-                    const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-                onTap: controller.setSelectedIndex,
+            : NexGardBottomNavBar(
+                selectedTabIndex: selectedIndex,
+                onTabSelected: controller.setSelectedIndex,
+                onScanTap: () => onScanTap(context),
                 items: buildRootNavBarItems(),
-                activeColor: _navActive,
-                inactiveColor: _navInactive,
-                backgroundColor: Colors.white,
               ),
         body: SizedBox.expand(
           child: IndexedStack(
             index: selectedIndex,
             children: const [
               HomeScreen(),
-              SizedBox(),
-              SizedBox(),
-              ProfileScreen(),
+              PetsScreen(),
+              RewardsScreen(),
+              MoreScreen(),
             ],
           ),
         ),
       ),
     );
+  }
+
+  void onScanTap(BuildContext context) {
+    UIHelper.showSnackBar('Scan'.tr, context);
   }
 }

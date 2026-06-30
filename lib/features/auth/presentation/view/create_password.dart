@@ -74,7 +74,7 @@ class _CreatePasswordState extends State<CreatePassword> {
                   borderRadius: const BorderRadius.all(Radius.circular(8)),
                   value: 1,
                   color: AppColor.primary,
-                  backgroundColor: Colors.white,
+                  backgroundColor: Colors.transparent,
                 ),
                 const Gap(48),
                 RichText(

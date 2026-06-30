@@ -1,10 +1,12 @@
-import 'package:NexGard/config/app_assets.dart';
+import 'package:NexGard/config/app_font.dart';
 import 'package:flutter/material.dart';
+
+import '../../../../../gen/assets.gen.dart';
 
 class HomeBannerCarousel extends StatefulWidget {
   const HomeBannerCarousel({super.key});
 
-  static const _teal = Color(0xFF3C9070);
+  static final _teal = AppColor.primary;
   static const _itemCount = 3;
 
   @override
@@ -38,7 +40,7 @@ class _HomeBannerCarouselState extends State<HomeBannerCarousel> {
                 return Padding(
                   padding: const EdgeInsets.only(left: 8),
                   child: Image.asset(
-                    AppAssets.banner,
+                    "assets/base/app_background.png",
                     fit: BoxFit.contain,
                   ),
                 );

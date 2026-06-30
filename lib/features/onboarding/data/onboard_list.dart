@@ -1,25 +1,21 @@
 import 'package:NexGard/config/app_assets.dart';
-import 'package:flutter/material.dart';
 
 import 'onboarding_model.dart';
 
-/// Full-screen onboarding art; replace paths if you add per-slide images.
-const String _kOnboardImage = 'assets/base/onboarding_doctor.png';
-
 List<OnboardModel> onboardList = [
-  OnboardModel(
-    'استشارة طبيب بسهولة',
-'احجز جلسة صوت أو فيديو مع أطباء متخصصين، وشارك تقاريرك الطبية',
+  const OnboardModel(
+    'Smart care for your pet',
+    'Everything you need to protect and care for your pets.',
     AppAssets.on1,
   ),
-  OnboardModel(
-'خدمات طبية لحد باب بيتك',
-'ممرضات، أطباء، وأشعة متنقلة… كل ده بيجيلك لغاية البيت بأمان وراحة.',
+  const OnboardModel(
+    'Scan packs, Earn rewards.',
+    'Scan your packs to earn points and unlock exclusive benefits.',
     AppAssets.on2,
   ),
-  OnboardModel(
-    'سجّل دخولك عبر نفاذ',
-'لأمانك، Care Gate بيستخدم منصة النفاذ الوطني الموحد لتسجيل الدخول',
+  const OnboardModel(
+    'Rewards, Care, Benefits.',
+    'Enjoy exclusive rewards, expert care support, and offers made for your pets',
     AppAssets.on3,
   ),
 ];

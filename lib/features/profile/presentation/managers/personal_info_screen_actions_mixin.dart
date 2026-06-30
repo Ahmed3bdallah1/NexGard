@@ -12,18 +12,18 @@ mixin PersonalInfoScreenActionsMixin<T extends ConsumerStatefulWidget>
     on ConsumerState<T> {
   void onBack() => Get.back();
 
+  void onPickProfilePhoto() {}
+
   void prefillFromUser(FormGroup formGroup) {
     final user = ref.read(userProvider);
     if (user == null) return;
     formGroup.patchValue({
       'fullName': user.fullName ?? '',
-      'identityNumber': user.identityNumber ?? '',
-      'dateOfBirth': user.dateOfBirth ?? '',
-      'gender': user.gender,
-      'city': user.city ?? '',
-      'address': user.address ?? '',
       'email': user.email ?? '',
       'phone': user.phone ?? '',
+      'city': user.city ?? '',
+      'facebookLink': user.facebookLink ?? '',
+      'instagramLink': user.instagramLink ?? '',
     });
   }
 
@@ -38,16 +38,23 @@ mixin PersonalInfoScreenActionsMixin<T extends ConsumerStatefulWidget>
     isSubmitting.value = true;
     try {
       final body = <String, dynamic>{
-        'fullName': formGroup.control('fullName').value,
-        'identityNumber': formGroup.control('identityNumber').value,
-        'dateOfBirth': formGroup.control('dateOfBirth').value,
-        'gender': formGroup.control('gender').value,
+        'fullName': (formGroup.control('fullName').value as String?)?.trim(),
       };
+
       final city = formGroup.control('city').value as String?;
-      final address = formGroup.control('address').value as String?;
-      if (city != null && city.trim().isNotEmpty) body['city'] = city.trim();
-      if (address != null && address.trim().isNotEmpty) {
-        body['address'] = address.trim();
+      final facebookLink =
+          formGroup.control('facebookLink').value as String?;
+      final instagramLink =
+          formGroup.control('instagramLink').value as String?;
+
+      if (city != null && city.trim().isNotEmpty) {
+        body['city'] = city.trim();
+      }
+      if (facebookLink != null && facebookLink.trim().isNotEmpty) {
+        body['facebookLink'] = facebookLink.trim();
+      }
+      if (instagramLink != null && instagramLink.trim().isNotEmpty) {
+        body['instagramLink'] = instagramLink.trim();
       }
 
       final result = await getIt<UpdateProfileUseCase>().call(body);

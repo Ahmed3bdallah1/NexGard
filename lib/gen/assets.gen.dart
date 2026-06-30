@@ -14,17 +14,41 @@ import 'package:flutter/widgets.dart';
 class $AssetsBaseGen {
   const $AssetsBaseGen();
 
+  /// File path: assets/base/HomeIcon1.png
+  AssetGenImage get homeIcon1 =>
+      const AssetGenImage('assets/base/HomeIcon1.png');
+
+  /// File path: assets/base/HomeIcon2.png
+  AssetGenImage get homeIcon2 =>
+      const AssetGenImage('assets/base/HomeIcon2.png');
+
+  /// File path: assets/base/Icon1.png
+  AssetGenImage get icon1Png => const AssetGenImage('assets/base/Icon1.png');
+
+  /// File path: assets/base/Icon1.svg
+  String get icon1Svg => 'assets/base/Icon1.svg';
+
   /// File path: assets/base/Logo.png
   AssetGenImage get logo => const AssetGenImage('assets/base/Logo.png');
 
   /// File path: assets/base/ai-agent.png
   AssetGenImage get aiAgent => const AssetGenImage('assets/base/ai-agent.png');
 
+  /// File path: assets/base/app_background.png
+  AssetGenImage get appBackground =>
+      const AssetGenImage('assets/base/app_background.png');
+
+  /// File path: assets/base/banner1.png
+  AssetGenImage get banner1 => const AssetGenImage('assets/base/banner1.png');
+
   /// File path: assets/base/bill-cross-svgrepo-com.svg
   String get billCrossSvgrepoCom => 'assets/base/bill-cross-svgrepo-com.svg';
 
   /// File path: assets/base/cart.svg
   String get cart => 'assets/base/cart.svg';
+
+  /// File path: assets/base/close.png
+  AssetGenImage get close => const AssetGenImage('assets/base/close.png');
 
   /// File path: assets/base/coiver_image.png
   AssetGenImage get coiverImage =>
@@ -54,6 +78,28 @@ class $AssetsBaseGen {
   /// File path: assets/base/folder-open-svgrepo-com.svg
   String get folderOpenSvgrepoCom => 'assets/base/folder-open-svgrepo-com.svg';
 
+  /// File path: assets/base/home_promo_banner.png
+  AssetGenImage get homePromoBanner =>
+      const AssetGenImage('assets/base/home_promo_banner.png');
+
+  /// File path: assets/base/icon2.png
+  AssetGenImage get icon2Png => const AssetGenImage('assets/base/icon2.png');
+
+  /// File path: assets/base/icon2.svg
+  String get icon2Svg => 'assets/base/icon2.svg';
+
+  /// File path: assets/base/icon3.png
+  AssetGenImage get icon3Png => const AssetGenImage('assets/base/icon3.png');
+
+  /// File path: assets/base/icon3.svg
+  String get icon3Svg => 'assets/base/icon3.svg';
+
+  /// File path: assets/base/icon4.png
+  AssetGenImage get icon4Png => const AssetGenImage('assets/base/icon4.png');
+
+  /// File path: assets/base/icon4.svg
+  String get icon4Svg => 'assets/base/icon4.svg';
+
   /// File path: assets/base/image-download.png
   AssetGenImage get imageDownload =>
       const AssetGenImage('assets/base/image-download.png');
@@ -74,6 +120,10 @@ class $AssetsBaseGen {
   AssetGenImage get imageTasks =>
       const AssetGenImage('assets/base/image-tasks.png');
 
+  /// File path: assets/base/info-warning.png
+  AssetGenImage get infoWarning =>
+      const AssetGenImage('assets/base/info-warning.png');
+
   /// File path: assets/base/kw.png
   AssetGenImage get kw => const AssetGenImage('assets/base/kw.png');
 
@@ -83,6 +133,9 @@ class $AssetsBaseGen {
   /// File path: assets/base/manage.svg
   String get manage => 'assets/base/manage.svg';
 
+  /// File path: assets/base/moneys.png
+  AssetGenImage get moneys => const AssetGenImage('assets/base/moneys.png');
+
   /// File path: assets/base/no_wifi.json
   String get noWifi => 'assets/base/no_wifi.json';
 
@@ -90,13 +143,24 @@ class $AssetsBaseGen {
   String get notFound => 'assets/base/not-found.json';
 
   /// File path: assets/base/on1.png
-  AssetGenImage get on1 => const AssetGenImage('assets/base/on1.png');
+  AssetGenImage get on1Png => const AssetGenImage('assets/base/on1.png');
+
+  /// File path: assets/base/on1.svg
+  String get on1Svg => 'assets/base/on1.svg';
 
   /// File path: assets/base/on2.png
   AssetGenImage get on2 => const AssetGenImage('assets/base/on2.png');
 
   /// File path: assets/base/on3.png
   AssetGenImage get on3 => const AssetGenImage('assets/base/on3.png');
+
+  /// File path: assets/base/onboarding_doctor.png
+  AssetGenImage get onboardingDoctor =>
+      const AssetGenImage('assets/base/onboarding_doctor.png');
+
+  /// File path: assets/base/onboarding_nafath.png
+  AssetGenImage get onboardingNafath =>
+      const AssetGenImage('assets/base/onboarding_nafath.png');
 
   /// File path: assets/base/personal.png
   AssetGenImage get personal => const AssetGenImage('assets/base/personal.png');
@@ -106,6 +170,12 @@ class $AssetsBaseGen {
 
   /// File path: assets/base/profile.png
   AssetGenImage get profile => const AssetGenImage('assets/base/profile.png');
+
+  /// File path: assets/base/register_logo.svg
+  String get registerLogo => 'assets/base/register_logo.svg';
+
+  /// File path: assets/base/riyal.png
+  AssetGenImage get riyal => const AssetGenImage('assets/base/riyal.png');
 
   /// File path: assets/base/security.png
   AssetGenImage get security => const AssetGenImage('assets/base/security.png');
@@ -117,6 +187,12 @@ class $AssetsBaseGen {
   /// File path: assets/base/spain.svg
   String get spain => 'assets/base/spain.svg';
 
+  /// File path: assets/base/splash_logo.svg
+  String get splashLogo => 'assets/base/splash_logo.svg';
+
+  /// File path: assets/base/success.png
+  AssetGenImage get success => const AssetGenImage('assets/base/success.png');
+
   /// File path: assets/base/supplier.png
   AssetGenImage get supplier => const AssetGenImage('assets/base/supplier.png');
 
@@ -126,10 +202,17 @@ class $AssetsBaseGen {
 
   /// List of all assets
   List<dynamic> get values => [
+        homeIcon1,
+        homeIcon2,
+        icon1Png,
+        icon1Svg,
         logo,
         aiAgent,
+        appBackground,
+        banner1,
         billCrossSvgrepoCom,
         cart,
+        close,
         coiverImage,
         docs1,
         docs,
@@ -139,25 +222,41 @@ class $AssetsBaseGen {
         eyeCrossed,
         eye,
         folderOpenSvgrepoCom,
+        homePromoBanner,
+        icon2Png,
+        icon2Svg,
+        icon3Png,
+        icon3Svg,
+        icon4Png,
+        icon4Svg,
         imageDownload,
         imageInfo,
         imageStar,
         imageStudents,
         imageTasks,
+        infoWarning,
         kw,
         loading,
         manage,
+        moneys,
         noWifi,
         notFound,
-        on1,
+        on1Png,
+        on1Svg,
         on2,
         on3,
+        onboardingDoctor,
+        onboardingNafath,
         personal,
         print,
         profile,
+        registerLogo,
+        riyal,
         security,
         servicesIcon,
         spain,
+        splashLogo,
+        success,
         supplier,
         testimonials
       ];
