@@ -28,7 +28,7 @@ abstract class AppColor {
   static Color danger2 = Get.isDarkMode ? Colors.red.shade900 : Colors.red;
   static Color orange = Colors.orange;
   static Color gold = Color(0xffFFFF00);
-  static const Color primary = Color(0xff00A991);
+  static const Color primary = Color(0xFF3C95E5);
   static const Color primaryWhite2 = Color(0xff82EDD8);
   static Color primaryWhite =
       Get.isDarkMode ? const Color(0xff161d31) : const Color(0xffF0EBEB);
@@ -55,7 +55,7 @@ abstract class AppColor {
 
   static Color get grey1 => const Color(0xffd0d9e5);
   static const unselectedNavBar = Color(0xff707070);
-  static Color cardColor = Colors.white.withAlpha(100);
+  static Color cardColor = Colors.white.withAlpha(10);
 
   static BoxShadow defaultShadow = BoxShadow(
       color: Colors.black.withAlpha(40),
