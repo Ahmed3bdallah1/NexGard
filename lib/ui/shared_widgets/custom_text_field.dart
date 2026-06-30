@@ -82,13 +82,18 @@ class CustomTextField<T> extends StatelessWidget {
           ValidationMessage.mustMatch.tr,
     };
     final bool lightSurface = style == 2;
+    final bool darkSurface = style == 3;
     const Color lightBorder = Color(0xFFE2E8F0);
-    const Color lightFocus = Color(0xFF419478);
-    final TextStyle inputTextStyle = lightSurface
-        ? AppFont.font16W400Black
-        : AppFont.textFiled.copyWith(color: AppColor.black);
+    const Color darkFill = Color(0xFF162A45);
+    const Color darkBorder = Color(0xFF243B5C);
+    final lightFocus = AppColor.primary;
+    final TextStyle inputTextStyle = darkSurface
+        ? AppFont.font16W400Black.copyWith(color: Colors.white)
+        : lightSurface
+            ? AppFont.font16W400Black
+            : AppFont.textFiled.copyWith(color: AppColor.black);
     final InputDecoration decoration = InputDecoration(
-      fillColor: lightSurface ? Colors.white : AppColor.cardColor,
+      fillColor: AppColor.cardColor,
       labelStyle: AppFont.labelTextField,
       filled: true,
       suffixIcon: iconButton,
@@ -99,40 +104,56 @@ class CustomTextField<T> extends StatelessWidget {
       prefixStyle: inputTextStyle,
       suffixStyle: inputTextStyle,
       hintStyle: AppFont.hintTextField.copyWith(
-        color: lightSurface ? const Color(0xFF9CA3AF) : AppColor.white,
+        color: darkSurface
+            ? Colors.white.withAlpha(102)
+            : lightSurface
+                ? const Color(0xFF9CA3AF)
+                : AppColor.white,
       ),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.all(Radius.circular(radius)),
         borderSide: BorderSide(
-          color: lightSurface ? lightBorder : AppColor.primary,
+          color: darkSurface
+              ? darkBorder
+              : lightSurface
+                  ? lightBorder
+                  : AppColor.primary,
         ),
       ),
       disabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.all(Radius.circular(radius)),
         borderSide: BorderSide(
-          color: lightSurface ? lightBorder : AppColor.cardColor,
-          width: lightSurface ? 1 : 2,
+          color: darkSurface
+              ? darkBorder
+              : lightSurface
+                  ? lightBorder
+                  : AppColor.cardColor,
+          width: darkSurface || lightSurface ? 1 : 2,
         ),
       ),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.all(Radius.circular(radius)),
         borderSide: BorderSide(
-          color: lightSurface ? lightBorder : AppColor.cardColor,
-          width: lightSurface ? 1 : 0,
+          color: darkSurface
+              ? darkBorder
+              : lightSurface
+                  ? lightBorder
+                  : AppColor.cardColor,
+          width: darkSurface || lightSurface ? 1 : 0,
         ),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.all(Radius.circular(radius)),
         borderSide: BorderSide(
-          color: lightSurface ? lightFocus : AppColor.primary,
-          width: lightSurface ? 1.5 : 2,
+          color: darkSurface || lightSurface ? lightFocus : AppColor.primary,
+          width: darkSurface || lightSurface ? 1.5 : 2,
         ),
       ),
-      isDense: lightSurface,
-      contentPadding: lightSurface
+      isDense: darkSurface || lightSurface,
+      contentPadding: darkSurface || lightSurface
           ? const EdgeInsets.symmetric(horizontal: 14, vertical: 14)
           : null,
-      constraints: lightSurface && maxLines == 1
+      constraints: (darkSurface || lightSurface) && maxLines == 1
           ? const BoxConstraints(minHeight: 58, maxHeight: 58)
           : const BoxConstraints(minHeight: 58),
     );
@@ -187,7 +208,8 @@ class CustomTextField<T> extends StatelessWidget {
             onChanged: onChanged,
           )
         : ReactiveDropdownField<T>(
-            iconEnabledColor: AppColor.primary,
+            iconEnabledColor:
+                darkSurface ? Colors.white : AppColor.primary,
             iconDisabledColor: AppColor.disabled,
             itemHeight: kMinInteractiveDimension,
             isDense: lightSurface,
@@ -216,11 +238,15 @@ class CustomTextField<T> extends StatelessWidget {
                 alignment: const AlignmentDirectional(-1, 0),
                 child: Text(
                   labelText!,
-                  style: AppFont.font14W500Black,
+                  style: darkSurface
+                      ? AppFont.font14W500Black.copyWith(
+                          color: Colors.white.withAlpha(230),
+                        )
+                      : AppFont.font14W500Black,
                   textAlign: TextAlign.start,
                 ),
               ),
-              Gap(10.h),
+              Gap(darkSurface ? 8 : 10.h),
             ],
           ),
         InkWell(

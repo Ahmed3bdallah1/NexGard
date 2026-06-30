@@ -44,13 +44,17 @@ class CustomFilledButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     responsiveInit(context);
+    final theme = Theme.of(context);
+    final buttonColor = color ?? theme.colorScheme.primary;
+    final labelColor = fontColor ?? theme.colorScheme.onPrimary;
+
     return FilledButton(
       style: ButtonStyle(
         padding: WidgetStateProperty.all(
-            EdgeInsets.symmetric(horizontal: 16, vertical: 12)),
+            const EdgeInsets.symmetric(horizontal: 16, vertical: 12)),
           fixedSize: WidgetStateProperty.all(Size(width ?? context.width, height ?? 48)),
-          backgroundColor: WidgetStateProperty.all(
-              color ),
+          backgroundColor: WidgetStateProperty.all(buttonColor),
+          foregroundColor: WidgetStateProperty.all(labelColor),
           shape: WidgetStateProperty.all(RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(radius??8)))),
       onPressed:
@@ -69,7 +73,7 @@ class CustomFilledButton extends StatelessWidget {
                       text!,
                       style: AppFont.font20W600White.copyWith(
                           overflow: TextOverflow.ellipsis,
-                          color: fontColor ?? AppColor.backGroundColor,
+                          color: labelColor,
                           fontSize: textSize ?? 12,
                           fontWeight: fontWeight??FontWeight.w600),
                     ),
@@ -81,7 +85,7 @@ class CustomFilledButton extends StatelessWidget {
                       text!,
                       style: AppFont.font20W600White.copyWith(
                           overflow: TextOverflow.ellipsis,
-                          color: fontColor ?? AppColor.backGroundColor,
+                          color: labelColor,
                           fontSize: textSize ?? 12,
                           fontWeight: fontWeight??FontWeight.w600),
                     ),

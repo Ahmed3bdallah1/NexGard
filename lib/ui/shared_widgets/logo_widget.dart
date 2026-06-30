@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import '../../config/app_color.dart';
 import '../../gen/assets.gen.dart';
@@ -18,9 +19,8 @@ class LogoWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     responsiveInit(context);
-    return ImageOrSvg(
-      Assets.base.logo.path,
-      isLocal: true,
+    return SvgPicture.asset(
+      "assets/base/splash_logo.svg",
       height: 120.h,
     );
   }

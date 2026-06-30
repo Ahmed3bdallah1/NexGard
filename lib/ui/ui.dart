@@ -82,37 +82,20 @@ abstract class UIHelper {
         )));
   }
 
-  static SystemUiOverlayStyle getSystemOverlayStyle([bool? isDark]) {
-    final darkMode = isDark ?? Get.isDarkMode;
+  static const SystemUiOverlayStyle appSystemOverlayStyle = SystemUiOverlayStyle(
+    statusBarColor: Colors.transparent,
+    statusBarIconBrightness: Brightness.light,
+    statusBarBrightness: Brightness.dark,
+    systemNavigationBarColor: Colors.transparent,
+    systemNavigationBarIconBrightness: Brightness.light,
+    systemNavigationBarContrastEnforced: false,
+  );
 
-    if (kIsWeb) {
-      final brightness = darkMode ? Brightness.dark : Brightness.light;
-      return SystemUiOverlayStyle(
-        statusBarBrightness: brightness,
-        statusBarColor: Colors.transparent,
-      );
-    }
-
-    SystemUiOverlayStyle? overlay;
-
-    if (Platform.isAndroid) {
-      final brightness = !darkMode ? Brightness.dark : Brightness.light;
+  static SystemUiOverlayStyle getSystemOverlayStyle() {
+    if (!kIsWeb && Platform.isAndroid) {
       SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
-      overlay = SystemUiOverlayStyle(
-        statusBarColor: Colors.transparent,
-        statusBarIconBrightness: brightness,
-        systemNavigationBarColor: Colors.transparent,
-        systemNavigationBarContrastEnforced: false,
-        systemNavigationBarIconBrightness: brightness,
-      );
-    } else {
-      final brightness = darkMode ? Brightness.dark : Brightness.light;
-      overlay = SystemUiOverlayStyle(
-        statusBarBrightness: brightness,
-        statusBarColor: Colors.transparent,
-      );
     }
-    return overlay;
+    return appSystemOverlayStyle;
   }
 
   static Future showAlert(

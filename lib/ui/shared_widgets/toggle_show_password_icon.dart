@@ -5,11 +5,16 @@ import '../../config/app_color.dart';
 import '../../helper/responsive.dart';
 
 class ToggleShowPasswordButton extends StatelessWidget {
-  const ToggleShowPasswordButton(
-      {super.key, required this.onTap, required this.showPass});
+  const ToggleShowPasswordButton({
+    super.key,
+    required this.onTap,
+    required this.showPass,
+    this.iconColor,
+  });
 
   final void Function() onTap;
   final bool showPass;
+  final Color? iconColor;
 
   @override
   Widget build(BuildContext context) {
@@ -18,7 +23,9 @@ class ToggleShowPasswordButton extends StatelessWidget {
       onPressed: onTap,
       icon: SvgPicture.asset(
         showPass ? "assets/base/eye-crossed.svg" : "assets/base/eye.svg",
-        color: showPass ? AppColor.disabled : AppColor.primary,
+        color: showPass
+            ? (iconColor ?? AppColor.disabled).withAlpha(128)
+            : iconColor ?? AppColor.primary,
         height: 15.57.h,
         width: 20.w,
       ),
