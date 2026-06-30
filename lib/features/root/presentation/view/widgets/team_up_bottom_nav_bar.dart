@@ -1,4 +1,4 @@
-import 'package:PetsZone/config/app_font.dart';
+import 'package:NexGard/config/app_font.dart';
 import 'package:flutter/material.dart';
 
 import 'nav_bar_painter.dart';
