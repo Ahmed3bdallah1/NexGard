@@ -1,29 +1,43 @@
 import 'package:NexGard/config/app_assets.dart';
 import 'package:NexGard/config/app_font.dart';
-import 'package:NexGard/features/home/presentation/view/widgets/home_activity_item.dart';
-import 'package:NexGard/ui/shared_widgets/chat_fab.dart';
+import 'package:NexGard/core/service/auth_service.dart';
 import 'package:NexGard/features/home/presentation/view/widgets/home_header.dart';
 import 'package:NexGard/features/home/presentation/view/widgets/home_points_card.dart';
 import 'package:NexGard/features/home/presentation/view/widgets/home_quick_actions.dart';
+import 'package:NexGard/features/notifications/presentation/managers/notifications_provider.dart';
+import 'package:NexGard/features/notifications/presentation/view/notifications_screen.dart';
+import 'package:NexGard/features/points/presentation/managers/points_provider.dart';
+import 'package:NexGard/features/profile/presentation/utils/profile_display.dart';
+import 'package:NexGard/core/service/local_data_manager.dart';
+import 'package:NexGard/features/scans/presentation/managers/scan_history_provider.dart';
+import 'package:NexGard/features/scans/presentation/view/scan_history_screen.dart';
+import 'package:NexGard/features/scans/presentation/view/scan_screen.dart';
+import 'package:NexGard/features/scans/presentation/view/widgets/scan_history_item_card.dart';
+import 'package:NexGard/helper/riverpod.dart';
+import 'package:NexGard/ui/shared_widgets/chat_fab.dart';
 import 'package:NexGard/ui/shared_widgets/custom_filled_button.dart';
+import 'package:NexGard/ui/shared_widgets/shimmer_effect.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
 
   static const _navReserve = 110.0;
-
-  static const _mockUserName = 'Rana Essawi';
-  static const _mockPoints = 750;
-  static const _mockPointsToNext = 250;
-  static const _mockNextRewardAt = 1000;
+  static const _recentHistoryLimit = 5;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final bottomInset = MediaQuery.paddingOf(context).bottom;
+    final walletAsync = ref.watch(pointsWalletProvider);
+    final historyAsync = ref.watch(scanHistoryProvider);
+    final user = ref.watch(userProvider) ?? dataManager.getUser();
+    final userName = profileDisplayName(user);
+    final hasUnreadNotifications =
+        ref.watch(unreadNotificationsCountProvider) > 0;
 
     return Scaffold(
       backgroundColor: Colors.transparent,
@@ -39,20 +53,22 @@ class HomeScreen extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
               sliver: SliverToBoxAdapter(
                 child: HomeHeader(
-                  userName: _mockUserName,
-                  hasUnreadNotifications: true,
-                  onNotificationTap: () {},
+                  userName: userName,
+                  hasUnreadNotifications: hasUnreadNotifications,
+                  onNotificationTap: () =>
+                      Get.to(() => const NotificationsScreen()),
                 ),
               ),
             ),
             const SliverToBoxAdapter(child: Gap(24)),
             SliverPadding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
-              sliver: const SliverToBoxAdapter(
-                child: HomePointsCard(
-                  points: _mockPoints,
-                  pointsToNextReward: _mockPointsToNext,
-                  nextRewardThreshold: _mockNextRewardAt,
+              sliver: SliverToBoxAdapter(
+                child: walletAsync.customWhen(
+                  ref: ref,
+                  refreshable: pointsWalletProvider.future,
+                  loading: () => const HomePointsCardShimmer(),
+                  data: (wallet) => HomePointsCard(wallet: wallet),
                 ),
               ),
             ),
@@ -64,7 +80,7 @@ class HomeScreen extends StatelessWidget {
                   height: 54,
                   radius: 12,
                   isValid: true,
-                  onPressed: () {},
+                  onPressed: () => Get.to(() => const ScanScreen()),
                   widget: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     mainAxisSize: MainAxisSize.min,
@@ -105,7 +121,7 @@ class HomeScreen extends StatelessWidget {
                     HomeQuickActionItem(
                       label: 'History'.tr,
                       iconAsset: AppAssets.homeHistory,
-                      onTap: () {},
+                      onTap: () => Get.to(() => const ScanHistoryScreen()),
                     ),
                     HomeQuickActionItem(
                       label: 'FAQs'.tr,
@@ -129,28 +145,45 @@ class HomeScreen extends StatelessWidget {
               ),
             ),
             const SliverToBoxAdapter(child: Gap(14)),
-            SliverPadding(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-              sliver: SliverList(
-                delegate: SliverChildBuilderDelegate(
-                  (context, index) {
-                    final activity = _mockActivities[index];
-                    return Padding(
-                      padding: EdgeInsets.only(
-                        bottom: index < _mockActivities.length - 1 ? 12 : 0,
-                      ),
-                      child: HomeActivityItem(
-                        title: activity.titleKey.tr,
-                        date: activity.date,
-                        doctorName: _mockUserName,
-                        points: activity.points,
-                        imageAsset: activity.imageAsset,
-                      ),
-                    );
-                  },
-                  childCount: _mockActivities.length,
-                ),
+            historyAsync.customWhen(
+              ref: ref,
+              refreshable: scanHistoryProvider.future,
+              loading: () => const SliverToBoxAdapter(
+                child: _RecentActivityShimmer(),
               ),
+              data: (page) {
+                final items = page.items.take(_recentHistoryLimit).toList();
+                if (items.isEmpty) {
+                  return SliverPadding(
+                    padding: const EdgeInsets.symmetric(horizontal: 20),
+                    sliver: SliverToBoxAdapter(
+                      child: Text(
+                        'No scan history found'.tr,
+                        style: AppFont.font14W500Grey2.copyWith(
+                          color: Colors.white.withAlpha(179),
+                        ),
+                      ),
+                    ),
+                  );
+                }
+
+                return SliverPadding(
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  sliver: SliverList(
+                    delegate: SliverChildBuilderDelegate(
+                      (context, index) {
+                        return Padding(
+                          padding: EdgeInsets.only(
+                            bottom: index < items.length - 1 ? 12 : 0,
+                          ),
+                          child: ScanHistoryItemCard(item: items[index]),
+                        );
+                      },
+                      childCount: items.length,
+                    ),
+                  ),
+                );
+              },
             ),
             SliverToBoxAdapter(
               child: Gap(bottomInset + _navReserve + 16),
@@ -162,25 +195,23 @@ class HomeScreen extends StatelessWidget {
   }
 }
 
-class _MockActivity {
-  const _MockActivity({
-    required this.titleKey,
-    required this.date,
-    required this.points,
-    required this.imageAsset,
-  });
+class _RecentActivityShimmer extends StatelessWidget {
+  const _RecentActivityShimmer();
 
-  final String titleKey;
-  final String date;
-  final int points;
-  final String imageAsset;
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 20),
+      child: ShimmerEffect(
+        enable: true,
+        child: Container(
+          height: 80,
+          decoration: BoxDecoration(
+            color: const Color(0xFF1A2B4A),
+            borderRadius: BorderRadius.circular(14),
+          ),
+        ),
+      ),
+    );
+  }
 }
-
-const _mockActivities = [
-  _MockActivity(
-    titleKey: 'Product Scanned',
-    date: '11 May 2026',
-    points: 120,
-    imageAsset: AppAssets.homeIcon1,
-  ),
-];

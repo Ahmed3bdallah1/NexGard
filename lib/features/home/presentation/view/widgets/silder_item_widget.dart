@@ -1,8 +1,5 @@
-import 'package:NexGard/config/app_color.dart';
-import 'package:NexGard/helper/responsive.dart';
-import 'package:flutter/material.dart';
-import 'package:shimmer/shimmer.dart';
-import '../../../../../../ui/shared_widgets/image_or_svg.dart';
+import 'package:NexGard/ui/shared_widgets/shimmer_effect.dart';
+import 'package:flutter/material.dart';import '../../../../../../ui/shared_widgets/image_or_svg.dart';
 import '../../../domain/entities/ad_entity.dart';
 
 class SliderItem extends StatelessWidget {
@@ -42,14 +39,13 @@ class SliderShimmerItem extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 5),
-      child: Shimmer.fromColors(
-        baseColor: AppColor.black.withAlpha(23),
-        highlightColor: Colors.grey.withAlpha(153),
+      child: ShimmerEffect(
+        enable: true,
         child: Container(
-          height: size??160,
+          height: size ?? 160,
           width: size,
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: ShimmerColors.placeholder,
             borderRadius: BorderRadius.circular(12),
           ),
         ),
