@@ -1,11 +1,12 @@
 class NotificationEntity {
-  final int id;
+  final String id;
   final String title;
   final String body;
   final String? type;
   final bool isRead;
+  final DateTime? readAt;
   final DateTime? createdAt;
-  final Map<String, dynamic>? metadata;
+  final Map<String, dynamic>? meta;
 
   NotificationEntity({
     required this.id,
@@ -13,23 +14,37 @@ class NotificationEntity {
     required this.body,
     this.type,
     required this.isRead,
+    this.readAt,
     this.createdAt,
-    this.metadata,
+    this.meta,
   });
 
   factory NotificationEntity.fromJson(Map<String, dynamic> json) {
+    final rawMeta = json['meta'] ?? json['metadata'];
     return NotificationEntity(
-      id: json['id'] is int ? json['id'] as int : int.parse('${json['id']}'),
+      id: json['id']?.toString() ?? '',
       title: json['title']?.toString() ?? '',
       body: json['body']?.toString() ?? '',
       type: json['type']?.toString(),
       isRead: json['isRead'] == true,
+      readAt: json['readAt'] == null
+          ? null
+          : DateTime.tryParse(json['readAt'].toString()),
       createdAt: json['createdAt'] == null
           ? null
           : DateTime.tryParse(json['createdAt'].toString()),
-      metadata: json['metadata'] is Map
-          ? Map<String, dynamic>.from(json['metadata'] as Map)
-          : null,
+      meta: rawMeta is Map ? Map<String, dynamic>.from(rawMeta) : null,
     );
   }
+
+  Map<String, dynamic> toJson() => {
+        'id': id,
+        'title': title,
+        'body': body,
+        'type': type,
+        'isRead': isRead,
+        'readAt': readAt?.toIso8601String(),
+        'createdAt': createdAt?.toIso8601String(),
+        'meta': meta,
+      };
 }

@@ -6,7 +6,7 @@ import '../entities/notification_entity.dart';
 abstract class NotificationsRepo {
   Future<Either<Failure, List<NotificationEntity>>> getNotifications();
 
-  Future<Either<Failure, bool>> markAsRead(int id);
+  Future<Either<Failure, bool>> markAsRead(String id);
 
   Future<Either<Failure, bool>> markAllAsRead();
 }

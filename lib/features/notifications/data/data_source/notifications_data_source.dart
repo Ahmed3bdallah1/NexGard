@@ -5,7 +5,7 @@ import '../../domain/entities/notification_entity.dart';
 abstract class NotificationsDataSource {
   Future<List<NotificationEntity>> getNotifications();
 
-  Future<void> markAsRead(int id);
+  Future<void> markAsRead(String id);
 
   Future<void> markAllAsRead();
 }
@@ -28,9 +28,9 @@ class NotificationsDataSourceImpl implements NotificationsDataSource {
   }
 
   @override
-  Future<void> markAsRead(int id) async {
+  Future<void> markAsRead(String id) async {
     await apiService.patch(
-      url: ApiPath.notificationRead(id.toString()),
+      url: ApiPath.notificationRead(id),
       returnDataOnly: false,
     );
   }

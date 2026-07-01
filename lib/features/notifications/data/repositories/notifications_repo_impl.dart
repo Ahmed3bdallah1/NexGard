@@ -22,7 +22,7 @@ class NotificationsRepoImpl implements NotificationsRepo {
   }
 
   @override
-  Future<Either<Failure, bool>> markAsRead(int id) async {
+  Future<Either<Failure, bool>> markAsRead(String id) async {
     try {
       await dataSource.markAsRead(id);
       return const Right(true);

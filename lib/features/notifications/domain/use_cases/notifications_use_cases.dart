@@ -17,13 +17,13 @@ class FetchNotificationsUseCase
   }
 }
 
-class MarkNotificationReadUseCase extends UseCaseParam<bool, int> {
+class MarkNotificationReadUseCase extends UseCaseParam<bool, String> {
   final NotificationsRepo repo;
 
   MarkNotificationReadUseCase(this.repo);
 
   @override
-  Future<Either<Failure, bool>> call(int id) => repo.markAsRead(id);
+  Future<Either<Failure, bool>> call(String id) => repo.markAsRead(id);
 }
 
 class MarkAllNotificationsReadUseCase extends UseCaseNoParam<bool> {
