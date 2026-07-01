@@ -1,4 +1,5 @@
 import 'package:NexGard/config/app_font.dart';
+import 'package:NexGard/features/support/presentation/managers/support_navigation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -50,13 +51,15 @@ class AuthTermsCheckbox extends StatelessWidget {
                 TextSpan(
                   text: 'Service'.tr,
                   style: linkStyle,
-                  recognizer: TapGestureRecognizer()..onTap = () {},
+                  recognizer: TapGestureRecognizer()
+                    ..onTap = openTermsAndConditionsScreen,
                 ),
                 TextSpan(text: ' ${'and'.tr} '),
                 TextSpan(
                   text: 'Privacy Policy'.tr,
                   style: linkStyle,
-                  recognizer: TapGestureRecognizer()..onTap = () {},
+                  recognizer: TapGestureRecognizer()
+                    ..onTap = openPrivacyPolicyScreen,
                 ),
               ],
             ),

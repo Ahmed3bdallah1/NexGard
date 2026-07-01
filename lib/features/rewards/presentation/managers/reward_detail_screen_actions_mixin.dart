@@ -76,6 +76,7 @@ mixin RewardDetailScreenActionsMixin<T extends ConsumerStatefulWidget>
       backgroundColor: Colors.transparent,
       isDismissible: false,
       enableDrag: false,
+      scrollControlDisabledMaxHeightRatio: .8,
       builder: (sheetContext) => RedeemCodeBottomSheet(
         result: result,
         onDone: () => Navigator.of(sheetContext).pop(),

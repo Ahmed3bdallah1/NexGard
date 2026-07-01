@@ -1,5 +1,6 @@
 import 'package:NexGard/config/app_font.dart';
 import 'package:NexGard/config/app_assets.dart';
+import 'package:NexGard/features/support/presentation/managers/support_navigation.dart';
 import 'package:NexGard/features/more/presentation/managers/more_screen_actions_mixin.dart';
 import 'package:NexGard/features/more/presentation/view/widgets/more_menu_item.dart';
 import 'package:NexGard/features/more/presentation/view/widgets/more_menu_section.dart';
@@ -184,6 +185,18 @@ class _MoreScreenState extends ConsumerState<MoreScreen>
                       ),
                     ),
                     onTap: openContactSupport,
+                  ),
+                  MoreMenuItem(
+                    title: 'Privacy Policy'.tr,
+                    subtitle: 'Read how we handle your data.'.tr,
+                    leading: MoreMenuIcon(
+                      child: Icon(
+                        Icons.privacy_tip_outlined,
+                        color: AppColor.primary,
+                        size: 22,
+                      ),
+                    ),
+                    onTap: openPrivacyPolicyScreen,
                   ),
                   MoreMenuItem(
                     title: 'Terms & Conditions'.tr,

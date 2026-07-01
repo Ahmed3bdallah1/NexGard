@@ -33,7 +33,7 @@ class RewardsScreen extends ConsumerWidget {
       backgroundColor: Colors.transparent,
       floatingActionButton: Padding(
         padding: EdgeInsets.only(bottom: bottomInset + 12),
-        child: ChatFab(onTap: () {}),
+        child: const ChatFab(),
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
       body: SafeArea(

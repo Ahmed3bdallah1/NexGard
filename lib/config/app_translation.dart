@@ -113,6 +113,61 @@ class Translation extends Translations {
           "Scan Product": "مسح المنتج",
           "History": "السجل",
           "FAQs": "الأسئلة الشائعة",
+          "Help Center": "مركز المساعدة",
+          "Type a message": "اكتب رسالة",
+          "help_center_date_label": "الجمعة، 18 يوليو",
+          "help_msg_user_question": "هل هذا لا يزال متاحاً؟",
+          "help_msg_support_available": "نعم، لا يزال متاحاً",
+          "help_msg_support_details":
+              "إنه في حالة ممتازة، ويأتي مع العلبة الأصلية والكابل والصندوق.",
+          "help_msg_time_1000": "10.00",
+          "help_msg_time_1005": "10.05",
+          "faq_q_earn_points": "كيف أكسب النقاط؟",
+          "faq_a_earn_points":
+              "امسح منتجات NexGard المعتمدة عبر التطبيق لكسب النقاط. تُضاف النقاط إلى محفظتك بعد الموافقة على المسح.",
+          "faq_q_redeem_rewards": "كيف أستبدل المكافآت؟",
+          "faq_a_redeem_rewards":
+              "انتقل إلى المكافآت، اختر مكافأة لديك نقاط كافية لها، ثم اضغط استبدال المكافأة للحصول على رمز الاستبدال.",
+          "faq_q_scan_products": "أين يمكنني مسح المنتجات؟",
+          "faq_a_scan_products":
+              "يمكنك المسح من الصفحة الرئيسية أو من تفاصيل المنتج. استخدم كاميرا هاتفك لمسح رمز QR على عبوة المنتج.",
+          "faq_q_points_expiry": "كم مدة صلاحية نقاطي؟",
+          "faq_a_points_expiry":
+              "تبقى النقاط المتاحة في محفظتك حتى تستخدمها لاستبدال مكافأة، ما لم يُذكر خلاف ذلك في شروط العرض.",
+          "faq_q_contact_support": "من يمكنني التواصل معه للدعم؟",
+          "faq_a_contact_support":
+              "اضغط على أيقونة الدردشة في أي شاشة للوصول إلى مركز المساعدة والتواصل مع فريق الدعم.",
+          "privacy_section_intro_title": "مقدمة",
+          "privacy_section_intro_body":
+              "توضح سياسة الخصوصية هذه كيفية جمع NexGard واستخدامها وحماية معلوماتك الشخصية عند استخدام التطبيق.",
+          "privacy_section_collect_title": "البيانات التي نجمعها",
+          "privacy_section_collect_body":
+              "قد نجمع معلومات الحساب وتفاصيل الحيوانات الأليفة وسجل المسح ومعلومات الجهاز اللازمة لتقديم خدماتنا.",
+          "privacy_section_use_title": "كيف نستخدم بياناتك",
+          "privacy_section_use_body":
+              "نستخدم بياناتك لإدارة حسابك وتتبع النقاط ومعالجة المكافآت وتحسين تجربة التطبيق.",
+          "privacy_section_share_title": "مشاركة البيانات",
+          "privacy_section_share_body":
+              "لا نبيع بياناتك الشخصية. قد نشارك المعلومات الضرورية فقط مع شركاء موثوقين لتقديم خدمات التطبيق.",
+          "privacy_section_rights_title": "حقوقك",
+          "privacy_section_rights_body":
+              "يمكنك طلب الوصول إلى بياناتك أو تحديثها أو حذف حسابك من خلال إعدادات التطبيق أو بالتواصل مع الدعم.",
+          "terms_section_intro_title": "مقدمة",
+          "terms_section_intro_body":
+              "باستخدامك تطبيق NexGard، فإنك توافق على هذه الشروط والأحكام. يرجى قراءتها بعناية.",
+          "terms_section_account_title": "حسابك",
+          "terms_section_account_body":
+              "أنت مسؤول عن الحفاظ على سرية بيانات تسجيل الدخول وعن جميع الأنشطة التي تتم عبر حسابك.",
+          "terms_section_points_title": "النقاط والمسح",
+          "terms_section_points_body":
+              "تُمنح النقاط عند مسح منتجات معتمدة. نحتفظ بالحق في مراجعة المسحات ورفض المسحات غير الصالحة.",
+          "terms_section_rewards_title": "المكافآت",
+          "terms_section_rewards_body":
+              "تخضع المكافآت لتوفر النقاط وشروط كل عرض. رموز الاستبدال غير قابلة للتحويل ما لم يُذكر خلاف ذلك.",
+          "terms_section_liability_title": "حدود المسؤولية",
+          "terms_section_liability_body":
+              "يُقدَّم التطبيق كما هو ضمن الحدود التي يسمح بها القانون. قد نحدّث هذه الشروط من وقت لآخر.",
+          "Read how we handle your data.": "اطلع على كيفية تعاملنا مع بياناتك.",
           "Recently Activity": "النشاط الأخير",
           "Product Scanned": "تم مسح المنتج",
           "+%s Points": "+%s نقطة",
@@ -886,6 +941,61 @@ class Translation extends Translations {
           "Scan Product": "Scan Product",
           "History": "History",
           "FAQs": "FAQs",
+          "Help Center": "Help Center",
+          "Type a message": "Type a message",
+          "help_center_date_label": "Friday, 18 Jul",
+          "help_msg_user_question": "Is this still available?",
+          "help_msg_support_available": "Yes, it's still available",
+          "help_msg_support_details":
+              "It's in excellent condition, comes with the original case, cable, and box.",
+          "help_msg_time_1000": "10.00",
+          "help_msg_time_1005": "10.05",
+          "faq_q_earn_points": "How do I earn points?",
+          "faq_a_earn_points":
+              "Scan eligible NexGard products in the app to earn points. Points are added to your wallet after your scan is approved.",
+          "faq_q_redeem_rewards": "How do I redeem rewards?",
+          "faq_a_redeem_rewards":
+              "Go to Rewards, choose a reward you have enough points for, then tap Redeem Reward to receive your redeem code.",
+          "faq_q_scan_products": "Where can I scan products?",
+          "faq_a_scan_products":
+              "You can scan from the home screen or product details. Use your phone camera to scan the QR code on the product pack.",
+          "faq_q_points_expiry": "How long do my points last?",
+          "faq_a_points_expiry":
+              "Available points remain in your wallet until you redeem a reward, unless otherwise stated in a promotion.",
+          "faq_q_contact_support": "Who can I contact for support?",
+          "faq_a_contact_support":
+              "Tap the chat icon on any screen to open the Help Center and reach our support team.",
+          "privacy_section_intro_title": "Introduction",
+          "privacy_section_intro_body":
+              "This Privacy Policy explains how NexGard collects, uses, and protects your personal information when you use the app.",
+          "privacy_section_collect_title": "Data We Collect",
+          "privacy_section_collect_body":
+              "We may collect account information, pet details, scan history, and device information needed to provide our services.",
+          "privacy_section_use_title": "How We Use Your Data",
+          "privacy_section_use_body":
+              "We use your data to manage your account, track points, process rewards, and improve the app experience.",
+          "privacy_section_share_title": "Sharing Data",
+          "privacy_section_share_body":
+              "We do not sell your personal data. We may share necessary information only with trusted partners to deliver app services.",
+          "privacy_section_rights_title": "Your Rights",
+          "privacy_section_rights_body":
+              "You can request access to, update, or delete your account through app settings or by contacting support.",
+          "terms_section_intro_title": "Introduction",
+          "terms_section_intro_body":
+              "By using the NexGard app, you agree to these Terms & Conditions. Please read them carefully.",
+          "terms_section_account_title": "Your Account",
+          "terms_section_account_body":
+              "You are responsible for keeping your login details secure and for all activity under your account.",
+          "terms_section_points_title": "Points & Scanning",
+          "terms_section_points_body":
+              "Points are awarded for scanning eligible products. We reserve the right to review scans and reject invalid submissions.",
+          "terms_section_rewards_title": "Rewards",
+          "terms_section_rewards_body":
+              "Rewards depend on point availability and each offer's terms. Redeem codes are non-transferable unless stated otherwise.",
+          "terms_section_liability_title": "Limitation of Liability",
+          "terms_section_liability_body":
+              "The app is provided as-is to the extent permitted by law. We may update these terms from time to time.",
+          "Read how we handle your data.": "Read how we handle your data.",
           "Recently Activity": "Recently Activity",
           "Product Scanned": "Product Scanned",
           "+%s Points": "+%s Points",

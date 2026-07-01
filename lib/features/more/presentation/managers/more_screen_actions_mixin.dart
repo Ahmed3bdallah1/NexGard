@@ -1,3 +1,4 @@
+import 'package:NexGard/features/support/presentation/managers/support_navigation.dart';
 import 'package:NexGard/features/scans/presentation/view/scan_history_screen.dart';
 import 'package:NexGard/features/products/presentation/view/products_screen.dart';
 import 'package:NexGard/features/notifications/presentation/view/notifications_screen.dart';
@@ -27,15 +28,9 @@ mixin MoreScreenActionsMixin<T extends ConsumerStatefulWidget>
     UIHelper.showSnackBar('How It Works coming soon'.tr, context);
   }
 
-  void openFaqs() {
-    UIHelper.showSnackBar('FAQs coming soon'.tr, context);
-  }
+  void openFaqs() => openFaqsScreen();
 
-  void openContactSupport() {
-    UIHelper.showSnackBar('Contact Support coming soon'.tr, context);
-  }
+  void openContactSupport() => openHelpCenter();
 
-  void openTermsAndConditions() {
-    UIHelper.showSnackBar('Terms & Conditions coming soon'.tr, context);
-  }
+  void openTermsAndConditions() => openTermsAndConditionsScreen();
 }

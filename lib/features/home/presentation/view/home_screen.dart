@@ -10,6 +10,7 @@ import 'package:NexGard/features/points/presentation/managers/points_provider.da
 import 'package:NexGard/features/profile/presentation/utils/profile_display.dart';
 import 'package:NexGard/core/service/local_data_manager.dart';
 import 'package:NexGard/features/scans/presentation/managers/scan_history_provider.dart';
+import 'package:NexGard/features/support/presentation/managers/support_navigation.dart';
 import 'package:NexGard/features/scans/presentation/view/scan_history_screen.dart';
 import 'package:NexGard/features/scans/presentation/view/scan_screen.dart';
 import 'package:NexGard/features/scans/presentation/view/widgets/scan_history_item_card.dart';
@@ -43,7 +44,7 @@ class HomeScreen extends ConsumerWidget {
       backgroundColor: Colors.transparent,
       floatingActionButton: Padding(
         padding: EdgeInsets.only(bottom: bottomInset + 12),
-        child: ChatFab(onTap: () {}),
+        child: const ChatFab(),
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
       body: SafeArea(
@@ -126,7 +127,7 @@ class HomeScreen extends ConsumerWidget {
                     HomeQuickActionItem(
                       label: 'FAQs'.tr,
                       iconAsset: AppAssets.homeFaq,
-                      onTap: () {},
+                      onTap: openFaqsScreen,
                     ),
                   ],
                 ),

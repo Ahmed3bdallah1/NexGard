@@ -1,3 +1,4 @@
+import 'package:NexGard/features/support/presentation/managers/support_navigation.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
@@ -14,7 +15,7 @@ class ChatFab extends StatelessWidget {
     return Material(
       color: Colors.transparent,
       child: InkWell(
-        onTap: onTap,
+        onTap: onTap ?? openHelpCenter,
         customBorder: const CircleBorder(),
         splashFactory: InkRipple.splashFactory,
         splashColor: const Color(0xFF0B1528).withAlpha(26),
