@@ -8,7 +8,7 @@ import 'package:NexGard/features/root/presentation/managers/root_view_actions_mi
 import 'package:NexGard/features/root/presentation/utils/root_nav_items.dart';
 import 'package:NexGard/features/root/presentation/view/widgets/nexgard_bottom_nav_bar.dart';
 import 'package:NexGard/packages/flutter_close_app.dart';
-import 'package:NexGard/ui/ui.dart';
+import 'package:NexGard/features/scans/presentation/view/scan_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:get/get.dart';
@@ -64,6 +64,6 @@ class _RootViewState extends ConsumerState<RootView>
   }
 
   void onScanTap(BuildContext context) {
-    UIHelper.showSnackBar('Scan'.tr, context);
+    Get.to(() => const ScanScreen());
   }
 }
