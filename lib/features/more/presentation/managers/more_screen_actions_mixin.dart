@@ -1,3 +1,5 @@
+import 'package:NexGard/features/scans/presentation/view/scan_history_screen.dart';
+import 'package:NexGard/features/products/presentation/view/products_screen.dart';
 import 'package:NexGard/features/notifications/presentation/view/notifications_screen.dart';
 import 'package:NexGard/features/profile/presentation/view/personal_info_screen.dart';
 import 'package:NexGard/features/root/presentation/managers/root_controller.dart';
@@ -15,15 +17,11 @@ mixin MoreScreenActionsMixin<T extends ConsumerStatefulWidget>
     ref.read(rootIndex.notifier).setSelectedTab(RootTab.pets);
   }
 
-  void openScanHistory() {
-    UIHelper.showSnackBar('Scan History coming soon'.tr, context);
-  }
+  void openScanHistory() => Get.to(() => const ScanHistoryScreen());
 
   void openNotifications() => Get.to(() => const NotificationsScreen());
 
-  void openProductsInfo() {
-    UIHelper.showSnackBar('Products Info coming soon'.tr, context);
-  }
+  void openProductsInfo() => Get.to(() => const ProductsScreen());
 
   void openHowItWorks() {
     UIHelper.showSnackBar('How It Works coming soon'.tr, context);

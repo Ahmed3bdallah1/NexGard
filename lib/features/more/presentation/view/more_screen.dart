@@ -38,6 +38,7 @@ class _MoreScreenState extends ConsumerState<MoreScreen>
     final bottomInset = MediaQuery.paddingOf(context).bottom;
 
     return SafeArea(
+      bottom: false,
       child: CustomScrollView(
         slivers: [
           SliverPadding(
