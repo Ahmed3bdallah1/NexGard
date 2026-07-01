@@ -1,5 +1,5 @@
-import 'dart:io';
 import 'package:NexGard/config/app_theme.dart';
+import 'package:NexGard/config/slide_from_start_transition.dart';
 import 'package:NexGard/setup_services.dart';
 import 'package:NexGard/ui/shared_widgets/app_background.dart';
 import 'package:NexGard/ui/ui.dart';
@@ -59,7 +59,7 @@ class MyApp extends ConsumerWidget {
           },
           child: GetMaterialApp(
             supportedLocales: Language.values.map((e) => e.locale).toList(),
-            defaultTransition: Platform.isIOS ? Transition.cupertino : null,
+            customTransition: SlideFromStartTransition(),
             localizationsDelegates: const [
               GlobalMaterialLocalizations.delegate,
               GlobalWidgetsLocalizations.delegate,

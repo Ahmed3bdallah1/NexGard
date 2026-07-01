@@ -207,27 +207,39 @@ class CustomTextField<T> extends StatelessWidget {
             validationMessages: validation,
             onChanged: onChanged,
           )
-        : ReactiveDropdownField<T>(
-            iconEnabledColor:
-                darkSurface ? Colors.white : AppColor.primary,
-            iconDisabledColor: AppColor.disabled,
-            itemHeight: kMinInteractiveDimension,
-            isDense: lightSurface,
-            icon: ignore && hideSelectableIconIfIgnore
-                ? const SizedBox.shrink()
-                : null,
-            formControl: formControlName != null ? null : control,
-            onTap: onTap == null
-                ? null
-                : (controller) {
-                    onTap!.call();
-                  },
-            onChanged: onChanged,
-            style: inputTextStyle,
-            formControlName: formControlName,
-            decoration: decoration,
-            items: items!,
-            validationMessages: validation,
+        : Theme(
+            data: Theme.of(context).copyWith(
+              canvasColor: darkFill,
+              textTheme: Theme.of(context).textTheme.apply(
+                    bodyColor: Colors.white,
+                    displayColor: Colors.white,
+                  ),
+            ),
+            child: ReactiveDropdownField<T>(
+              dropdownColor: darkFill,
+              focusColor: Colors.white.withAlpha(26),
+              borderRadius: BorderRadius.circular(radius),
+              iconEnabledColor:
+                  darkSurface ? Colors.white : AppColor.primary,
+              iconDisabledColor: AppColor.disabled,
+              itemHeight: kMinInteractiveDimension,
+              isDense: lightSurface,
+              icon: ignore && hideSelectableIconIfIgnore
+                  ? const SizedBox.shrink()
+                  : null,
+              formControl: formControlName != null ? null : control,
+              onTap: onTap == null
+                  ? null
+                  : (controller) {
+                      onTap!.call();
+                    },
+              onChanged: onChanged,
+              style: inputTextStyle,
+              formControlName: formControlName,
+              decoration: decoration,
+              items: items!,
+              validationMessages: validation,
+            ),
           );
     return Column(
       children: [
