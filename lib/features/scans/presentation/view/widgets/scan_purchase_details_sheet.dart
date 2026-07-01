@@ -310,42 +310,51 @@ class _ClinicFields extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final clinicsAsync = ref.watch(clinicsProvider);
-    final clinicId = formGroup.control('clinicId').value as String? ?? '';
 
     return clinicsAsync.customWhen(
       ref: ref,
       refreshable: clinicsProvider.future,
       loading: () => const Center(child: LoadingWidget()),
-      data: (page) => Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          CustomTextField<String>(
-            style: 3,
-            labelText: 'Clinic'.tr,
-            hintText: 'Choose clinic'.tr,
-            formControlName: 'clinicId',
-            type: TextFieldType.selectable,
-            radius: 12,
-            items: page.clinics
-                .map(
-                  (clinic) => DropdownMenuItem<String>(
-                    value: clinic.id,
-                    child: Text(clinic.displayLabel),
-                  ),
+      data: (page) => ReactiveFormConsumer(
+        builder: (context, form, _) {
+          final clinicId =
+              form.control('clinicId').value as String? ?? '';
+
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              CustomTextField<String>(
+                style: 3,
+                labelText: 'Clinic'.tr,
+                hintText: 'Choose clinic'.tr,
+                formControlName: 'clinicId',
+                type: TextFieldType.selectable,
+                radius: 12,
+                items: page.clinics
+                    .map(
+                      (clinic) => DropdownMenuItem<String>(
+                        value: clinic.id,
+                        child: Text(clinic.displayLabel),
+                      ),
+                    )
+                    .toList(),
+                onChanged: (_) {
+                  form.control('doctorId').reset();
+                },
+              ),
+              const Gap(18),
+              if (clinicId.isEmpty)
+                _PlaceholderField(
+                  label: 'Doctor'.tr,
+                  hint: 'Select clinic first'.tr,
                 )
-                .toList(),
-            onChanged: (_) {
-              formGroup.control('doctorId').reset();
-            },
-          ),
-          const Gap(18),
-          if (clinicId.isEmpty)
-            _PlaceholderField(label: 'Doctor'.tr, hint: 'Select clinic first'.tr)
-          else
-            _DoctorField(clinicId: clinicId, formGroup: formGroup),
-          const Gap(18),
-          _PetField(formGroup: formGroup),
-        ],
+              else
+                _DoctorField(clinicId: clinicId, formGroup: formGroup),
+              const Gap(18),
+              _PetField(formGroup: formGroup),
+            ],
+          );
+        },
       ),
     );
   }
