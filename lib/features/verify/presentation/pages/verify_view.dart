@@ -10,7 +10,7 @@ import 'package:get/get.dart';
 import '../../domain/repositories/verification_repo.dart';
 import '../manager/verify_provider.dart';
 
-const int _kOtpLength = 5;
+const int _kOtpLength = 6;
 
 final codeProvider = StateProvider.autoDispose<String?>((ref) => null);
 
@@ -53,8 +53,8 @@ class VerifyView extends ConsumerWidget {
             builder: (context, constraints) {
               return Padding(
                 padding: EdgeInsets.only(
-                  left: 24,
-                  right: 24,
+                  left: 12,
+                  right: 12,
                   bottom: MediaQuery.viewInsetsOf(context).bottom,
                 ),
                 child: SizedBox(

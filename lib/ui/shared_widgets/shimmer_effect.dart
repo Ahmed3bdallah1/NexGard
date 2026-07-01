@@ -3,6 +3,25 @@ import 'package:shimmer/shimmer.dart';
 
 import '../../helper/responsive.dart';
 
+abstract class ShimmerColors {
+  static const Color base = Color(0xFF142038);
+  static const Color highlight = Color(0xFF2A4166);
+  static const Color placeholder = Color(0xFF1A2B4A);
+
+  static const LinearGradient gradient = LinearGradient(
+    colors: [
+      base,
+      highlight,
+      base,
+    ],
+    stops: [
+      0.35,
+      0.5,
+      0.65,
+    ],
+  );
+}
+
 class ShimmerEffect extends StatelessWidget {
   const ShimmerEffect({super.key, required this.child, required this.enable});
 
@@ -14,18 +33,7 @@ class ShimmerEffect extends StatelessWidget {
     responsiveInit(context);
     if (!enable) return child;
     return Shimmer(
-      gradient: LinearGradient(
-        colors: [
-          Colors.grey[300]!,
-          Colors.grey[100]!,
-          Colors.grey[300]!,
-        ],
-        stops: const [
-          0.4,
-          0.5,
-          0.6,
-        ],
-      ),
+      gradient: ShimmerColors.gradient,
       child: child,
     );
   }

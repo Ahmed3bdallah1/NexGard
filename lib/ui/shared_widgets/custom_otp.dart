@@ -32,7 +32,7 @@ class CustomOTP extends StatelessWidget {
     final isDark = fieldStyle == OtpFieldStyle.dark;
     const darkFill = Color(0xFF1A2B4A);
     final boxWidth = fieldWidth ?? (isDark ? 54.0 : 52.0);
-    final boxHeight = isDark ? 54.0 : 56.0;
+    final boxHeight = 68.0;
 
     final textStyle = isDark
         ? AppFont.font18W700NearlyWhite.copyWith(

@@ -12,6 +12,34 @@ import 'package:NexGard/features/home/domain/use_case/fetch_services_use_case.da
 import 'package:NexGard/features/home/data/repostories/ads_repo_imp.dart';
 import 'package:NexGard/features/home/domain/repositories/ads_repo.dart';
 import 'package:NexGard/features/home/domain/use_case/fetch_ads_use_case.dart';
+import 'package:NexGard/features/pets/data/data_source/pets_data_source.dart';
+import 'package:NexGard/features/pets/data/repositories/pets_repo_impl.dart';
+import 'package:NexGard/features/pets/domain/repositories/pets_repo.dart';
+import 'package:NexGard/features/pets/domain/use_case/pets_use_cases.dart';
+import 'package:NexGard/features/products/data/data_source/products_data_source.dart';
+import 'package:NexGard/features/products/data/repositories/products_repo_impl.dart';
+import 'package:NexGard/features/products/domain/repositories/products_repo.dart';
+import 'package:NexGard/features/products/domain/use_case/products_use_cases.dart';
+import 'package:NexGard/features/clinics/data/data_source/clinics_data_source.dart';
+import 'package:NexGard/features/clinics/data/repositories/clinics_repo_impl.dart';
+import 'package:NexGard/features/clinics/domain/repositories/clinics_repo.dart';
+import 'package:NexGard/features/clinics/domain/use_case/clinics_use_cases.dart';
+import 'package:NexGard/features/points/data/data_source/points_data_source.dart';
+import 'package:NexGard/features/points/data/repositories/points_repo_impl.dart';
+import 'package:NexGard/features/points/domain/repositories/points_repo.dart';
+import 'package:NexGard/features/points/domain/use_case/points_use_cases.dart';
+import 'package:NexGard/features/stores/data/data_source/stores_data_source.dart';
+import 'package:NexGard/features/stores/data/repositories/stores_repo_impl.dart';
+import 'package:NexGard/features/stores/domain/repositories/stores_repo.dart';
+import 'package:NexGard/features/stores/domain/use_case/stores_use_cases.dart';
+import 'package:NexGard/features/scans/data/data_source/scans_data_source.dart';
+import 'package:NexGard/features/scans/data/repositories/scans_repo_impl.dart';
+import 'package:NexGard/features/scans/domain/repositories/scans_repo.dart';
+import 'package:NexGard/features/scans/domain/use_case/scans_use_cases.dart';
+import 'package:NexGard/features/rewards/data/data_source/rewards_data_source.dart';
+import 'package:NexGard/features/rewards/data/repositories/rewards_repo_impl.dart';
+import 'package:NexGard/features/rewards/domain/repositories/rewards_repo.dart';
+import 'package:NexGard/features/rewards/domain/use_case/rewards_use_cases.dart';
 import 'package:NexGard/features/notifications/data/data_source/notifications_data_source.dart';
 import 'package:NexGard/features/notifications/data/repositories/notifications_repo_impl.dart';
 import 'package:NexGard/features/notifications/domain/repositories/notifications_repo.dart';
@@ -144,6 +172,76 @@ Future setupLocator() async {
       () => GetProfileUseCase(getIt<ProfileRepo>()));
   getIt.registerLazySingleton<UpdateProfileUseCase>(
       () => UpdateProfileUseCase(getIt<ProfileRepo>()));
+
+  /// Pets
+  getIt.registerLazySingleton<PetsDataSource>(
+      () => PetsDataSourceImpl(getIt<ApiService>()));
+  getIt.registerLazySingleton<PetsRepo>(
+      () => PetsRepoImpl(getIt<PetsDataSource>()));
+  getIt.registerLazySingleton<FetchPetTypesUseCase>(
+      () => FetchPetTypesUseCase(getIt<PetsRepo>()));
+  getIt.registerLazySingleton<FetchPetsUseCase>(
+      () => FetchPetsUseCase(getIt<PetsRepo>()));
+  getIt.registerLazySingleton<CreatePetUseCase>(
+      () => CreatePetUseCase(getIt<PetsRepo>()));
+
+  /// Products
+  getIt.registerLazySingleton<ProductsDataSource>(
+      () => ProductsDataSourceImpl(getIt<ApiService>()));
+  getIt.registerLazySingleton<ProductsRepo>(
+      () => ProductsRepoImpl(getIt<ProductsDataSource>()));
+  getIt.registerLazySingleton<FetchProductsUseCase>(
+      () => FetchProductsUseCase(getIt<ProductsRepo>()));
+  getIt.registerLazySingleton<FetchProductDetailUseCase>(
+      () => FetchProductDetailUseCase(getIt<ProductsRepo>()));
+
+  /// Clinics
+  getIt.registerLazySingleton<ClinicsDataSource>(
+      () => ClinicsDataSourceImpl(getIt<ApiService>()));
+  getIt.registerLazySingleton<ClinicsRepo>(
+      () => ClinicsRepoImpl(getIt<ClinicsDataSource>()));
+  getIt.registerLazySingleton<FetchClinicsUseCase>(
+      () => FetchClinicsUseCase(getIt<ClinicsRepo>()));
+  getIt.registerLazySingleton<FetchDoctorsUseCase>(
+      () => FetchDoctorsUseCase(getIt<ClinicsRepo>()));
+
+  /// Points
+  getIt.registerLazySingleton<PointsDataSource>(
+      () => PointsDataSourceImpl(getIt<ApiService>()));
+  getIt.registerLazySingleton<PointsRepo>(
+      () => PointsRepoImpl(getIt<PointsDataSource>()));
+  getIt.registerLazySingleton<FetchPointsWalletUseCase>(
+      () => FetchPointsWalletUseCase(getIt<PointsRepo>()));
+
+  /// Stores
+  getIt.registerLazySingleton<StoresDataSource>(
+      () => StoresDataSourceImpl(getIt<ApiService>()));
+  getIt.registerLazySingleton<StoresRepo>(
+      () => StoresRepoImpl(getIt<StoresDataSource>()));
+  getIt.registerLazySingleton<FetchStoresUseCase>(
+      () => FetchStoresUseCase(getIt<StoresRepo>()));
+
+  /// Scans
+  getIt.registerLazySingleton<ScansDataSource>(
+      () => ScansDataSourceImpl(getIt<ApiService>()));
+  getIt.registerLazySingleton<ScansRepo>(
+      () => ScansRepoImpl(getIt<ScansDataSource>()));
+  getIt.registerLazySingleton<ValidateScanUseCase>(
+      () => ValidateScanUseCase(getIt<ScansRepo>()));
+  getIt.registerLazySingleton<CompleteScanUseCase>(
+      () => CompleteScanUseCase(getIt<ScansRepo>()));
+  getIt.registerLazySingleton<FetchScanHistoryUseCase>(
+      () => FetchScanHistoryUseCase(getIt<ScansRepo>()));
+
+  /// Rewards
+  getIt.registerLazySingleton<RewardsDataSource>(
+      () => RewardsDataSourceImpl(getIt<ApiService>()));
+  getIt.registerLazySingleton<RewardsRepo>(
+      () => RewardsRepoImpl(getIt<RewardsDataSource>()));
+  getIt.registerLazySingleton<FetchRewardsUseCase>(
+      () => FetchRewardsUseCase(getIt<RewardsRepo>()));
+  getIt.registerLazySingleton<RedeemRewardUseCase>(
+      () => RedeemRewardUseCase(getIt<RewardsRepo>()));
 
   // /// Remote appointment (live call)
   // getIt.registerLazySingleton<ChatSocketService>(() => ChatSocketService());

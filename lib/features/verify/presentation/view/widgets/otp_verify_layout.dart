@@ -59,7 +59,7 @@ class OtpVerifyLayout extends StatelessWidget {
         const Gap(48),
         LayoutBuilder(
           builder: (context, constraints) {
-            const fieldGap = 10.0;
+            const fieldGap = 6.0;
             final fieldWidth =
                 ((constraints.maxWidth - fieldGap * (codeLength - 1)) /
                         codeLength)
