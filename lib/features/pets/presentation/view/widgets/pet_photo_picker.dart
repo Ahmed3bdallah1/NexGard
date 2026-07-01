@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:NexGard/config/app_font.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
@@ -6,13 +8,17 @@ import 'package:get/get.dart';
 class PetPhotoPicker extends StatelessWidget {
   const PetPhotoPicker({
     super.key,
+    this.imageFile,
     this.onTap,
   });
 
+  final File? imageFile;
   final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
+    final hasImage = imageFile != null;
+
     return Column(
       children: [
         Material(
@@ -33,11 +39,20 @@ class PetPhotoPicker extends StatelessWidget {
                   color: Colors.white.withAlpha(26),
                 ),
               ),
-              child: const Icon(
-                Icons.photo_camera_outlined,
-                color: Colors.white,
-                size: 32,
-              ),
+              child: hasImage
+                  ? ClipOval(
+                      child: Image.file(
+                        imageFile!,
+                        width: 96,
+                        height: 96,
+                        fit: BoxFit.cover,
+                      ),
+                    )
+                  : const Icon(
+                      Icons.photo_camera_outlined,
+                      color: Colors.white,
+                      size: 32,
+                    ),
             ),
           ),
         ),

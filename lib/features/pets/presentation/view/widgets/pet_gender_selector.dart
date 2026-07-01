@@ -1,4 +1,5 @@
 import 'package:NexGard/config/app_font.dart';
+import 'package:NexGard/features/pets/domain/entities/pet_option_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
@@ -6,15 +7,14 @@ import 'package:get/get.dart';
 class PetGenderSelector extends StatelessWidget {
   const PetGenderSelector({
     super.key,
+    required this.options,
     required this.selected,
     required this.onSelected,
   });
 
+  final List<PetOptionEntity> options;
   final String selected;
   final ValueChanged<String> onSelected;
-
-  static const male = 'Male';
-  static const female = 'Female';
 
   @override
   Widget build(BuildContext context) {
@@ -33,23 +33,16 @@ class PetGenderSelector extends StatelessWidget {
         const Gap(8),
         Row(
           children: [
-            Expanded(
-              child: _GenderOption(
-                label: male.tr,
-                value: male,
-                isSelected: selected == male,
-                onTap: () => onSelected(male),
+            for (var i = 0; i < options.length; i++) ...[
+              if (i > 0) const Gap(12),
+              Expanded(
+                child: _GenderOption(
+                  label: options[i].label,
+                  isSelected: selected == options[i].value,
+                  onTap: () => onSelected(options[i].value),
+                ),
               ),
-            ),
-            const Gap(12),
-            Expanded(
-              child: _GenderOption(
-                label: female.tr,
-                value: female,
-                isSelected: selected == female,
-                onTap: () => onSelected(female),
-              ),
-            ),
+            ],
           ],
         ),
       ],
@@ -60,13 +53,11 @@ class PetGenderSelector extends StatelessWidget {
 class _GenderOption extends StatelessWidget {
   const _GenderOption({
     required this.label,
-    required this.value,
     required this.isSelected,
     required this.onTap,
   });
 
   final String label;
-  final String value;
   final bool isSelected;
   final VoidCallback onTap;
 

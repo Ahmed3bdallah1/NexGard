@@ -1,21 +1,26 @@
+import 'package:NexGard/config/app_font.dart';
+import 'package:NexGard/features/pets/presentation/managers/pets_provider.dart';
 import 'package:NexGard/features/pets/presentation/view/add_pet_screen.dart';
-import 'package:NexGard/config/app_assets.dart';
 import 'package:NexGard/features/pets/presentation/view/widgets/add_pet_button.dart';
 import 'package:NexGard/features/pets/presentation/view/widgets/pet_profile_card.dart';
+import 'package:NexGard/helper/riverpod.dart';
 import 'package:NexGard/ui/shared_widgets/app_screen_header.dart';
 import 'package:NexGard/ui/shared_widgets/chat_fab.dart';
+import 'package:NexGard/ui/shared_widgets/shimmer_effect.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 
-class PetsScreen extends StatelessWidget {
+class PetsScreen extends ConsumerWidget {
   const PetsScreen({super.key});
 
   static const _navReserve = 110.0;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final bottomInset = MediaQuery.paddingOf(context).bottom;
+    final petsAsync = ref.watch(petsListProvider);
 
     return Scaffold(
       backgroundColor: Colors.transparent,
@@ -25,105 +30,123 @@ class PetsScreen extends StatelessWidget {
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
       body: SafeArea(
-        child: CustomScrollView(
-          slivers: [
-            SliverPadding(
-              padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
-              sliver: SliverToBoxAdapter(
-                child: AppScreenHeader(
-                  title: 'My Pets'.tr,
-                  subtitle: 'Manage your Pet profiles'.tr,
-                  hasUnreadNotifications: true,
-                  onNotificationTap: () {},
+        child: RefreshIndicator(
+          color: AppColor.primary,
+          backgroundColor: const Color(0xFF1A2B4A),
+          onRefresh: () async {
+            ref.invalidate(petsListProvider);
+            await ref.read(petsListProvider.future);
+          },
+          child: CustomScrollView(
+            physics: const AlwaysScrollableScrollPhysics(),
+            slivers: [
+              SliverPadding(
+                padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
+                sliver: SliverToBoxAdapter(
+                  child: AppScreenHeader(
+                    title: 'My Pets'.tr,
+                    subtitle: 'Manage your Pet profiles'.tr,
+                    hasUnreadNotifications: true,
+                    onNotificationTap: () {},
+                  ),
                 ),
               ),
-            ),
-            const SliverToBoxAdapter(child: Gap(24)),
-            SliverPadding(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-              sliver: SliverList(
-                delegate: SliverChildBuilderDelegate(
-                  (context, index) {
-                    final pet = _mockPets[index];
-                    return Padding(
-                      padding: EdgeInsets.only(
-                        bottom: index < _mockPets.length - 1 ? 12 : 0,
-                      ),
-                      child: PetProfileCard(
-                        name: pet.name,
-                        species: pet.speciesKey.tr,
-                        breed: pet.breedKey.tr,
-                        age: pet.ageKey.tr,
-                        weight: pet.weight,
-                        avatarAsset: pet.avatarAsset,
-                        onTap: () {},
+              const SliverToBoxAdapter(child: Gap(24)),
+              petsAsync.customWhen(
+                ref: ref,
+                refreshable: petsListProvider.future,
+                loading: () => const SliverToBoxAdapter(
+                  child: _PetsListShimmer(),
+                ),
+                data: (page) {
+                  if (page.pets.isEmpty) {
+                    return SliverPadding(
+                      padding: const EdgeInsets.symmetric(horizontal: 20),
+                      sliver: SliverToBoxAdapter(
+                        child: Center(
+                          child: Text(
+                            'No pets found'.tr,
+                            style: AppFont.font14W500Grey2.copyWith(
+                              color: Colors.white.withAlpha(179),
+                            ),
+                          ),
+                        ),
                       ),
                     );
-                  },
-                  childCount: _mockPets.length,
+                  }
+
+                  return SliverPadding(
+                    padding: const EdgeInsets.symmetric(horizontal: 20),
+                    sliver: SliverList(
+                      delegate: SliverChildBuilderDelegate(
+                        (context, index) {
+                          final pet = page.pets[index];
+                          return Padding(
+                            padding: EdgeInsets.only(
+                              bottom: index < page.pets.length - 1 ? 12 : 0,
+                            ),
+                            child: PetProfileCard(
+                              pet: pet,
+                              onTap: () {},
+                            ),
+                          );
+                        },
+                        childCount: page.pets.length,
+                      ),
+                    ),
+                  );
+                },
+              ),
+              const SliverToBoxAdapter(child: Gap(20)),
+              SliverPadding(
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                sliver: SliverToBoxAdapter(
+                  child: AddPetButton(
+                    onTap: () async {
+                      final added = await Get.to(() => const AddPetScreen());
+                      if (added == true) {
+                        ref.invalidate(petsListProvider);
+                      }
+                    },
+                  ),
                 ),
               ),
-            ),
-            const SliverToBoxAdapter(child: Gap(20)),
-            SliverPadding(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-              sliver: SliverToBoxAdapter(
-                child: AddPetButton(
-                  onTap: () => Get.to(() => const AddPetScreen()),
-                ),
+              SliverToBoxAdapter(
+                child: Gap(bottomInset + _navReserve + 16),
               ),
-            ),
-            SliverToBoxAdapter(
-              child: Gap(bottomInset + _navReserve + 16),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
   }
 }
 
-class _MockPet {
-  const _MockPet({
-    required this.name,
-    required this.speciesKey,
-    required this.breedKey,
-    required this.ageKey,
-    required this.weight,
-    required this.avatarAsset,
-  });
+class _PetsListShimmer extends StatelessWidget {
+  const _PetsListShimmer();
 
-  final String name;
-  final String speciesKey;
-  final String breedKey;
-  final String ageKey;
-  final String weight;
-  final String avatarAsset;
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 20),
+      child: Column(
+        children: List.generate(
+          3,
+          (index) => Padding(
+            padding: EdgeInsets.only(bottom: index < 2 ? 12 : 0),
+            child: ShimmerEffect(
+              enable: true,
+              child: Container(
+                height: 76,
+                decoration: BoxDecoration(
+                  color: const Color(0xFF1A2B4A),
+                  borderRadius: BorderRadius.circular(14),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }
-
-const _mockPets = [
-  _MockPet(
-    name: 'Lossy',
-    speciesKey: 'Cat',
-    breedKey: 'Persian',
-    ageKey: '3 years',
-    weight: '4.5 kg',
-    avatarAsset: AppAssets.profile,
-  ),
-  _MockPet(
-    name: 'Max',
-    speciesKey: 'Dog',
-    breedKey: 'Golden Retriever',
-    ageKey: '3 years',
-    weight: '12.5 kg',
-    avatarAsset: AppAssets.personal,
-  ),
-  _MockPet(
-    name: 'Luna',
-    speciesKey: 'Cat',
-    breedKey: 'Siamese',
-    ageKey: '2 years',
-    weight: '3.8 kg',
-    avatarAsset: AppAssets.profile,
-  ),
-];

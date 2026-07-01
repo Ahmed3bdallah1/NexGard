@@ -1,0 +1,89 @@
+import '../../../../core/utils/media_url.dart';
+
+class PetEntity {
+  const PetEntity({
+    required this.id,
+    required this.name,
+    required this.type,
+    this.breed,
+    this.age,
+    this.weight,
+    this.gender,
+    this.vetName,
+    this.imageUrl,
+  });
+
+  final String id;
+  final String name;
+  final String type;
+  final String? breed;
+  final int? age;
+  final double? weight;
+  final String? gender;
+  final String? vetName;
+  final String? imageUrl;
+
+  String? get displayImageUrl => resolveMediaUrl(imageUrl);
+
+  String get displayTypeLabel {
+    if (type.isEmpty) return '';
+    final lower = type.toLowerCase();
+    if (lower.isEmpty) return type;
+    return lower[0].toUpperCase() + lower.substring(1);
+  }
+
+  String? get displayBreed => breed?.trim().isEmpty == true ? null : breed;
+
+  String? displayAgeLabel(String yearsLabel) {
+    if (age == null) return null;
+    return '$age $yearsLabel';
+  }
+
+  String? displayWeightLabel() {
+    if (weight == null) return null;
+    final value = weight == weight!.roundToDouble()
+        ? weight!.toInt().toString()
+        : weight.toString();
+    return '$value kg';
+  }
+
+  factory PetEntity.fromJson(Map<String, dynamic> json) {
+    return PetEntity(
+      id: json['id']?.toString() ?? '',
+      name: json['name']?.toString() ?? '',
+      type: json['type']?.toString() ?? '',
+      breed: json['breed']?.toString(),
+      age: _parseInt(json['age']),
+      weight: _parseDouble(json['weight']),
+      gender: json['gender']?.toString(),
+      vetName: json['vetName']?.toString(),
+      imageUrl: json['imageUrl']?.toString() ??
+          json['profileImage']?.toString() ??
+          json['image']?.toString(),
+    );
+  }
+
+  Map<String, dynamic> toJson() => {
+        'id': id,
+        'name': name,
+        'type': type,
+        'breed': breed,
+        'age': age,
+        'weight': weight,
+        'gender': gender,
+        'vetName': vetName,
+        'imageUrl': imageUrl,
+      };
+
+  static int? _parseInt(dynamic value) {
+    if (value == null) return null;
+    if (value is int) return value;
+    return int.tryParse(value.toString());
+  }
+
+  static double? _parseDouble(dynamic value) {
+    if (value == null) return null;
+    if (value is num) return value.toDouble();
+    return double.tryParse(value.toString());
+  }
+}
