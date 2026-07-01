@@ -9,6 +9,8 @@ import 'package:NexGard/features/notifications/presentation/view/notifications_s
 import 'package:NexGard/features/points/presentation/managers/points_provider.dart';
 import 'package:NexGard/features/profile/presentation/utils/profile_display.dart';
 import 'package:NexGard/core/service/local_data_manager.dart';
+import 'package:NexGard/features/root/presentation/managers/root_controller.dart';
+import 'package:NexGard/features/root/presentation/managers/root_provider.dart';
 import 'package:NexGard/features/scans/presentation/managers/scan_history_provider.dart';
 import 'package:NexGard/features/support/presentation/managers/support_navigation.dart';
 import 'package:NexGard/features/scans/presentation/view/scan_history_screen.dart';
@@ -48,8 +50,22 @@ class HomeScreen extends ConsumerWidget {
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
       body: SafeArea(
-        child: CustomScrollView(
-          slivers: [
+        child: RefreshIndicator(
+          color: AppColor.primary,
+          backgroundColor: const Color(0xFF1A2B4A),
+          onRefresh: () async {
+            ref.invalidate(pointsWalletProvider);
+            ref.invalidate(scanHistoryProvider);
+            ref.invalidate(notificationsProvider);
+            await Future.wait([
+              ref.read(pointsWalletProvider.future),
+              ref.read(scanHistoryProvider.future),
+              ref.read(notificationsProvider.future),
+            ]);
+          },
+          child: CustomScrollView(
+            physics: const AlwaysScrollableScrollPhysics(),
+            slivers: [
             SliverPadding(
               padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
               sliver: SliverToBoxAdapter(
@@ -112,15 +128,19 @@ class HomeScreen extends ConsumerWidget {
                     HomeQuickActionItem(
                       label: 'My Pets'.tr,
                       iconAsset: AppAssets.navPetOutlined,
-                      onTap: () {},
+                      onTap: () => ref
+                          .read(rootIndex.notifier)
+                          .setSelectedTab(RootTab.pets),
                     ),
                     HomeQuickActionItem(
                       label: 'Rewards'.tr,
                       iconAsset: AppAssets.homeGift,
-                      onTap: () {},
+                      onTap: () => ref
+                          .read(rootIndex.notifier)
+                          .setSelectedTab(RootTab.rewards),
                     ),
                     HomeQuickActionItem(
-                      label: 'History'.tr,
+                      label: 'Orders'.tr,
                       iconAsset: AppAssets.homeHistory,
                       onTap: () => Get.to(() => const ScanHistoryScreen()),
                     ),
@@ -190,6 +210,7 @@ class HomeScreen extends ConsumerWidget {
               child: Gap(bottomInset + _navReserve + 16),
             ),
           ],
+        ),
         ),
       ),
     );
