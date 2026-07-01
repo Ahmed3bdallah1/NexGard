@@ -27,6 +27,26 @@ abstract class ApiPath {
 
   static const profile = 'users/profile';
 
+  static const pets = 'pets';
+  static const petTypes = 'pets/types';
+
+  static const products = 'products';
+  static String productDetail(String id) => 'products/$id';
+
+  static const clinics = 'clinics';
+  static const doctors = 'doctors';
+
+  static const pointsWallet = 'points/wallet';
+
+  static const stores = 'stores';
+
+  static const rewards = 'rewards';
+  static String rewardRedeem(String id) => 'rewards/$id/redeem';
+
+  static const scansValidate = 'scans/validate';
+  static const scansComplete = 'scans/complete';
+  static const scansHistory = 'scans/history';
+
   static const services = 'products';
 
   static const socketUrl = 'https://nexgard.nodeteam.site';

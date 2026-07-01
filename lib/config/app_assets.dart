@@ -35,4 +35,5 @@ abstract class AppAssets {
   static const String homeFaq = 'assets/base/home_faq.svg';
   static const String profile = 'assets/base/profile.png';
   static const String personal = 'assets/base/personal.png';
+  static const String productPlaceholder = 'assets/base/product_placeholder.png';
 }
