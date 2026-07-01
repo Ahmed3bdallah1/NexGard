@@ -77,6 +77,18 @@ class ApiService {
     );
   }
 
+  /// Headers for multipart requests (Content-Type is set by Dio).
+  Map<String, String> get multipartHeaders {
+    final token = dataManager.getToken();
+    final hasValidToken =
+        token != null && token.toString().trim().isNotEmpty;
+    return {
+      'Accept-Language': _acceptLanguage,
+      'Accept': Headers.jsonContentType,
+      if (hasValidToken) 'Authorization': 'Bearer $token',
+    };
+  }
+
   // POST method
   Future<T> post<T>({
     dynamic requestBody,
