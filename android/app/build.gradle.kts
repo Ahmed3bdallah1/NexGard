@@ -14,6 +14,20 @@ if (keystorePropertiesFile.exists()) {
     keystoreProperties.load(FileInputStream(keystorePropertiesFile))
 }
 
+val releaseKeystoreFile = keystoreProperties["storeFile"]?.let { storeFilePath ->
+    val storeFile = file(storeFilePath)
+    if (storeFile.exists()) storeFile else null
+}
+val hasValidReleaseKeystore =
+    keystorePropertiesFile.exists() && releaseKeystoreFile != null
+
+if (keystorePropertiesFile.exists() && releaseKeystoreFile == null) {
+    logger.warn(
+        "Release keystore not found at ${keystoreProperties["storeFile"]}. " +
+            "Release builds will use the debug signing config.",
+    )
+}
+
 android {
     namespace = "com.example.pets_zone"
     compileSdk = flutter.compileSdkVersion
@@ -44,11 +58,11 @@ android {
     }
 
     signingConfigs {
-        if (keystorePropertiesFile.exists()) {
+        if (hasValidReleaseKeystore) {
             create("release") {
                 keyAlias = keystoreProperties["keyAlias"] as String
                 keyPassword = keystoreProperties["keyPassword"] as String
-                storeFile = keystoreProperties["storeFile"]?.let { file(it) }
+                storeFile = releaseKeystoreFile
                 storePassword = keystoreProperties["storePassword"] as String
             }
         }
@@ -56,8 +70,10 @@ android {
 
     buildTypes {
         release {
-            if (keystorePropertiesFile.exists()) {
-                signingConfig = signingConfigs.getByName("release")
+            signingConfig = if (hasValidReleaseKeystore) {
+                signingConfigs.getByName("release")
+            } else {
+                signingConfigs.getByName("debug")
             }
         }
     }
