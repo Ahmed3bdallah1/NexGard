@@ -54,8 +54,6 @@ import 'package:NexGard/features/verify/data/repositories/verify_repo_impl.dart'
 import 'package:NexGard/features/verify/domain/repositories/verification_repo.dart';
 import 'package:local_auth/local_auth.dart';
 
-import 'core/service/attachment_file_service.dart';
-import 'core/service/chat_socket_service.dart';
 import 'core/service/image_picker_cropper.dart';
 import 'core/service/local_data_manager.dart';
 import 'core/service/localization_service/localization_service.dart';
