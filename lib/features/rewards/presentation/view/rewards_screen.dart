@@ -59,8 +59,6 @@ class RewardsScreen extends ConsumerWidget {
                     subtitle:
                         'Redeem the rewards from the stores we mention to you'
                             .tr,
-                    hasUnreadNotifications: true,
-                    onNotificationTap: () {},
                   ),
                 ),
               ),

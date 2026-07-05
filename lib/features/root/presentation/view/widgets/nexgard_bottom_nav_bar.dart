@@ -229,35 +229,38 @@ class _ScanCenterButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return Material(
       color: Colors.transparent,
-      child: InkWell(
-        onTap: onTap,
-        customBorder: const CircleBorder(),
-        splashFactory: InkRipple.splashFactory,
-        splashColor: Colors.white.withAlpha(51),
-        highlightColor: Colors.white.withAlpha(26),
-        child: Ink(
-          width: size,
-          height: size,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: AppColor.primary,
-            boxShadow: [
-              BoxShadow(
-                color: AppColor.primary.withAlpha(102),
-                blurRadius: 16,
-                offset: const Offset(0, 6),
-              ),
-            ],
-          ),
-          child: Padding(
-            padding: const EdgeInsets.all(8),
-            child: SvgPicture.asset(
-              AppAssets.scan,
-              width: 20,
-              height: 20,
-              colorFilter: const ColorFilter.mode(
-                Colors.white,
-                BlendMode.srcIn,
+      child: Padding(
+        padding: const EdgeInsets.all(8.0),
+        child: InkWell(
+          onTap: onTap,
+          customBorder: const CircleBorder(),
+          splashFactory: InkRipple.splashFactory,
+          splashColor: Colors.white.withAlpha(51),
+          highlightColor: Colors.white.withAlpha(26),
+          child: Ink(
+            width: size,
+            height: size,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: AppColor.primary,
+              boxShadow: [
+                BoxShadow(
+                  color: AppColor.primary.withAlpha(51),
+                  blurRadius: 3,
+                  spreadRadius: 6,
+                ),
+              ],
+            ),
+            child: Padding(
+              padding: const EdgeInsets.all(8),
+              child: SvgPicture.asset(
+                AppAssets.scan,
+                width: 20,
+                height: 20,
+                colorFilter: const ColorFilter.mode(
+                  Colors.white,
+                  BlendMode.srcIn,
+                ),
               ),
             ),
           ),
