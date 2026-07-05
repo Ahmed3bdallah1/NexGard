@@ -45,10 +45,7 @@ class _MoreScreenState extends ConsumerState<MoreScreen>
           SliverPadding(
             padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
             sliver: SliverToBoxAdapter(
-              child: MoreScreenHeader(
-                hasUnreadNotifications: true,
-                onNotificationTap: openNotifications,
-              ),
+              child: const MoreScreenHeader(),
             ),
           ),
           const SliverToBoxAdapter(child: Gap(24)),
