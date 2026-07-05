@@ -15,7 +15,7 @@ class ChatFab extends StatelessWidget {
     return Material(
       color: Colors.transparent,
       child: InkWell(
-        onTap: onTap ?? openHelpCenter,
+        onTap: onTap ?? openSupportTickets,
         customBorder: const CircleBorder(),
         splashFactory: InkRipple.splashFactory,
         splashColor: const Color(0xFF0B1528).withAlpha(26),

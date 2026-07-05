@@ -40,6 +40,10 @@ import 'package:NexGard/features/rewards/data/data_source/rewards_data_source.da
 import 'package:NexGard/features/rewards/data/repositories/rewards_repo_impl.dart';
 import 'package:NexGard/features/rewards/domain/repositories/rewards_repo.dart';
 import 'package:NexGard/features/rewards/domain/use_case/rewards_use_cases.dart';
+import 'package:NexGard/features/support/data/data_source/support_data_source.dart';
+import 'package:NexGard/features/support/data/repositories/support_repo_impl.dart';
+import 'package:NexGard/features/support/domain/repositories/support_repo.dart';
+import 'package:NexGard/features/support/domain/use_case/support_use_cases.dart';
 import 'package:NexGard/features/notifications/data/data_source/notifications_data_source.dart';
 import 'package:NexGard/features/notifications/data/repositories/notifications_repo_impl.dart';
 import 'package:NexGard/features/notifications/domain/repositories/notifications_repo.dart';
@@ -240,6 +244,20 @@ Future setupLocator() async {
       () => FetchRewardsUseCase(getIt<RewardsRepo>()));
   getIt.registerLazySingleton<RedeemRewardUseCase>(
       () => RedeemRewardUseCase(getIt<RewardsRepo>()));
+
+  /// Support
+  getIt.registerLazySingleton<SupportDataSource>(
+      () => SupportDataSourceImpl(getIt<ApiService>()));
+  getIt.registerLazySingleton<SupportRepo>(
+      () => SupportRepoImpl(getIt<SupportDataSource>()));
+  getIt.registerLazySingleton<FetchSupportConversationsUseCase>(
+      () => FetchSupportConversationsUseCase(getIt<SupportRepo>()));
+  getIt.registerLazySingleton<CreateSupportConversationUseCase>(
+      () => CreateSupportConversationUseCase(getIt<SupportRepo>()));
+  getIt.registerLazySingleton<FetchSupportMessagesUseCase>(
+      () => FetchSupportMessagesUseCase(getIt<SupportRepo>()));
+  getIt.registerLazySingleton<SendSupportMessageUseCase>(
+      () => SendSupportMessageUseCase(getIt<SupportRepo>()));
 
   // /// Remote appointment (live call)
   // getIt.registerLazySingleton<ChatSocketService>(() => ChatSocketService());
