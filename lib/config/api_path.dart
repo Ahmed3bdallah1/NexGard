@@ -37,6 +37,7 @@ abstract class ApiPath {
   static const doctors = 'doctors';
 
   static const pointsWallet = 'points/wallet';
+  static const pointsTransactionHistory = 'points/transactions';
 
   static const stores = 'stores';
 
