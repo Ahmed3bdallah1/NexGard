@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:NexGard/core/service/image_picker_cropper.dart';
 import 'package:NexGard/features/pets/domain/entities/create_pet_input.dart';
 import 'package:NexGard/features/pets/domain/use_case/pets_use_cases.dart';
+import 'package:NexGard/features/pets/presentation/managers/pets_provider.dart';
 import 'package:NexGard/main.dart';
 import 'package:NexGard/ui/ui.dart';
 import 'package:awesome_dialog/awesome_dialog.dart';
@@ -18,7 +19,7 @@ mixin AddPetScreenActionsMixin<T extends ConsumerStatefulWidget>
   Future<void> onPickPhoto(FormGroup formGroup) async {
     final file = await getIt<ImagePickerService>().pickImage(crop: false);
     if (!mounted || file == null) return;
-    formGroup.control('photo').value = file;
+    formGroup.control('photoFile').value = file;
   }
 
   Future<void> onSavePet({
@@ -58,20 +59,22 @@ mixin AddPetScreenActionsMixin<T extends ConsumerStatefulWidget>
         body['vetName'] = vetName;
       }
 
-      final photo = formGroup.control('photo').value as File?;
+      final photo = formGroup.control('photoFile').value as File?;
       final result = await getIt<CreatePetUseCase>().call(
         CreatePetInput(
           body: body,
           imagePath: photo?.path,
         ),
       );
-      result.fold(
-        (failure) => throw failure,
-        (_) {
-          UIHelper.showAlert(
+      await result.fold(
+        (failure) async => throw failure,
+        (_) async {
+          await UIHelper.showAlert(
             'Pet added successfully'.tr,
             type: DialogType.success,
           );
+          if (!mounted) return;
+          ref.invalidate(petsListProvider);
           Get.back(result: true);
         },
       );

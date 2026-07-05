@@ -1,6 +1,7 @@
 import 'package:NexGard/config/app_font.dart';
 import 'package:NexGard/features/pets/presentation/managers/pets_provider.dart';
 import 'package:NexGard/features/pets/presentation/view/add_pet_screen.dart';
+import 'package:NexGard/features/pets/presentation/view/pet_detail_screen.dart';
 import 'package:NexGard/features/pets/presentation/view/widgets/add_pet_button.dart';
 import 'package:NexGard/features/pets/presentation/view/widgets/pet_profile_card.dart';
 import 'package:NexGard/helper/riverpod.dart';
@@ -46,8 +47,6 @@ class PetsScreen extends ConsumerWidget {
                   child: AppScreenHeader(
                     title: 'My Pets'.tr,
                     subtitle: 'Manage your Pet profiles'.tr,
-                    hasUnreadNotifications: true,
-                    onNotificationTap: () {},
                   ),
                 ),
               ),
@@ -87,7 +86,9 @@ class PetsScreen extends ConsumerWidget {
                             ),
                             child: PetProfileCard(
                               pet: pet,
-                              onTap: () {},
+                              onTap: () => Get.to(
+                                () => PetDetailScreen(pet: pet),
+                              ),
                             ),
                           );
                         },
@@ -106,6 +107,7 @@ class PetsScreen extends ConsumerWidget {
                       final added = await Get.to(() => const AddPetScreen());
                       if (added == true) {
                         ref.invalidate(petsListProvider);
+                        await ref.read(petsListProvider.future);
                       }
                     },
                   ),

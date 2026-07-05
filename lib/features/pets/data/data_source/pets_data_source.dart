@@ -58,7 +58,7 @@ class PetsDataSourceImpl implements PetsDataSource {
       final file = File(imagePath);
       requestBody = FormData.fromMap({
         ...body.map((key, value) => MapEntry(key, value.toString())),
-        'image': await MultipartFile.fromFile(
+        'photoFile': await MultipartFile.fromFile(
           file.path,
           filename: p.basename(file.path),
         ),

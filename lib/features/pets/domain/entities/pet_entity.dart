@@ -47,6 +47,24 @@ class PetEntity {
     return '$value kg';
   }
 
+  String? displayWeightKgLabel() {
+    if (weight == null) return null;
+    final value = weight == weight!.roundToDouble()
+        ? weight!.toInt().toString()
+        : weight.toString();
+    return '$value Kg';
+  }
+
+  String? displayGenderLabel(String maleLabel, String femaleLabel) {
+    if (gender == null || gender!.trim().isEmpty) return null;
+    final lower = gender!.trim().toLowerCase();
+    if (lower == 'male') return maleLabel;
+    if (lower == 'female') return femaleLabel;
+    final g = gender!.trim();
+    if (g.isEmpty) return null;
+    return g[0].toUpperCase() + g.substring(1);
+  }
+
   factory PetEntity.fromJson(Map<String, dynamic> json) {
     return PetEntity(
       id: json['id']?.toString() ?? '',
@@ -57,9 +75,7 @@ class PetEntity {
       weight: _parseDouble(json['weight']),
       gender: json['gender']?.toString(),
       vetName: json['vetName']?.toString(),
-      imageUrl: json['imageUrl']?.toString() ??
-          json['profileImage']?.toString() ??
-          json['image']?.toString(),
+      imageUrl: json['photo']?.toString() ?? ""
     );
   }
 
@@ -72,7 +88,7 @@ class PetEntity {
         'weight': weight,
         'gender': gender,
         'vetName': vetName,
-        'imageUrl': imageUrl,
+        'photo': imageUrl,
       };
 
   static int? _parseInt(dynamic value) {

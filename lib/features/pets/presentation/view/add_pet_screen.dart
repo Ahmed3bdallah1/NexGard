@@ -47,7 +47,7 @@ class _AddPetScreenState extends ConsumerState<AddPetScreen>
       'vetName': FormControl<String>(),
       'clinicId': FormControl<String>(),
       'doctorId': FormControl<String>(),
-      'photo': FormControl<File>(),
+      'photoFile': FormControl<File>(),
     });
   }
 
@@ -108,7 +108,7 @@ class _AddPetScreenState extends ConsumerState<AddPetScreen>
                           ReactiveFormConsumer(
                             builder: (context, form, child) {
                               final photo =
-                                  form.control('photo').value as File?;
+                                  form.control('photoFile').value as File?;
                               return Center(
                                 child: PetPhotoPicker(
                                   imageFile: photo,
@@ -119,7 +119,6 @@ class _AddPetScreenState extends ConsumerState<AddPetScreen>
                           ),
                           const Gap(28),
                           CustomTextField(
-                            style: 3,
                             labelText: 'Pet Name'.tr,
                             hintText: 'Enter Pet\'s name'.tr,
                             formControlName: 'name',
@@ -180,7 +179,6 @@ class _AddPetScreenState extends ConsumerState<AddPetScreen>
                           ),
                           const Gap(18),
                           CustomTextField(
-                            style: 3,
                             labelText: 'Weight (kg)'.tr,
                             hintText: 'Enter pet\'s weight'.tr,
                             formControlName: 'weight',
