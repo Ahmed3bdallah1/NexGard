@@ -1,5 +1,5 @@
-import 'package:NexGard/features/support/presentation/managers/support_navigation.dart';
 import 'package:NexGard/features/scans/presentation/view/scan_history_screen.dart';
+import 'package:NexGard/features/support/presentation/managers/support_navigation.dart';
 import 'package:NexGard/features/products/presentation/view/products_screen.dart';
 import 'package:NexGard/features/notifications/presentation/view/notifications_screen.dart';
 import 'package:NexGard/features/profile/presentation/view/personal_info_screen.dart';
@@ -22,6 +22,8 @@ mixin MoreScreenActionsMixin<T extends ConsumerStatefulWidget>
 
   void openNotifications() => Get.to(() => const NotificationsScreen());
 
+  void openSupportTicketsScreen() => openSupportTickets();
+
   void openProductsInfo() => Get.to(() => const ProductsScreen());
 
   void openHowItWorks() {
@@ -30,7 +32,7 @@ mixin MoreScreenActionsMixin<T extends ConsumerStatefulWidget>
 
   void openFaqs() => openFaqsScreen();
 
-  void openContactSupport() => openHelpCenter();
+  void openContactSupport() => openSupportTickets();
 
   void openTermsAndConditions() => openTermsAndConditionsScreen();
 }

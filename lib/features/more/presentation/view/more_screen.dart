@@ -75,6 +75,10 @@ class _MoreScreenState extends ConsumerState<MoreScreen>
                         AppAssets.navPetOutlined,
                         width: 22,
                         height: 22,
+                        colorFilter: const ColorFilter.mode(
+                          AppColor.primary,
+                          BlendMode.srcIn,
+                        ),
                       ),
                     ),
                     onTap: openMyPets,
