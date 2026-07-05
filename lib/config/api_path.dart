@@ -47,6 +47,10 @@ abstract class ApiPath {
   static const scansComplete = 'scans/complete';
   static const scansHistory = 'scans/history';
 
+  static const supportConversations = 'support/conversations';
+  static String supportConversationMessages(String conversationId) =>
+      'support/conversations/$conversationId/messages';
+
   static const services = 'products';
 
   static const socketUrl = 'https://nexgard.nodeteam.site';
