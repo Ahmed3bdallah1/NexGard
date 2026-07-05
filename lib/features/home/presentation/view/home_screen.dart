@@ -5,7 +5,6 @@ import 'package:NexGard/features/home/presentation/view/widgets/home_header.dart
 import 'package:NexGard/features/home/presentation/view/widgets/home_points_card.dart';
 import 'package:NexGard/features/home/presentation/view/widgets/home_quick_actions.dart';
 import 'package:NexGard/features/notifications/presentation/managers/notifications_provider.dart';
-import 'package:NexGard/features/notifications/presentation/view/notifications_screen.dart';
 import 'package:NexGard/features/points/presentation/managers/points_provider.dart';
 import 'package:NexGard/features/profile/presentation/utils/profile_display.dart';
 import 'package:NexGard/core/service/local_data_manager.dart';
@@ -39,8 +38,6 @@ class HomeScreen extends ConsumerWidget {
     final historyAsync = ref.watch(scanHistoryProvider);
     final user = ref.watch(userProvider) ?? dataManager.getUser();
     final userName = profileDisplayName(user);
-    final hasUnreadNotifications =
-        ref.watch(unreadNotificationsCountProvider) > 0;
 
     return Scaffold(
       backgroundColor: Colors.transparent,
@@ -69,12 +66,7 @@ class HomeScreen extends ConsumerWidget {
             SliverPadding(
               padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
               sliver: SliverToBoxAdapter(
-                child: HomeHeader(
-                  userName: userName,
-                  hasUnreadNotifications: hasUnreadNotifications,
-                  onNotificationTap: () =>
-                      Get.to(() => const NotificationsScreen()),
-                ),
+                child: HomeHeader(userName: userName),
               ),
             ),
             const SliverToBoxAdapter(child: Gap(24)),

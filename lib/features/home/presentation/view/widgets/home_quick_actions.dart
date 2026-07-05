@@ -58,46 +58,49 @@ class _QuickActionTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: item.onTap,
-        borderRadius: BorderRadius.circular(14),
-        splashFactory: InkRipple.splashFactory,
-        splashColor: Colors.white.withAlpha(20),
-        highlightColor: Colors.white.withAlpha(13),
-        child: Ink(
-          padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 8),
-          decoration: BoxDecoration(
-            color: const Color(0xFF1A2B4A).withAlpha(153),
-            borderRadius: BorderRadius.circular(14),
-            border: Border.all(
-              color: Colors.white.withAlpha(15),
+    return SizedBox(
+      height: 110,
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: item.onTap,
+          borderRadius: BorderRadius.circular(14),
+          splashFactory: InkRipple.splashFactory,
+          splashColor: Colors.white.withAlpha(20),
+          highlightColor: Colors.white.withAlpha(13),
+          child: Ink(
+            padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 8),
+            decoration: BoxDecoration(
+              color: const Color(0xFF1A2B4A).withAlpha(153),
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(
+                color: Colors.white.withAlpha(15),
+              ),
             ),
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              SvgPicture.asset(
-                item.iconAsset,
-                width: 28,
-                height: 28,
-                colorFilter: const ColorFilter.mode(
-                  AppColor.primary,
-                  BlendMode.srcIn,
-                )
-              ),
-              const Gap(10),
-              Text(
-                item.label,
-                style: AppFont.font10w400White.copyWith(
-                  fontWeight: FontWeight.w500,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                SvgPicture.asset(
+                  item.iconAsset,
+                  width: 28,
+                  height: 28,
+                  colorFilter: const ColorFilter.mode(
+                    AppColor.primary,
+                    BlendMode.srcIn,
+                  )
                 ),
-                textAlign: TextAlign.center,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-              ),
-            ],
+                const Gap(10),
+                Text(
+                  item.label,
+                  style: AppFont.font10w400White.copyWith(
+                    fontWeight: FontWeight.w500,
+                  ),
+                  textAlign: TextAlign.center,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ],
+            ),
           ),
         ),
       ),
