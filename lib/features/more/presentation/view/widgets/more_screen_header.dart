@@ -18,7 +18,7 @@ class MoreScreenHeader extends StatelessWidget {
             children: [
               Text(
                 'More'.tr,
-                style: AppFont.font12W600White.copyWith(
+                style: AppFont.font14W700Black.copyWith(
                   color: Colors.white.withAlpha(179),
                   fontWeight: FontWeight.w500,
                 ),
@@ -28,7 +28,7 @@ class MoreScreenHeader extends StatelessWidget {
                 'Access your profile'.tr,
                 style: AppFont.font24w600White.copyWith(
                   fontWeight: FontWeight.w700,
-                  fontSize: 26,
+                  fontSize: 20,
                 ),
               ),
             ],

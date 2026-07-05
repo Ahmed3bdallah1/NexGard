@@ -1,11 +1,13 @@
+import 'package:NexGard/main.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../core/service/localization_service/localization_service.dart';
 import 'app_color.dart';
 export 'app_color.dart';
 
 abstract class AppFont {
-  static TextStyle get _style => GoogleFonts.tajawal();
+  static TextStyle get _style => getIt<LocaleService>().isArabic? GoogleFonts.cairo() : GoogleFonts.poppins();
 
   static TextStyle get hintTextField => _style.copyWith(
         fontSize: 14,

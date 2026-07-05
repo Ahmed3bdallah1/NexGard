@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import '../../config/app_color.dart';
@@ -26,7 +27,7 @@ class SelectLanguageDialog extends ConsumerWidget {
     return Container(
       height: 200.0.h,
       decoration: BoxDecoration(
-        color: AppColor.nearlyWhite,
+        color: AppColor.black,
         borderRadius: const BorderRadius.only(
           topLeft: Radius.circular(15),
           topRight: Radius.circular(15),
@@ -50,16 +51,15 @@ class SelectLanguageDialog extends ConsumerWidget {
                       textDirection: TextDirection.rtl,
                       child: Row(
                         children: [
-                          ImageOrSvg(
-                            Assets.base.spain,
-                            isLocal: true,
+                          SvgPicture.asset(
+                            e.flag,
                             height: 40,
                             width: 50,
                           ),
                           Gap(16.w),
                           Text(
                             e.name.tr,
-                            style: AppFont.font15W700Black,
+                            style: AppFont.font15W600NearlyWhite,
                           ),
                         ],
                       ),

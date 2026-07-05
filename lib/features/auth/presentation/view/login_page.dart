@@ -76,7 +76,6 @@ class _LoginPageState extends ConsumerState<LoginPage>
                   ),
                   const Gap(32),
                   CustomTextField(
-                    style: 3,
                     labelText: 'Email'.tr,
                     hintText: 'Enter your email'.tr,
                     formControlName: 'email',
@@ -85,7 +84,6 @@ class _LoginPageState extends ConsumerState<LoginPage>
                   ),
                   const Gap(20),
                   CustomTextField(
-                    style: 3,
                     labelText: 'Password'.tr,
                     hintText: 'Enter your password'.tr,
                     formControlName: 'password',

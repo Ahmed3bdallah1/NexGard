@@ -17,9 +17,7 @@ class SupportMessageBubble extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final alignment = isUser
-        ? AlignmentDirectional.centerStart
-        : AlignmentDirectional.centerEnd;
+    final alignment = isUser ? Alignment.centerRight : Alignment.centerLeft;
 
     return Align(
       alignment: alignment,
