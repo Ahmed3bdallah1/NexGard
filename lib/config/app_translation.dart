@@ -48,6 +48,10 @@ class Translation extends Translations {
           "Enter vet name": "أدخل اسم الطبيب البيطري",
           "Save Pet": "حفظ الحيوان",
           "Pet added successfully": "تمت إضافة الحيوان بنجاح",
+          "Pet Details": "تفاصيل الحيوان",
+          "Vet": "الطبيب البيطري",
+          "Regular flea and tick protection helps keep your dog healthy. Always follow your veterinarian's advice.":
+              "الحماية المنتظمة من البراغيث والقراد تساعد في الحفاظ على صحة كلبك. اتبع دائماً نصيحة الطبيب البيطري.",
           "Purchase Details": "تفاصيل الشراء",
           "QR Code Used Before": "رمز QR مستخدم مسبقاً",
           "This QR code has already been scanned.": "تم مسح رمز QR هذا مسبقاً.",
@@ -877,6 +881,10 @@ class Translation extends Translations {
           "Enter vet name": "Enter vet name",
           "Save Pet": "Save Pet",
           "Pet added successfully": "Pet added successfully",
+          "Pet Details": "Pet Details",
+          "Vet": "Vet",
+          "Regular flea and tick protection helps keep your dog healthy. Always follow your veterinarian's advice.":
+              "Regular flea and tick protection helps keep your dog healthy. Always follow your veterinarian's advice.",
           "Purchase Details": "Purchase Details",
           "QR Code Used Before": "QR Code Used Before",
           "This QR code has already been scanned.": "This QR code has already been scanned.",

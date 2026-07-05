@@ -7,7 +7,7 @@ abstract class ApiPath {
   final localData = getIt<LocalDataManager>();
 
   static const baseurl = 'https://nexgard.nodeteam.site/api/v1/';
-  static const uploadPath = 'https://nexgard.nodeteam.site/api/v1/';
+  static const uploadPath = 'https://nexgard.nodeteam.site';
   static const sharePath = 'https://nexgard.nodeteam.site';
 
   static const register = 'auth/register';
