@@ -83,6 +83,7 @@ class _ImageOrSvgState extends State<ImageOrSvg>
         : widget.url!.startsWith("http")
             ? widget.url
             : "${ApiPath.uploadPath}${widget.url}";
+    print(fullPath);
     return fullPath!.endsWith(".svg")
         ? widget.isLocal
             ? SvgPicture.asset(

@@ -91,7 +91,10 @@ class CustomTextField<T> extends StatelessWidget {
         ? AppFont.font16W400Black.copyWith(color: Colors.white)
         : lightSurface
             ? AppFont.font16W400Black
-            : AppFont.textFiled.copyWith(color: AppColor.black);
+            : AppFont.textFiled.copyWith(color: AppColor.white);
+    final TextStyle hintTextStyle = darkSurface
+        ? AppFont.font16W400Black.copyWith(color: AppColor.disabled)
+        : AppFont.hintTextField.copyWith(color: AppColor.disabled);
     final InputDecoration decoration = InputDecoration(
       fillColor: AppColor.cardColor,
       labelStyle: AppFont.labelTextField,
@@ -103,13 +106,7 @@ class CustomTextField<T> extends StatelessWidget {
       suffixText: suffixText,
       prefixStyle: inputTextStyle,
       suffixStyle: inputTextStyle,
-      hintStyle: AppFont.hintTextField.copyWith(
-        color: darkSurface
-            ? Colors.white.withAlpha(102)
-            : lightSurface
-                ? const Color(0xFF9CA3AF)
-                : AppColor.white,
-      ),
+      hintStyle: hintTextStyle,
       border: OutlineInputBorder(
         borderRadius: BorderRadius.all(Radius.circular(radius)),
         borderSide: BorderSide(
@@ -219,6 +216,9 @@ class CustomTextField<T> extends StatelessWidget {
               dropdownColor: darkFill,
               focusColor: Colors.white.withAlpha(26),
               borderRadius: BorderRadius.circular(radius),
+              hint: hintText != null
+                  ? Text(hintText!, style: hintTextStyle)
+                  : null,
               iconEnabledColor:
                   darkSurface ? Colors.white : AppColor.primary,
               iconDisabledColor: AppColor.disabled,
