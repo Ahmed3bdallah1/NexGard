@@ -214,6 +214,8 @@ Future setupLocator() async {
       () => PointsRepoImpl(getIt<PointsDataSource>()));
   getIt.registerLazySingleton<FetchPointsWalletUseCase>(
       () => FetchPointsWalletUseCase(getIt<PointsRepo>()));
+  getIt.registerLazySingleton<FetchPointsTransactionsUseCase>(
+      () => FetchPointsTransactionsUseCase(getIt<PointsRepo>()));
 
   /// Stores
   getIt.registerLazySingleton<StoresDataSource>(

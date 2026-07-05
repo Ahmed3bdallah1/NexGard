@@ -2,6 +2,7 @@ import 'package:NexGard/config/app_font.dart';
 import 'package:NexGard/features/scans/presentation/view/scan_history_screen.dart';
 import 'package:NexGard/features/home/presentation/view/widgets/home_points_card.dart';
 import 'package:NexGard/features/points/presentation/managers/points_provider.dart';
+import 'package:NexGard/features/points/presentation/view/widgets/points_transaction_card.dart';
 import 'package:NexGard/features/rewards/presentation/managers/rewards_provider.dart';
 import 'package:NexGard/features/rewards/presentation/view/reward_detail_screen.dart';
 import 'package:NexGard/features/rewards/presentation/view/widgets/reward_item_card.dart';
@@ -24,6 +25,7 @@ class RewardsScreen extends ConsumerWidget {
     final bottomInset = MediaQuery.paddingOf(context).bottom;
     final walletAsync = ref.watch(pointsWalletProvider);
     final rewardsAsync = ref.watch(rewardsProvider);
+    final transactionsAsync = ref.watch(pointsTransactionsProvider);
     final availablePoints = walletAsync.maybeWhen(
       data: (wallet) => wallet.availablePoints,
       orElse: () => 0,
@@ -43,9 +45,11 @@ class RewardsScreen extends ConsumerWidget {
           onRefresh: () async {
             ref.invalidate(pointsWalletProvider);
             ref.invalidate(rewardsProvider);
+            ref.invalidate(pointsTransactionsProvider);
             await Future.wait([
               ref.read(pointsWalletProvider.future),
               ref.read(rewardsProvider.future),
+              ref.read(pointsTransactionsProvider.future),
             ]);
           },
           child: CustomScrollView(
@@ -79,7 +83,7 @@ class RewardsScreen extends ConsumerWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 20),
                 sliver: SliverToBoxAdapter(
                   child: Align(
-                    alignment: AlignmentDirectional.centerEnd,
+                    alignment: AlignmentDirectional.centerStart,
                     child: GestureDetector(
                       onTap: () => Get.to(() => const ScanHistoryScreen()),
                       child: Text(
@@ -102,13 +106,18 @@ class RewardsScreen extends ConsumerWidget {
                 ),
                 data: (page) {
                   if (page.rewards.isEmpty) {
-                    return SliverFillRemaining(
-                      hasScrollBody: false,
-                      child: Center(
-                        child: Text(
-                          'No rewards found'.tr,
-                          style: AppFont.font14W500Grey2.copyWith(
-                            color: Colors.white.withAlpha(179),
+                    return SliverPadding(
+                      padding: const EdgeInsets.symmetric(horizontal: 20),
+                      sliver: SliverToBoxAdapter(
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 24),
+                          child: Center(
+                            child: Text(
+                              'No rewards found'.tr,
+                              style: AppFont.font14W500Grey2.copyWith(
+                                color: Colors.white.withAlpha(179),
+                              ),
+                            ),
                           ),
                         ),
                       ),
@@ -140,10 +149,95 @@ class RewardsScreen extends ConsumerWidget {
                   );
                 },
               ),
+              const SliverToBoxAdapter(child: Gap(28)),
+              SliverPadding(
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                sliver: SliverToBoxAdapter(
+                  child: Text(
+                    'Points History'.tr,
+                    style: AppFont.font16W600NearlyWhite.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+              ),
+              const SliverToBoxAdapter(child: Gap(12)),
+              transactionsAsync.customWhen(
+                ref: ref,
+                refreshable: pointsTransactionsProvider.future,
+                loading: () => const SliverToBoxAdapter(
+                  child: _PointsTransactionsShimmer(),
+                ),
+                data: (page) {
+                  if (page.transactions.isEmpty) {
+                    return SliverPadding(
+                      padding: const EdgeInsets.symmetric(horizontal: 20),
+                      sliver: SliverToBoxAdapter(
+                        child: Text(
+                          'No transactions yet'.tr,
+                          style: AppFont.font14W500Grey2.copyWith(
+                            color: Colors.white.withAlpha(179),
+                          ),
+                        ),
+                      ),
+                    );
+                  }
+
+                  return SliverPadding(
+                    padding: const EdgeInsets.symmetric(horizontal: 20),
+                    sliver: SliverList(
+                      delegate: SliverChildBuilderDelegate(
+                        (context, index) {
+                          final transaction = page.transactions[index];
+                          return Padding(
+                            padding: EdgeInsets.only(
+                              bottom:
+                                  index < page.transactions.length - 1 ? 12 : 0,
+                            ),
+                            child: PointsTransactionCard(
+                              transaction: transaction,
+                            ),
+                          );
+                        },
+                        childCount: page.transactions.length,
+                      ),
+                    ),
+                  );
+                },
+              ),
               SliverToBoxAdapter(
                 child: Gap(bottomInset + _navReserve + 16),
               ),
             ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _PointsTransactionsShimmer extends StatelessWidget {
+  const _PointsTransactionsShimmer();
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 20),
+      child: Column(
+        children: List.generate(
+          3,
+          (index) => Padding(
+            padding: EdgeInsets.only(bottom: index < 2 ? 12 : 0),
+            child: ShimmerEffect(
+              enable: true,
+              child: Container(
+                height: 84,
+                decoration: BoxDecoration(
+                  color: const Color(0xFF1A2B4A),
+                  borderRadius: BorderRadius.circular(14),
+                ),
+              ),
+            ),
           ),
         ),
       ),
