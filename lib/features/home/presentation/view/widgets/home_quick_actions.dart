@@ -58,49 +58,41 @@ class _QuickActionTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
+    return Container(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(14),
+        gradient: AppColor.primaryGradient,
+        border: AppColor.defaultBorder,
+        color: const Color(0xFF1A2B4A).withAlpha(153),
+      ),
       height: 110,
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          onTap: item.onTap,
-          borderRadius: BorderRadius.circular(14),
-          splashFactory: InkRipple.splashFactory,
-          splashColor: Colors.white.withAlpha(20),
-          highlightColor: Colors.white.withAlpha(13),
-          child: Ink(
-            padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 8),
-            decoration: BoxDecoration(
-              color: const Color(0xFF1A2B4A).withAlpha(153),
-              borderRadius: BorderRadius.circular(14),
-              border: Border.all(
-                color: Colors.white.withAlpha(15),
-              ),
-            ),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                SvgPicture.asset(
-                  item.iconAsset,
+      child: InkWell(
+        onTap: item.onTap,
+        borderRadius: BorderRadius.circular(14),
+        splashFactory: InkRipple.splashFactory,
+        child: Ink(
+          padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 8),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              SvgPicture.asset(item.iconAsset,
                   width: 28,
                   height: 28,
                   colorFilter: const ColorFilter.mode(
                     AppColor.primary,
                     BlendMode.srcIn,
-                  )
+                  )),
+              const Gap(10),
+              Text(
+                item.label,
+                style: AppFont.font10w400White.copyWith(
+                  fontWeight: FontWeight.w500,
                 ),
-                const Gap(10),
-                Text(
-                  item.label,
-                  style: AppFont.font10w400White.copyWith(
-                    fontWeight: FontWeight.w500,
-                  ),
-                  textAlign: TextAlign.center,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ],
-            ),
+                textAlign: TextAlign.center,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ],
           ),
         ),
       ),

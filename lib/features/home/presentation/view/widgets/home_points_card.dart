@@ -21,6 +21,7 @@ class HomePointsCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
+        gradient: AppColor.primaryGradient,
         color: const Color(0xFF1A2B4A).withAlpha(204),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
