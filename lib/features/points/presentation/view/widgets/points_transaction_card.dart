@@ -21,6 +21,7 @@ class PointsTransactionCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
+        gradient: AppColor.primaryGradient,
         color: const Color(0xFF1A2B4A).withAlpha(179),
         borderRadius: BorderRadius.circular(14),
         border: Border.all(

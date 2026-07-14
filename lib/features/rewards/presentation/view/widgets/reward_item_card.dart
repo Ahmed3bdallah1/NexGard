@@ -28,7 +28,7 @@ class RewardItemCard extends StatelessWidget {
     final content = Material(
       color: Colors.transparent,
       child: InkWell(
-        onTap: onTap,
+        onTap: isLocked ? () {} : onTap,
         borderRadius: BorderRadius.circular(14),
         splashFactory: InkRipple.splashFactory,
         splashColor: Colors.white.withAlpha(20),
@@ -36,7 +36,7 @@ class RewardItemCard extends StatelessWidget {
         child: Ink(
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
-            color: const Color(0xFF1A2B4A).withAlpha(179),
+            gradient: AppColor.primaryGradient,
             borderRadius: BorderRadius.circular(14),
             border: Border.all(
               color: Colors.white.withAlpha(15),
@@ -98,7 +98,8 @@ class RewardItemCard extends StatelessWidget {
                     if (isLocked) ...[
                       const Gap(4),
                       Text(
-                        'You do not have enough points to redeem this reward.'.tr,
+                        'You do not have enough points to redeem this reward.'
+                            .tr,
                         style: AppFont.font10w400White.copyWith(
                           color: const Color(0xFF9098B4),
                           fontWeight: FontWeight.w400,
@@ -137,18 +138,21 @@ class _RewardTagIcon extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: BoxDecoration(
-        boxShadow: [
-          BoxShadow(
-            color: AppColor.primary.withAlpha(51),
-            blurRadius: 10,
-            offset: const Offset(0, 4),
-          ),
-        ],
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: SvgPicture.asset("assets/base/discount.svg",height: 40,width: 40,)
-    );
+        decoration: BoxDecoration(
+          boxShadow: [
+            BoxShadow(
+              color: AppColor.primary.withAlpha(51),
+              blurRadius: 10,
+              offset: const Offset(0, 4),
+            ),
+          ],
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: SvgPicture.asset(
+          "assets/base/discount.svg",
+          height: 40,
+          width: 40,
+        ));
   }
 }
 
@@ -173,9 +177,7 @@ class _PointsBadge extends StatelessWidget {
         points: points,
         showPlus: false,
         style: AppFont.font10w400White.copyWith(
-          color: isLocked
-              ? const Color(0xFF9098B4)
-              : AppColor.primary,
+          color: isLocked ? const Color(0xFF9098B4) : AppColor.primary,
           fontWeight: FontWeight.w600,
         ),
       ),

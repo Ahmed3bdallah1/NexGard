@@ -23,11 +23,10 @@ class ScanHistoryItemCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
+        border: AppColor.defaultBorder,
+        gradient: AppColor.primaryGradient,
         color: const Color(0xFF1A2B4A).withAlpha(179),
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(
-          color: Colors.white.withAlpha(15),
-        ),
       ),
       child: Row(
         children: [
