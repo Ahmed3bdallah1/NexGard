@@ -57,6 +57,16 @@ abstract class AppColor {
   static const unselectedNavBar = Color(0xff707070);
   static Color cardColor = Colors.white.withAlpha(10);
 
+  static Border get defaultBorder => Border.all(
+        color: Color(0xff203067),
+      );
+
+  static Gradient get primaryGradient => const LinearGradient(
+        colors: [Color(0xff152860), Color(0xff112058)],
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+      );
+
   static BoxShadow defaultShadow = BoxShadow(
       color: Colors.black.withAlpha(40),
       offset: Offset(0, 3),
