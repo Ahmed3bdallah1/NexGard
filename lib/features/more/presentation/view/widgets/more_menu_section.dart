@@ -25,7 +25,8 @@ class MoreMenuSection extends StatelessWidget {
         ),
         const Gap(12),
         Container(
-          decoration: BoxDecoration(
+          decoration: BoxDecoration(                                                                                                                                                                                    
+            gradient: AppColor.primaryGradient,
             color: const Color(0xFF1A2B4A).withAlpha(179),
             borderRadius: BorderRadius.circular(14),
             border: Border.all(
