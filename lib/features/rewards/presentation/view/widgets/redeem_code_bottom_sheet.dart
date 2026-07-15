@@ -12,14 +12,21 @@ class RedeemCodeBottomSheet extends StatelessWidget {
     super.key,
     required this.result,
     required this.onDone,
+    this.isConfirming = false,
+    this.isConfirmed = false,
+    this.pointsPending,
   });
 
   final RedeemRewardResultEntity result;
   final VoidCallback onDone;
+  final bool isConfirming;
+  final bool isConfirmed;
+  final int? pointsPending;
 
   @override
   Widget build(BuildContext context) {
     final code = result.redeemCode.code;
+    final pending = pointsPending ?? result.pointsPending;
 
     return ScanSheetContainer(
       title: 'Redeem Code',
@@ -58,6 +65,40 @@ class RedeemCodeBottomSheet extends StatelessWidget {
               ],
             ),
           ),
+          if (!isConfirmed && pending > 0) ...[
+            const Gap(12),
+            Text(
+              'points_pending_message'
+                  .trParams({'points': pending.toString()}),
+              textAlign: TextAlign.center,
+              style: AppFont.font12w500Grey2.copyWith(
+                color: AppColor.orange,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+          ],
+          if (isConfirming) ...[
+            const Gap(12),
+            Text(
+              'Confirming redemption...'.tr,
+              textAlign: TextAlign.center,
+              style: AppFont.font12w500Grey2.copyWith(
+                color: AppColor.primary,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+          ],
+          if (isConfirmed) ...[
+            const Gap(12),
+            Text(
+              'Points deducted successfully'.tr,
+              textAlign: TextAlign.center,
+              style: AppFont.font12w500Grey2.copyWith(
+                color: AppColor.primary,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ],
           const Gap(28),
           Center(
             child: Container(
@@ -92,8 +133,8 @@ class RedeemCodeBottomSheet extends StatelessWidget {
             text: 'Done'.tr,
             height: 54,
             radius: 12,
-            isValid: true,
-            onPressed: onDone,
+            isValid: !isConfirming,
+            onPressed: isConfirming ? null : onDone,
           ),
         ],
       ),

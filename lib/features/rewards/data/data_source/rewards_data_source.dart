@@ -1,5 +1,7 @@
 import '../../../../config/api_path.dart';
 import '../../../../core/service/webservice/dio_helper.dart';
+import '../../domain/entities/confirm_redeem_input.dart';
+import '../../domain/entities/confirm_redeem_result_entity.dart';
 import '../../domain/entities/redeem_reward_input.dart';
 import '../../domain/entities/redeem_reward_result_entity.dart';
 import '../../domain/entities/rewards_page_entity.dart';
@@ -11,6 +13,8 @@ abstract class RewardsDataSource {
   });
 
   Future<RedeemRewardResultEntity> redeemReward(RedeemRewardInput input);
+
+  Future<ConfirmRedeemResultEntity> confirmRedeem(ConfirmRedeemInput input);
 }
 
 class RewardsDataSourceImpl implements RewardsDataSource {
@@ -39,5 +43,17 @@ class RewardsDataSourceImpl implements RewardsDataSource {
       returnDataOnly: true,
     );
     return RedeemRewardResultEntity.fromJson(Map<String, dynamic>.from(res));
+  }
+
+  @override
+  Future<ConfirmRedeemResultEntity> confirmRedeem(
+    ConfirmRedeemInput input,
+  ) async {
+    final res = await apiService.post<Map<String, dynamic>>(
+      url: ApiPath.rewardRedeemConfirm(input.rewardId),
+      requestBody: input.toBody(),
+      returnDataOnly: true,
+    );
+    return ConfirmRedeemResultEntity.fromJson(Map<String, dynamic>.from(res));
   }
 }

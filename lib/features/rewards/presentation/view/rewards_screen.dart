@@ -9,6 +9,7 @@ import 'package:NexGard/features/rewards/presentation/view/widgets/reward_item_c
 import 'package:NexGard/helper/riverpod.dart';
 import 'package:NexGard/ui/shared_widgets/app_screen_header.dart';
 import 'package:NexGard/ui/shared_widgets/chat_fab.dart';
+import 'package:NexGard/ui/shared_widgets/error_widget.dart';
 import 'package:NexGard/ui/shared_widgets/shimmer_effect.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -34,11 +35,12 @@ class RewardsScreen extends ConsumerWidget {
     return Scaffold(
       backgroundColor: Colors.transparent,
       floatingActionButton: Padding(
-        padding: EdgeInsets.only(bottom: bottomInset + 12),
+        padding: EdgeInsets.only(bottom: bottomInset),
         child: const ChatFab(),
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
       body: SafeArea(
+        bottom: false,
         child: RefreshIndicator(
           color: AppColor.primary,
           backgroundColor: const Color(0xFF1A2B4A),
@@ -104,6 +106,13 @@ class RewardsScreen extends ConsumerWidget {
                 loading: () => const SliverToBoxAdapter(
                   child: _RewardsListShimmer(),
                 ),
+                error: (err, trace) => SliverToBoxAdapter(
+                  child: CustomErrorWidget(
+                    stackTrace: trace,
+                    object: err,
+                    onRetry: () => ref.refresh(rewardsProvider.future),
+                  ),
+                ),
                 data: (page) {
                   if (page.rewards.isEmpty) {
                     return SliverPadding(
@@ -167,6 +176,14 @@ class RewardsScreen extends ConsumerWidget {
                 refreshable: pointsTransactionsProvider.future,
                 loading: () => const SliverToBoxAdapter(
                   child: _PointsTransactionsShimmer(),
+                ),
+                error: (err, trace) => SliverToBoxAdapter(
+                  child: CustomErrorWidget(
+                    stackTrace: trace,
+                    object: err,
+                    onRetry: () =>
+                        ref.refresh(pointsTransactionsProvider.future),
+                  ),
                 ),
                 data: (page) {
                   if (page.transactions.isEmpty) {
