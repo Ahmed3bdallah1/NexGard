@@ -24,9 +24,10 @@ class SupportChatInputBar extends StatelessWidget {
     final bottomInset = MediaQuery.paddingOf(context).bottom;
 
     return Container(
-      padding: EdgeInsets.fromLTRB(20, 12, 20, bottomInset + 12),
+      padding: EdgeInsets.fromLTRB(10, 12, 10, bottomInset + 6),
       decoration: BoxDecoration(
         color: const Color(0xFF0B1528).withAlpha(230),
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
         border: Border(
           top: BorderSide(color: Colors.white.withAlpha(20)),
         ),
@@ -42,10 +43,10 @@ class SupportChatInputBar extends StatelessWidget {
             children: [
               Expanded(
                 child: Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
                   decoration: BoxDecoration(
                     color: const Color(0xFF1A2B4A),
+                    gradient: AppColor.primaryGradient,
                     borderRadius: BorderRadius.circular(28),
                   ),
                   child: ReactiveTextField<String>(

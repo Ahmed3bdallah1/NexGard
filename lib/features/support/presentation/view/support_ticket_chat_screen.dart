@@ -32,6 +32,7 @@ class _SupportTicketChatScreenState extends ConsumerState<SupportTicketChatScree
     with SupportTicketChatScreenActionsMixin<SupportTicketChatScreen> {
   late final FormGroup _formGroup;
   final ValueNotifier<bool> _isSubmitting = ValueNotifier(false);
+  final ValueNotifier<bool> _isBootstrapping = ValueNotifier(true);
   late final ValueNotifier<String?> _activeConversationId;
   late final ValueNotifier<String?> _activeStatus;
 
@@ -52,11 +53,21 @@ class _SupportTicketChatScreenState extends ConsumerState<SupportTicketChatScree
     _formGroup = FormGroup({
       'message': FormControl<String>(),
     });
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      bootstrapActiveConversation(
+        initialConversationId: widget.conversationId,
+        initialStatus: widget.status,
+        activeConversationId: _activeConversationId,
+        activeStatus: _activeStatus,
+        isBootstrapping: _isBootstrapping,
+      );
+    });
   }
 
   @override
   void dispose() {
     _isSubmitting.dispose();
+    _isBootstrapping.dispose();
     _activeConversationId.dispose();
     _activeStatus.dispose();
     _formGroup.dispose();
@@ -68,6 +79,7 @@ class _SupportTicketChatScreenState extends ConsumerState<SupportTicketChatScree
     return Scaffold(
       backgroundColor: Colors.transparent,
       body: SafeArea(
+        bottom: false,
         child: ReactiveForm(
           formGroup: _formGroup,
           child: Column(
@@ -78,92 +90,117 @@ class _SupportTicketChatScreenState extends ConsumerState<SupportTicketChatScree
               ),
               const Gap(16),
               Expanded(
-                child: ValueListenableBuilder<String?>(
-                  valueListenable: _activeConversationId,
-                  builder: (context, activeId, _) {
-                    final currentId = activeId ?? widget.conversationId;
-                    if (currentId == null || currentId.isEmpty) {
-                      return Center(
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 20),
-                          child: Text(
-                            'Describe your issue and send your first message.'
-                                .tr,
-                            textAlign: TextAlign.center,
-                            style: AppFont.font14W500Grey2.copyWith(
-                              color: Colors.white.withAlpha(179),
-                            ),
-                          ),
-                        ),
-                      );
+                child: ValueListenableBuilder<bool>(
+                  valueListenable: _isBootstrapping,
+                  builder: (context, bootstrapping, _) {
+                    if (bootstrapping) {
+                      return const _SupportMessagesShimmer();
                     }
 
-                    final messagesAsync =
-                        ref.watch(supportMessagesProvider(currentId));
-
-                    return messagesAsync.customWhen(
-                      ref: ref,
-                      refreshable: supportMessagesProvider(currentId).future,
-                      loading: () => const _SupportMessagesShimmer(),
-                      data: (page) {
-                        final visibleMessages = page.messages
-                            .where((message) => !message.isInternal)
-                            .toList();
-
-                        if (visibleMessages.isEmpty) {
+                    return ValueListenableBuilder<String?>(
+                      valueListenable: _activeConversationId,
+                      builder: (context, activeId, _) {
+                        final currentId = activeId ?? widget.conversationId;
+                        if (currentId == null || currentId.isEmpty) {
                           return Center(
-                            child: Text(
-                              'No messages yet'.tr,
-                              style: AppFont.font14W500Grey2.copyWith(
-                                color: Colors.white.withAlpha(179),
+                            child: Padding(
+                              padding:
+                                  const EdgeInsets.symmetric(horizontal: 20),
+                              child: Text(
+                                'Describe your issue and send your first message.'
+                                    .tr,
+                                textAlign: TextAlign.center,
+                                style: AppFont.font14W500Grey2.copyWith(
+                                  color: Colors.white.withAlpha(179),
+                                ),
                               ),
                             ),
                           );
                         }
 
-                        return RefreshIndicator(
-                          color: AppColor.primary,
-                          backgroundColor: const Color(0xFF1A2B4A),
-                          onRefresh: () async {
-                            ref.invalidate(supportMessagesProvider(currentId));
-                            await ref.read(
+                        final messagesAsync =
+                            ref.watch(supportMessagesProvider(currentId));
+
+                        return messagesAsync.customWhen(
+                          ref: ref,
+                          refreshable:
                               supportMessagesProvider(currentId).future,
+                          loading: () => const _SupportMessagesShimmer(),
+                          data: (page) {
+                            final visibleMessages = page.messages
+                                .where((message) => !message.isInternal)
+                                .toList()
+                                .reversed
+                                .toList();
+
+                            if (visibleMessages.isEmpty) {
+                              return Center(
+                                child: Text(
+                                  'No messages yet'.tr,
+                                  style: AppFont.font14W500Grey2.copyWith(
+                                    color: Colors.white.withAlpha(179),
+                                  ),
+                                ),
+                              );
+                            }
+
+                            return RefreshIndicator(
+                              color: AppColor.primary,
+                              backgroundColor: const Color(0xFF1A2B4A),
+                              onRefresh: () async {
+                                ref.invalidate(
+                                  supportMessagesProvider(currentId),
+                                );
+                                await ref.read(
+                                  supportMessagesProvider(currentId).future,
+                                );
+                              },
+                              child: ListView.separated(
+                                physics:
+                                    const AlwaysScrollableScrollPhysics(),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 20,
+                                ),
+                                itemCount: visibleMessages.length,
+                                separatorBuilder: (_, __) => const Gap(12),
+                                itemBuilder: (context, index) {
+                                  return SupportMessageBubble(
+                                    message: visibleMessages[index],
+                                  );
+                                },
+                              ),
                             );
                           },
-                          child: ListView.separated(
-                            physics: const AlwaysScrollableScrollPhysics(),
-                            padding: const EdgeInsets.symmetric(horizontal: 20),
-                            itemCount: visibleMessages.length,
-                            separatorBuilder: (_, __) => const Gap(12),
-                            itemBuilder: (context, index) {
-                              return SupportMessageBubble(
-                                message: visibleMessages[index],
-                              );
-                            },
-                          ),
                         );
                       },
                     );
                   },
                 ),
               ),
-              ValueListenableBuilder<String?>(
-                valueListenable: _activeStatus,
-                builder: (context, status, _) {
-                  if (_isClosed) return const SizedBox.shrink();
+              ValueListenableBuilder<bool>(
+                valueListenable: _isBootstrapping,
+                builder: (context, bootstrapping, _) {
+                  if (bootstrapping) return const SizedBox.shrink();
 
-                  return ValueListenableBuilder<bool>(
-                    valueListenable: _isSubmitting,
-                    builder: (context, isSubmitting, _) {
-                      return SupportChatInputBar(
-                        formControlName: 'message',
-                        isSubmitting: isSubmitting,
-                        onSend: () => onSendMessage(
-                          formGroup: _formGroup,
-                          isSubmitting: _isSubmitting,
-                          activeConversationId: _activeConversationId,
-                          activeStatus: _activeStatus,
-                        ),
+                  return ValueListenableBuilder<String?>(
+                    valueListenable: _activeStatus,
+                    builder: (context, status, _) {
+                      if (_isClosed) return const SizedBox.shrink();
+
+                      return ValueListenableBuilder<bool>(
+                        valueListenable: _isSubmitting,
+                        builder: (context, isSubmitting, _) {
+                          return SupportChatInputBar(
+                            formControlName: 'message',
+                            isSubmitting: isSubmitting,
+                            onSend: () => onSendMessage(
+                              formGroup: _formGroup,
+                              isSubmitting: _isSubmitting,
+                              activeConversationId: _activeConversationId,
+                              activeStatus: _activeStatus,
+                            ),
+                          );
+                        },
                       );
                     },
                   );

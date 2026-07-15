@@ -16,6 +16,40 @@ mixin SupportTicketChatScreenActionsMixin<T extends ConsumerStatefulWidget>
 
   void onBack() => Get.back();
 
+  /// Loads the first existing ticket (if any). When empty, leaves chat blank
+  /// so the first sent message creates a new conversation.
+  Future<void> bootstrapActiveConversation({
+    required String? initialConversationId,
+    required String? initialStatus,
+    required ValueNotifier<String?> activeConversationId,
+    required ValueNotifier<String?> activeStatus,
+    required ValueNotifier<bool> isBootstrapping,
+  }) async {
+    if (initialConversationId != null && initialConversationId.isNotEmpty) {
+      activeConversationId.value = initialConversationId;
+      activeStatus.value = initialStatus;
+      isBootstrapping.value = false;
+      return;
+    }
+
+    isBootstrapping.value = true;
+    try {
+      final page = await ref.read(supportConversationsProvider.future);
+      if (!mounted) return;
+
+      if (page.conversations.isNotEmpty) {
+        final first = page.conversations.first;
+        activeConversationId.value = first.id;
+        activeStatus.value = first.status;
+      }
+    } catch (e) {
+      if (!mounted) return;
+      UIHelper.showAlert(e.toString(), type: DialogType.error);
+    } finally {
+      if (mounted) isBootstrapping.value = false;
+    }
+  }
+
   Future<void> onSendMessage({
     required FormGroup formGroup,
     required ValueNotifier<bool> isSubmitting,
