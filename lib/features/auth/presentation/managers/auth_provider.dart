@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:NexGard/config/api_path.dart';
 import 'package:NexGard/core/service/auth_service.dart';
 import 'package:NexGard/core/service/local_data_manager.dart';
+import 'package:NexGard/core/service/user_socket_service.dart';
 import 'package:NexGard/features/auth/domain/use_cases/login_user_use_case.dart';
 import 'package:NexGard/features/auth/domain/use_cases/register_user_use_case.dart';
 import 'package:NexGard/features/auth/presentation/view/login_page.dart';
@@ -125,5 +126,8 @@ class AuthNotifier extends StateNotifier<bool> {
     }
     await dataManager.setUserRole('USER');
     ref.read(userProvider.notifier).state = userData.user;
+
+    final token = userData.token!;
+    await getIt<UserSocketService>().connect(token);
   }
 }

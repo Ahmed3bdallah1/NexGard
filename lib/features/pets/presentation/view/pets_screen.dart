@@ -26,11 +26,12 @@ class PetsScreen extends ConsumerWidget {
     return Scaffold(
       backgroundColor: Colors.transparent,
       floatingActionButton: Padding(
-        padding: EdgeInsets.only(bottom: bottomInset + 12),
+        padding: EdgeInsets.only(bottom: bottomInset),
         child: const ChatFab(),
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
       body: SafeArea(
+        bottom: false,
         child: RefreshIndicator(
           color: AppColor.primary,
           backgroundColor: const Color(0xFF1A2B4A),
