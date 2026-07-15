@@ -1,8 +1,11 @@
+import 'dart:io';
+
 import 'package:NexGard/config/app_theme.dart';
 import 'package:NexGard/config/slide_from_start_transition.dart';
 import 'package:NexGard/setup_services.dart';
 import 'package:NexGard/ui/shared_widgets/app_background.dart';
 import 'package:NexGard/ui/ui.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -17,10 +20,10 @@ import 'config/app_translation.dart';
 import 'config/constants.dart';
 import 'core/enum/language.dart';
 import 'core/service/localization_service/localization_service.dart';
-import 'core/service/theme_mode_service.dart';
 import 'features/offline/no_wifi.dart';
 import 'features/splash/controllers/splash_controller.dart';
 import 'features/splash/views/splash_view.dart';
+import 'firebase_options.dart';
 import 'helper/responsive.dart';
 
 final GetIt getIt = GetIt.instance;
@@ -33,7 +36,18 @@ final ProviderContainer providerContainer = ProviderContainer(
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await setupLocator();
+  await Future.wait([
+    setupLocator(),
+    if (Platform.isAndroid || Platform.isIOS)
+      Firebase.initializeApp(
+        options: DefaultFirebaseOptions.currentPlatform,
+      ),
+    if (Platform.isAndroid || Platform.isIOS)
+      SystemChrome.setPreferredOrientations([
+        DeviceOrientation.portraitUp,
+        DeviceOrientation.portraitDown,
+      ])
+  ]);
   runApp(UncontrolledProviderScope(
     container: providerContainer,
     child: const MyApp(),
@@ -108,7 +122,7 @@ class MyApp extends ConsumerWidget {
   }
 }
 
-class _Logger extends ProviderObserver {
+final class _Logger extends ProviderObserver {
   @override
   void didUpdateProvider(
     ProviderBase<Object?> provider,

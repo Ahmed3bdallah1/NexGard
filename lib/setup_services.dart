@@ -1,4 +1,5 @@
 import 'package:NexGard/core/service/theme_service/theme_service.dart';
+import 'package:NexGard/core/service/user_socket_service.dart';
 import 'package:NexGard/features/auth/data/data_sources/auth_data_source.dart';
 import 'package:NexGard/features/auth/data/repositories/auth_repo_impl.dart';
 import 'package:NexGard/features/auth/domain/repositories/auth_repo.dart';
@@ -40,6 +41,7 @@ import 'package:NexGard/features/rewards/data/data_source/rewards_data_source.da
 import 'package:NexGard/features/rewards/data/repositories/rewards_repo_impl.dart';
 import 'package:NexGard/features/rewards/domain/repositories/rewards_repo.dart';
 import 'package:NexGard/features/rewards/domain/use_case/rewards_use_cases.dart';
+import 'package:NexGard/features/rewards/presentation/managers/redeem_realtime_coordinator.dart';
 import 'package:NexGard/features/support/data/data_source/support_data_source.dart';
 import 'package:NexGard/features/support/data/repositories/support_repo_impl.dart';
 import 'package:NexGard/features/support/domain/repositories/support_repo.dart';
@@ -246,6 +248,12 @@ Future setupLocator() async {
       () => FetchRewardsUseCase(getIt<RewardsRepo>()));
   getIt.registerLazySingleton<RedeemRewardUseCase>(
       () => RedeemRewardUseCase(getIt<RewardsRepo>()));
+  getIt.registerLazySingleton<ConfirmRedeemUseCase>(
+      () => ConfirmRedeemUseCase(getIt<RewardsRepo>()));
+
+  getIt.registerLazySingleton<UserSocketService>(() => UserSocketService());
+  getIt.registerLazySingleton<RedeemRealtimeCoordinator>(
+      () => RedeemRealtimeCoordinator());
 
   /// Support
   getIt.registerLazySingleton<SupportDataSource>(
