@@ -1,3 +1,5 @@
+import 'package:NexGard/core/service/local_data_manager.dart';
+import 'package:NexGard/core/service/user_socket_service.dart';
 import 'package:NexGard/features/home/presentation/view/home_screen.dart';
 import 'package:NexGard/features/pets/presentation/view/pets_screen.dart';
 import 'package:NexGard/features/more/presentation/view/more_screen.dart';
@@ -9,9 +11,11 @@ import 'package:NexGard/features/root/presentation/utils/root_nav_items.dart';
 import 'package:NexGard/features/root/presentation/view/widgets/nexgard_bottom_nav_bar.dart';
 import 'package:NexGard/packages/flutter_close_app.dart';
 import 'package:NexGard/features/scans/presentation/view/scan_screen.dart';
+import 'package:NexGard/main.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:get/get.dart';
+
 class RootView extends ConsumerStatefulWidget {
   const RootView({super.key});
 
@@ -22,6 +26,17 @@ class RootView extends ConsumerStatefulWidget {
 class _RootViewState extends ConsumerState<RootView>
     with RootViewActionsMixin<RootView> {
   static const _tabCount = 4;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final token = dataManager.getToken();
+      if (token != null && token.isNotEmpty) {
+        getIt<UserSocketService>().connect(token);
+      }
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
