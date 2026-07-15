@@ -43,6 +43,7 @@ abstract class ApiPath {
 
   static const rewards = 'rewards';
   static String rewardRedeem(String id) => 'rewards/$id/redeem';
+  static String rewardRedeemConfirm(String id) => 'rewards/$id/redeem/confirm';
 
   static const scansValidate = 'scans/validate';
   static const scansComplete = 'scans/complete';
