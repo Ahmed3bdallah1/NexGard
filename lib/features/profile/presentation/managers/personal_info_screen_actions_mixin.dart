@@ -58,14 +58,15 @@ mixin PersonalInfoScreenActionsMixin<T extends ConsumerStatefulWidget>
       }
 
       final result = await getIt<UpdateProfileUseCase>().call(body);
-      result.fold(
-        (failure) => throw failure,
-        (updatedUser) {
+      await result.fold(
+        (failure) async => throw failure,
+        (updatedUser) async {
           ref.read(userProvider.notifier).state = updatedUser;
-          UIHelper.showAlert(
+          await UIHelper.showAlert(
             'Profile updated successfully'.tr,
             type: DialogType.success,
           );
+          if (!mounted) return;
           Get.back(result: true);
         },
       );
