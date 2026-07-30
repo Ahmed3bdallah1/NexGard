@@ -1,3 +1,4 @@
+import 'package:NexGard/features/more/presentation/view/how_it_works_screen.dart';
 import 'package:NexGard/features/scans/presentation/view/scan_history_screen.dart';
 import 'package:NexGard/features/support/presentation/managers/support_navigation.dart';
 import 'package:NexGard/features/products/presentation/view/products_screen.dart';
@@ -6,7 +7,6 @@ import 'package:NexGard/features/profile/presentation/view/personal_info_screen.
 import 'package:NexGard/features/root/presentation/managers/root_controller.dart';
 import 'package:NexGard/features/root/presentation/managers/root_provider.dart';
 import 'package:NexGard/features/settings/presentation/managers/settings_screen_actions_mixin.dart';
-import 'package:NexGard/ui/ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:get/get.dart';
 
@@ -26,9 +26,7 @@ mixin MoreScreenActionsMixin<T extends ConsumerStatefulWidget>
 
   void openProductsInfo() => Get.to(() => const ProductsScreen());
 
-  void openHowItWorks() {
-    UIHelper.showSnackBar('How It Works coming soon'.tr, context);
-  }
+  void openHowItWorks() => Get.to(() => const HowItWorksScreen());
 
   void openFaqs() => openFaqsScreen();
 
