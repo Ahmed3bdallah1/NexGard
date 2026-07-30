@@ -9,6 +9,21 @@ class PetTypesEntity {
   final List<PetOptionEntity> types;
   final List<PetOptionEntity> genders;
 
+  /// Pet types shown in the add-pet form (excludes "other"/"others").
+  List<PetOptionEntity> get selectableTypes => types
+      .where((type) => !_matchesOption(type, const {'other', 'others'}))
+      .toList();
+
+  /// Genders shown in the add-pet form (excludes "unknown").
+  List<PetOptionEntity> get selectableGenders =>
+      genders.where((gender) => !_matchesOption(gender, const {'unknown'})).toList();
+
+  static bool _matchesOption(PetOptionEntity option, Set<String> excluded) {
+    final value = option.value.toLowerCase().trim();
+    final label = option.label.toLowerCase().trim();
+    return excluded.contains(value) || excluded.contains(label);
+  }
+
   factory PetTypesEntity.fromJson(Map<String, dynamic> json) {
     return PetTypesEntity(
       types: (json['types'] as List? ?? [])

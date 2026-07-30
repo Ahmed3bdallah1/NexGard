@@ -39,16 +39,41 @@ class _AddPetScreenState extends ConsumerState<AddPetScreen>
       'breed': FormControl<String>(validators: [Validators.required]),
       'gender': FormControl<String>(validators: [Validators.required]),
       'age': FormControl<String>(
-        validators: [Validators.required, Validators.number()],
+        validators: [
+          Validators.required,
+          Validators.number(allowNegatives: false),
+          Validators.delegate(_ageRangeValidator),
+        ],
       ),
       'weight': FormControl<String>(
-        validators: [Validators.required, Validators.number()],
+        validators: [
+          Validators.required,
+          Validators.number(allowedDecimals: 2, allowNegatives: false),
+        ],
       ),
       'vetName': FormControl<String>(),
       'clinicId': FormControl<String>(),
       'doctorId': FormControl<String>(),
       'photoFile': FormControl<File>(),
     });
+  }
+
+  static Map<String, dynamic>? _ageRangeValidator(
+    AbstractControl<dynamic> control,
+  ) {
+    final raw = control.value?.toString().trim();
+    if (raw == null || raw.isEmpty) return null;
+    final age = int.tryParse(raw);
+    if (age == null) return {ValidationMessage.number: true};
+    if (age < 0 || age >= 20) {
+      return {
+        ValidationMessage.max: <String, dynamic>{
+          'max': 19,
+          'actual': age,
+        },
+      };
+    }
+    return null;
   }
 
   @override
@@ -62,13 +87,14 @@ class _AddPetScreenState extends ConsumerState<AddPetScreen>
     if (_defaultsApplied) return;
     _defaultsApplied = true;
 
+    final genders = petTypes.selectableGenders;
     final genderControl = formGroup.control('gender');
-    if (genderControl.value == null && petTypes.genders.isNotEmpty) {
-      final male = petTypes.genders
-          .where((g) => g.value == 'MALE')
+    if (genderControl.value == null && genders.isNotEmpty) {
+      final male = genders
+          .where((g) => g.value.toUpperCase() == 'MALE')
           .map((g) => g.value)
           .firstOrNull;
-      genderControl.value = male ?? petTypes.genders.first.value;
+      genderControl.value = male ?? genders.first.value;
     }
   }
 
@@ -132,7 +158,7 @@ class _AddPetScreenState extends ConsumerState<AddPetScreen>
                             formControlName: 'petType',
                             type: TextFieldType.selectable,
                             radius: 12,
-                            items: petTypes.types
+                            items: petTypes.selectableTypes
                                 .map(
                                   (type) => DropdownMenuItem<String>(
                                     value: type.value,
@@ -156,7 +182,7 @@ class _AddPetScreenState extends ConsumerState<AddPetScreen>
                                   form.control('gender').value as String? ??
                                       '';
                               return PetGenderSelector(
-                                options: petTypes.genders,
+                                options: petTypes.selectableGenders,
                                 selected: gender,
                                 onSelected: (value) {
                                   form.control('gender').value = value;
@@ -174,11 +200,13 @@ class _AddPetScreenState extends ConsumerState<AddPetScreen>
                             inputType: TextInputType.number,
                             inputFormatter: [
                               FilteringTextInputFormatter.digitsOnly,
+                              LengthLimitingTextInputFormatter(2),
                             ],
                             radius: 12,
                           ),
                           const Gap(18),
                           CustomTextField(
+                            style: 3,
                             labelText: 'Weight (kg)'.tr,
                             hintText: 'Enter pet\'s weight'.tr,
                             formControlName: 'weight',
@@ -187,7 +215,7 @@ class _AddPetScreenState extends ConsumerState<AddPetScreen>
                             ),
                             inputFormatter: [
                               FilteringTextInputFormatter.allow(
-                                RegExp(r'^\d*\.?\d*'),
+                                RegExp(r'^\d*\.?\d{0,2}'),
                               ),
                             ],
                             radius: 12,
