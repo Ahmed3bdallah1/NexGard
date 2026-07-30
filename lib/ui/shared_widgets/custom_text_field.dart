@@ -80,6 +80,7 @@ class CustomTextField<T> extends StatelessWidget {
           ValidationMessage.maxLength.tr,
       ValidationMessage.mustMatch: (controller) =>
           ValidationMessage.mustMatch.tr,
+      ValidationMessage.max: (_) => 'Age must be less than 20'.tr,
     };
     final bool lightSurface = style == 2;
     final bool darkSurface = style == 3;
