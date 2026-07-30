@@ -37,6 +37,7 @@ class Translation extends Translations {
           "Female": "أنثى",
           "Age": "العمر",
           "Enter age in years": "أدخل العمر بالسنوات",
+          "Age must be less than 20": "يجب أن يكون العمر أقل من 20",
           "Weight (kg)": "الوزن (كجم)",
           "Enter pet's weight": "أدخل وزن الحيوان",
           "Vet Name (Optional)": "اسم الطبيب البيطري (اختياري)",
@@ -111,6 +112,40 @@ class Translation extends Translations {
           "Learn more about NexGard products.": "اعرف المزيد عن منتجات نيكسجارد.",
           "How It Works": "كيف يعمل",
           "Understand how to scan and earn.": "افهم كيفية المسح وكسب النقاط.",
+          "hiw_intro_title": "نظام NexGard بالكامل",
+          "hiw_intro_body":
+              "NexGard هو تطبيق الولاء ورعاية الحيوانات الأليفة. أنشئ حسابك، أضف حيواناتك، امسح عبوات NexGard لكسب النقاط، ثم استبدل النقاط بمكافآت حصرية — مع متابعة منتجاتك وإشعاراتك ودعمك من مكان واحد.",
+          "hiw_steps_title": "كيف يعمل النظام خطوة بخطوة",
+          "hiw_section_account_title": "إنشاء الحساب والتحقق",
+          "hiw_section_account_body":
+              "ابدأ بالتسجيل برقم هاتفك أو بريدك الإلكتروني، ثم أكّد هويتك عبر رمز OTP. بعد التحقق يمكنك تسجيل الدخول بأمان في أي وقت. إذا نسيت كلمة المرور، استخدم خيار الاستعادة من شاشة تسجيل الدخول.",
+          "hiw_section_profile_title": "إكمال ملفك الشخصي",
+          "hiw_section_profile_body":
+              "من المزيد → المعلومات الشخصية يمكنك تحديث اسمك وصورتك ومدينتك وروابط التواصل. الحفاظ على بياناتك محدثة يساعدك في تلقي الدعم والعروض المناسبة، ويظهر اسمك وصورتك في الصفحة الرئيسية.",
+          "hiw_section_pets_title": "إضافة ملفات الحيوانات الأليفة",
+          "hiw_section_pets_body":
+              "من تبويب الحيوانات الأليفة أضف كل حيوان لديك: الاسم، النوع، السلالة، الجنس، العمر، والوزن. يمكنك أيضاً ربط عيادة وطبيب بيطري. هذه الملفات تساعدك على تنظيم رعاية حيواناتك وربط نشاطك داخل التطبيق.",
+          "hiw_section_home_title": "الصفحة الرئيسية والتنقل",
+          "hiw_section_home_body":
+              "الصفحة الرئيسية تعرض رصيد نقاطك، زر مسح المنتج، الإجراءات السريعة، وآخر عمليات المسح. شريط التنقل السفلي يوصلك إلى: الرئيسية، الحيوانات الأليفة، المكافآت، والمزيد. أيقونة الدردشة تفتح الدعم بسرعة من معظم الشاشات.",
+          "hiw_section_scan_title": "مسح العبوات وكسب النقاط",
+          "hiw_section_scan_body":
+              "اضغط مسح المنتج ووجّه الكاميرا إلى رمز QR على عبوة NexGard الأصلية. إذا كان الرمز صالحاً وغير مستخدم، أكمل تفاصيل الشراء ثم أكّد. عند النجاح تُضاف النقاط إلى محفظتك. إذا كان الرمز مستخدماً مسبقاً سيخبرك التطبيق بذلك ولن تُمنح نقاط مرة أخرى.",
+          "hiw_section_points_title": "متابعة النقاط وسجل المسح",
+          "hiw_section_points_body":
+              "محفظة النقاط في الصفحة الرئيسية تعرض رصيدك الحالي. من سجل المسح يمكنك مراجعة كل المنتجات التي مسحتها وحالة كل عملية. استخدم هذه السجلات لتتبع أرباحك والتأكد من احتساب نقاطك بشكل صحيح.",
+          "hiw_section_rewards_title": "استبدال المكافآت",
+          "hiw_section_rewards_body":
+              "افتح تبويب المكافآت لاستعراض العروض المتاحة وتكلفة كل عرض بالنقاط. عندما يكون رصيدك كافياً، اضغط استبدال المكافأة. قد تطلب بعض المكافآت اختيار عيادة. بعد الاستبدال ستحصل على رمز استبدال لاستخدامه حسب تعليمات العرض.",
+          "hiw_section_products_title": "استكشاف منتجات NexGard",
+          "hiw_section_products_body":
+              "من المزيد → معلومات المنتجات تعرف على منتجات NexGard وفوائدها وتفاصيلها. هذه الشاشة تساعدك على فهم ما تمسحه وكيف يحمي منتجك حيوانك الأليف قبل الشراء أو بعد المسح.",
+          "hiw_section_more_title": "المزيد والحساب",
+          "hiw_section_more_body":
+              "تبويب المزيد يجمع إعدادات حسابك: المعلومات الشخصية، اللغة، الحيوانات الأليفة، سجل المسح، والإشعارات. يمكنك أيضاً الوصول إلى سياسة الخصوصية والشروط والأحكام وحذف الحساب أو تسجيل الخروج بأمان.",
+          "hiw_section_support_title": "الدعم والمساعدة",
+          "hiw_section_support_body":
+              "إذا احتجت مساعدة، افتح الأسئلة الشائعة للإجابات السريعة، أو تواصل مع الدعم عبر الدردشة. فريق الدعم يمكنه مساعدتك في المسح والنقاط والمكافآت ومشاكل الحساب. راجع أيضاً سياسة الخصوصية والشروط لمعرفة حقوقك وقواعد استخدام التطبيق.",
           "Find answers to common questions.": "اعثر على إجابات للأسئلة الشائعة.",
           "Support": "الدعم",
           "Contact Support": "تواصل مع الدعم",
@@ -893,6 +928,7 @@ class Translation extends Translations {
           "Female": "Female",
           "Age": "Age",
           "Enter age in years": "Enter age in years",
+          "Age must be less than 20": "Age must be less than 20",
           "Weight (kg)": "Weight (kg)",
           "Enter pet's weight": "Enter pet's weight",
           "Vet Name (Optional)": "Vet Name (Optional)",
@@ -967,6 +1003,40 @@ class Translation extends Translations {
           "Learn more about NexGard products.": "Learn more about NexGard products.",
           "How It Works": "How It Works",
           "Understand how to scan and earn.": "Understand how to scan and earn.",
+          "hiw_intro_title": "The full NexGard system",
+          "hiw_intro_body":
+              "NexGard is your pet-care loyalty app. Create an account, add your pets, scan genuine NexGard packs to earn points, then redeem those points for exclusive rewards — while keeping products, alerts, and support in one place.",
+          "hiw_steps_title": "How the system works, step by step",
+          "hiw_section_account_title": "Create your account & verify",
+          "hiw_section_account_body":
+              "Start by registering with your phone number or email, then confirm your identity with an OTP code. After verification you can sign in securely anytime. If you forget your password, use recovery from the login screen.",
+          "hiw_section_profile_title": "Complete your profile",
+          "hiw_section_profile_body":
+              "From More → Personal information you can update your name, photo, city, and social links. Keeping your details up to date helps with support and relevant offers, and shows your name and photo on Home.",
+          "hiw_section_pets_title": "Add your pet profiles",
+          "hiw_section_pets_body":
+              "In the Pets tab, add each pet with name, type, breed, gender, age, and weight. You can also link a clinic and veterinarian. These profiles help you organize pet care and connect your activity in the app.",
+          "hiw_section_home_title": "Home & app navigation",
+          "hiw_section_home_body":
+              "Home shows your points balance, the Scan Product button, quick actions, and recent scans. The bottom navigation takes you to Home, Pets, Rewards, and More. The chat icon opens support quickly from most screens.",
+          "hiw_section_scan_title": "Scan packs & earn points",
+          "hiw_section_scan_body":
+              "Tap Scan Product and point your camera at the QR code on a genuine NexGard pack. If the code is valid and unused, complete the purchase details and confirm. On success, points are added to your wallet. If the code was already used, the app will tell you and no extra points are awarded.",
+          "hiw_section_points_title": "Track points & scan history",
+          "hiw_section_points_body":
+              "Your points wallet on Home shows your current balance. In Scan History you can review every product you scanned and each scan status. Use this to follow your earnings and confirm points were counted correctly.",
+          "hiw_section_rewards_title": "Redeem rewards",
+          "hiw_section_rewards_body":
+              "Open the Rewards tab to browse available offers and each reward's point cost. When your balance is enough, tap Redeem Reward. Some rewards may ask you to choose a clinic. After redeeming, you receive a redeem code to use as described in the offer.",
+          "hiw_section_products_title": "Explore NexGard products",
+          "hiw_section_products_body":
+              "From More → Products Info, learn about NexGard products, benefits, and details. This helps you understand what you are scanning and how each product protects your pet before buying or after scanning.",
+          "hiw_section_more_title": "More & account tools",
+          "hiw_section_more_body":
+              "The More tab gathers your account tools: personal information, language, pets, scan history, and notifications. You can also open Privacy Policy, Terms & Conditions, delete your account, or log out safely.",
+          "hiw_section_support_title": "Support & help",
+          "hiw_section_support_body":
+              "Need help? Open FAQs for quick answers, or contact support through chat. The support team can help with scans, points, rewards, and account issues. Also review Privacy Policy and Terms to understand your rights and app usage rules.",
           "Find answers to common questions.": "Find answers to common questions.",
           "Support": "Support",
           "Contact Support": "Contact Support",
