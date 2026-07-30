@@ -133,7 +133,7 @@ class HomeScreen extends ConsumerWidget {
                           .setSelectedTab(RootTab.rewards),
                     ),
                     HomeQuickActionItem(
-                      label: 'Orders'.tr,
+                      label: 'Scan History'.tr,
                       iconAsset: AppAssets.homeHistory,
                       onTap: () => Get.to(() => const ScanHistoryScreen()),
                     ),

@@ -2,6 +2,7 @@ import 'package:NexGard/config/app_font.dart';
 import 'package:NexGard/features/rewards/domain/entities/redeem_reward_result_entity.dart';
 import 'package:NexGard/features/scans/presentation/view/widgets/scan_sheet_container.dart';
 import 'package:NexGard/ui/shared_widgets/custom_filled_button.dart';
+import 'package:NexGard/ui/ui.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
@@ -34,7 +35,7 @@ class RedeemCodeBottomSheet extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14).copyWith(right: 8),
             decoration: BoxDecoration(
               color: const Color(0xFF1A2B4A).withAlpha(179),
               borderRadius: BorderRadius.circular(14),
@@ -62,6 +63,17 @@ class RedeemCodeBottomSheet extends StatelessWidget {
                     ),
                   ),
                 ),
+                if (code.isNotEmpty) ...[
+                  const Gap(12),
+                  InkWell(
+                    onTap: () => UIHelper.copy(code, context),
+                    child: Icon(
+                      Icons.copy_rounded,
+                      size: 15,
+                      color: Colors.white.withAlpha(204),
+                    ),
+                  ),
+                ],
               ],
             ),
           ),
