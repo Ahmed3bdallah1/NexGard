@@ -106,11 +106,14 @@ class RewardsScreen extends ConsumerWidget {
                 loading: () => const SliverToBoxAdapter(
                   child: _RewardsListShimmer(),
                 ),
-                error: (err, trace) => SliverToBoxAdapter(
-                  child: CustomErrorWidget(
-                    stackTrace: trace,
-                    object: err,
-                    onRetry: () => ref.refresh(rewardsProvider.future),
+                error: (err, trace) => SliverPadding(
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  sliver: SliverToBoxAdapter(
+                    child: CustomErrorWidget(
+                      stackTrace: trace,
+                      object: err,
+                      onRetry: () => ref.refresh(rewardsProvider.future),
+                    ),
                   ),
                 ),
                 data: (page) {
@@ -177,12 +180,15 @@ class RewardsScreen extends ConsumerWidget {
                 loading: () => const SliverToBoxAdapter(
                   child: _PointsTransactionsShimmer(),
                 ),
-                error: (err, trace) => SliverToBoxAdapter(
-                  child: CustomErrorWidget(
-                    stackTrace: trace,
-                    object: err,
-                    onRetry: () =>
-                        ref.refresh(pointsTransactionsProvider.future),
+                error: (err, trace) => SliverPadding(
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  sliver: SliverToBoxAdapter(
+                    child: CustomErrorWidget(
+                      stackTrace: trace,
+                      object: err,
+                      onRetry: () =>
+                          ref.refresh(pointsTransactionsProvider.future),
+                    ),
                   ),
                 ),
                 data: (page) {
