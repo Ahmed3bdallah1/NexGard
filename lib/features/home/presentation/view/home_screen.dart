@@ -18,6 +18,7 @@ import 'package:NexGard/features/scans/presentation/view/widgets/scan_history_it
 import 'package:NexGard/helper/riverpod.dart';
 import 'package:NexGard/ui/shared_widgets/chat_fab.dart';
 import 'package:NexGard/ui/shared_widgets/custom_filled_button.dart';
+import 'package:NexGard/ui/shared_widgets/error_widget.dart';
 import 'package:NexGard/ui/shared_widgets/shimmer_effect.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -162,8 +163,19 @@ class HomeScreen extends ConsumerWidget {
             historyAsync.customWhen(
               ref: ref,
               refreshable: scanHistoryProvider.future,
+              skipLoadingOnRefresh: true,
               loading: () => const SliverToBoxAdapter(
                 child: _RecentActivityShimmer(),
+              ),
+              error: (err, trace) => SliverPadding(
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                sliver: SliverToBoxAdapter(
+                  child: CustomErrorWidget(
+                    stackTrace: trace,
+                    object: err,
+                    onRetry: () => ref.refresh(scanHistoryProvider.future),
+                  ),
+                ),
               ),
               data: (page) {
                 final items = page.items.take(_recentHistoryLimit).toList();
