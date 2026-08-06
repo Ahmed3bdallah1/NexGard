@@ -37,8 +37,8 @@ mixin AddPetScreenActionsMixin<T extends ConsumerStatefulWidget>
         'name': (formGroup.control('name').value as String?)?.trim(),
         'type': formGroup.control('petType').value,
         'breed': (formGroup.control('breed').value as String?)?.trim(),
-        'age': int.parse(formGroup.control('age').value as String),
-        'weight': double.parse(formGroup.control('weight').value as String),
+        'ageRangeId': formGroup.control('ageRangeId').value,
+        'weightRangeId': formGroup.control('weightRangeId').value,
         'gender': formGroup.control('gender').value,
       };
 

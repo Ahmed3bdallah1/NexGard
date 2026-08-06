@@ -7,6 +7,7 @@ import 'package:NexGard/features/pets/presentation/view/widgets/pet_profile_card
 import 'package:NexGard/helper/riverpod.dart';
 import 'package:NexGard/ui/shared_widgets/app_screen_header.dart';
 import 'package:NexGard/ui/shared_widgets/chat_fab.dart';
+import 'package:NexGard/ui/shared_widgets/error_widget.dart';
 import 'package:NexGard/ui/shared_widgets/shimmer_effect.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -55,8 +56,19 @@ class PetsScreen extends ConsumerWidget {
               petsAsync.customWhen(
                 ref: ref,
                 refreshable: petsListProvider.future,
+                skipLoadingOnRefresh: true,
                 loading: () => const SliverToBoxAdapter(
                   child: _PetsListShimmer(),
+                ),
+                error: (err, trace) => SliverPadding(
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  sliver: SliverToBoxAdapter(
+                    child: CustomErrorWidget(
+                      stackTrace: trace,
+                      object: err,
+                      onRetry: () => ref.refresh(petsListProvider.future),
+                    ),
+                  ),
                 ),
                 data: (page) {
                   if (page.pets.isEmpty) {
@@ -87,9 +99,8 @@ class PetsScreen extends ConsumerWidget {
                             ),
                             child: PetProfileCard(
                               pet: pet,
-                              onTap: () => Get.to(
-                                () => PetDetailScreen(pet: pet),
-                              ),
+                              onTap: () =>
+                                  Get.to(() => PetDetailScreen(pet: pet)),
                             ),
                           );
                         },

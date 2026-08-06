@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:NexGard/core/service/localization_service/localization_service.dart';
 import 'package:NexGard/features/pets/domain/entities/pet_types_entity.dart';
 import 'package:NexGard/features/pets/presentation/managers/add_pet_screen_actions_mixin.dart';
 import 'package:NexGard/features/pets/presentation/managers/pets_provider.dart';
@@ -11,7 +12,6 @@ import 'package:NexGard/helper/riverpod.dart';
 import 'package:NexGard/ui/shared_widgets/custom_filled_button.dart';
 import 'package:NexGard/ui/shared_widgets/custom_text_field.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
@@ -38,42 +38,13 @@ class _AddPetScreenState extends ConsumerState<AddPetScreen>
       'petType': FormControl<String>(validators: [Validators.required]),
       'breed': FormControl<String>(validators: [Validators.required]),
       'gender': FormControl<String>(validators: [Validators.required]),
-      'age': FormControl<String>(
-        validators: [
-          Validators.required,
-          Validators.number(allowNegatives: false),
-          Validators.delegate(_ageRangeValidator),
-        ],
-      ),
-      'weight': FormControl<String>(
-        validators: [
-          Validators.required,
-          Validators.number(allowedDecimals: 2, allowNegatives: false),
-        ],
-      ),
+      'ageRangeId': FormControl<String>(validators: [Validators.required]),
+      'weightRangeId': FormControl<String>(validators: [Validators.required]),
       'vetName': FormControl<String>(),
       'clinicId': FormControl<String>(),
       'doctorId': FormControl<String>(),
       'photoFile': FormControl<File>(),
     });
-  }
-
-  static Map<String, dynamic>? _ageRangeValidator(
-    AbstractControl<dynamic> control,
-  ) {
-    final raw = control.value?.toString().trim();
-    if (raw == null || raw.isEmpty) return null;
-    final age = int.tryParse(raw);
-    if (age == null) return {ValidationMessage.number: true};
-    if (age < 0 || age >= 20) {
-      return {
-        ValidationMessage.max: <String, dynamic>{
-          'max': 19,
-          'actual': age,
-        },
-      };
-    }
-    return null;
   }
 
   @override
@@ -107,6 +78,7 @@ class _AddPetScreenState extends ConsumerState<AddPetScreen>
   Widget build(BuildContext context) {
     final petTypesAsync = ref.watch(petTypesProvider);
     final bottomInset = MediaQuery.paddingOf(context).bottom;
+    final isArabic = localeService.isArabic;
 
     return Scaffold(
       backgroundColor: Colors.transparent,
@@ -192,33 +164,42 @@ class _AddPetScreenState extends ConsumerState<AddPetScreen>
                             },
                           ),
                           const Gap(18),
-                          CustomTextField(
+                          CustomTextField<String>(
                             style: 3,
                             labelText: 'Age'.tr,
-                            hintText: 'Enter age in years'.tr,
-                            formControlName: 'age',
-                            inputType: TextInputType.number,
-                            inputFormatter: [
-                              FilteringTextInputFormatter.digitsOnly,
-                              LengthLimitingTextInputFormatter(2),
-                            ],
+                            hintText: 'Choose age range'.tr,
+                            formControlName: 'ageRangeId',
+                            type: TextFieldType.selectable,
                             radius: 12,
+                            items: petTypes.selectableAgeRanges
+                                .map(
+                                  (range) => DropdownMenuItem<String>(
+                                    value: range.id,
+                                    child: Text(
+                                      range.displayLabel(isArabic: isArabic),
+                                    ),
+                                  ),
+                                )
+                                .toList(),
                           ),
                           const Gap(18),
-                          CustomTextField(
+                          CustomTextField<String>(
                             style: 3,
-                            labelText: 'Weight (kg)'.tr,
-                            hintText: 'Enter pet\'s weight'.tr,
-                            formControlName: 'weight',
-                            inputType: const TextInputType.numberWithOptions(
-                              decimal: true,
-                            ),
-                            inputFormatter: [
-                              FilteringTextInputFormatter.allow(
-                                RegExp(r'^\d*\.?\d{0,2}'),
-                              ),
-                            ],
+                            labelText: 'Weight'.tr,
+                            hintText: 'Choose weight range'.tr,
+                            formControlName: 'weightRangeId',
+                            type: TextFieldType.selectable,
                             radius: 12,
+                            items: petTypes.selectableWeightRanges
+                                .map(
+                                  (range) => DropdownMenuItem<String>(
+                                    value: range.id,
+                                    child: Text(
+                                      range.displayLabel(isArabic: isArabic),
+                                    ),
+                                  ),
+                                )
+                                .toList(),
                           ),
                           const Gap(18),
                           AddPetClinicDoctorFields(
@@ -236,6 +217,7 @@ class _AddPetScreenState extends ConsumerState<AddPetScreen>
                                     textSize: 16,
                                     height: 54,
                                     radius: 12,
+                                    isLoading: isSubmitting,
                                     isValid: form.valid && !isSubmitting,
                                     onPressed: isSubmitting
                                         ? null

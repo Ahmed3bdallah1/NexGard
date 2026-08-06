@@ -1,4 +1,5 @@
 import 'package:NexGard/config/app_font.dart';
+import 'package:NexGard/core/service/localization_service/localization_service.dart';
 import 'package:NexGard/features/pets/domain/entities/pet_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
@@ -14,14 +15,18 @@ class PetProfileInfoCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isArabic = localeService.isArabic;
+    final ageLabel = pet.displayAgeLabel(
+      yearsLabel: 'years'.tr,
+      isArabic: isArabic,
+    );
+    final weightLabel = pet.displayWeightKgLabel(isArabic: isArabic);
     final rows = <MapEntry<String, String>>[
-      if (pet.displayAgeLabel('years'.tr) != null)
-        MapEntry('Age'.tr, pet.displayAgeLabel('years'.tr)!),
+      if (ageLabel != null) MapEntry('Age'.tr, ageLabel),
       if (pet.displayTypeLabel.isNotEmpty)
         MapEntry('Pet Type'.tr, pet.displayTypeLabel.tr),
       if (pet.displayBreed != null) MapEntry('Breed'.tr, pet.displayBreed!),
-      if (pet.displayWeightKgLabel() != null)
-        MapEntry('Weight (kg)'.tr, pet.displayWeightKgLabel()!),
+      if (weightLabel != null) MapEntry('Weight'.tr, weightLabel),
       if (pet.displayGenderLabel('Male'.tr, 'Female'.tr) != null)
         MapEntry(
           'Gender'.tr,

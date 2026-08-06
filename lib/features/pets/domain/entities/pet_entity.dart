@@ -1,4 +1,5 @@
 import '../../../../core/utils/media_url.dart';
+import 'pet_range_option_entity.dart';
 
 class PetEntity {
   const PetEntity({
@@ -8,6 +9,8 @@ class PetEntity {
     this.breed,
     this.age,
     this.weight,
+    this.ageRange,
+    this.weightRange,
     this.gender,
     this.vetName,
     this.imageUrl,
@@ -19,6 +22,8 @@ class PetEntity {
   final String? breed;
   final int? age;
   final double? weight;
+  final PetRangeOptionEntity? ageRange;
+  final PetRangeOptionEntity? weightRange;
   final String? gender;
   final String? vetName;
   final String? imageUrl;
@@ -34,12 +39,19 @@ class PetEntity {
 
   String? get displayBreed => breed?.trim().isEmpty == true ? null : breed;
 
-  String? displayAgeLabel(String yearsLabel) {
+  String? displayAgeLabel({
+    required String yearsLabel,
+    required bool isArabic,
+  }) {
+    final rangeLabel = ageRange?.displayLabel(isArabic: isArabic).trim();
+    if (rangeLabel != null && rangeLabel.isNotEmpty) return rangeLabel;
     if (age == null) return null;
     return '$age $yearsLabel';
   }
 
-  String? displayWeightLabel() {
+  String? displayWeightLabel({required bool isArabic}) {
+    final rangeLabel = weightRange?.displayLabel(isArabic: isArabic).trim();
+    if (rangeLabel != null && rangeLabel.isNotEmpty) return rangeLabel;
     if (weight == null) return null;
     final value = weight == weight!.roundToDouble()
         ? weight!.toInt().toString()
@@ -47,7 +59,9 @@ class PetEntity {
     return '$value kg';
   }
 
-  String? displayWeightKgLabel() {
+  String? displayWeightKgLabel({required bool isArabic}) {
+    final rangeLabel = weightRange?.displayLabel(isArabic: isArabic).trim();
+    if (rangeLabel != null && rangeLabel.isNotEmpty) return rangeLabel;
     if (weight == null) return null;
     final value = weight == weight!.roundToDouble()
         ? weight!.toInt().toString()
@@ -73,9 +87,11 @@ class PetEntity {
       breed: json['breed']?.toString(),
       age: _parseInt(json['age']),
       weight: _parseDouble(json['weight']),
+      ageRange: _parseRange(json['ageRange']),
+      weightRange: _parseRange(json['weightRange']),
       gender: json['gender']?.toString(),
       vetName: json['vetName']?.toString(),
-      imageUrl: json['photo']?.toString() ?? ""
+      imageUrl: json['photo']?.toString() ?? '',
     );
   }
 
@@ -86,10 +102,19 @@ class PetEntity {
         'breed': breed,
         'age': age,
         'weight': weight,
+        'ageRange': ageRange?.toJson(),
+        'weightRange': weightRange?.toJson(),
         'gender': gender,
         'vetName': vetName,
         'photo': imageUrl,
       };
+
+  static PetRangeOptionEntity? _parseRange(dynamic value) {
+    if (value is Map) {
+      return PetRangeOptionEntity.fromJson(Map<String, dynamic>.from(value));
+    }
+    return null;
+  }
 
   static int? _parseInt(dynamic value) {
     if (value == null) return null;

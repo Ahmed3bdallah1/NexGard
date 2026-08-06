@@ -1,5 +1,6 @@
 import 'package:NexGard/config/app_assets.dart';
 import 'package:NexGard/config/app_font.dart';
+import 'package:NexGard/core/service/localization_service/localization_service.dart';
 import 'package:NexGard/features/pets/domain/entities/pet_entity.dart';
 import 'package:NexGard/ui/shared_widgets/image_or_svg.dart';
 import 'package:flutter/material.dart';
@@ -20,8 +21,12 @@ class PetProfileCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final species = pet.displayTypeLabel.tr;
     final breed = pet.displayBreed;
-    final age = pet.displayAgeLabel('years'.tr);
-    final weight = pet.displayWeightLabel();
+    final isArabic = localeService.isArabic;
+    final age = pet.displayAgeLabel(
+      yearsLabel: 'years'.tr,
+      isArabic: isArabic,
+    );
+    final weight = pet.displayWeightLabel(isArabic: isArabic);
     final imageUrl = pet.displayImageUrl;
 
     return Material(
