@@ -53,6 +53,7 @@ class Translation extends Translations {
           "Save Pet": "حفظ الحيوان",
           "Pet added successfully": "تمت إضافة الحيوان بنجاح",
           "Pet Details": "تفاصيل الحيوان",
+          "Pet Info": "معلومات الحيوان",
           "Vet": "الطبيب البيطري",
           "Regular flea and tick protection helps keep your dog healthy. Always follow your veterinarian's advice.":
               "الحماية المنتظمة من البراغيث والقراد تساعد في الحفاظ على صحة كلبك. اتبع دائماً نصيحة الطبيب البيطري.",
@@ -602,6 +603,15 @@ class Translation extends Translations {
           "Enter your email or phone": "أدخل بريدك الإلكتروني أو رقم هاتفك",
           "Enter your password": "أدخل كلمة المرور",
           "Forgot Password?": "نسيت كلمة المرور؟",
+          "Forgot Password": "نسيت كلمة المرور",
+          "Enter your email to receive a reset code":
+              "أدخل بريدك الإلكتروني لاستلام رمز إعادة التعيين",
+          "Send reset code": "إرسال رمز الاستعادة",
+          "Create new password": "إنشاء كلمة مرور جديدة",
+          "Enter a new password for your account":
+              "أدخل كلمة مرور جديدة لحسابك",
+          "Reset Password": "إعادة تعيين كلمة المرور",
+          "Password reset successfully": "تم إعادة تعيين كلمة المرور بنجاح",
           "Sign Up": "إنشاء حساب",
           "Create Account": "إنشاء حساب",
           "Sign up to start your rewards journey":
@@ -949,6 +959,7 @@ class Translation extends Translations {
           "Save Pet": "Save Pet",
           "Pet added successfully": "Pet added successfully",
           "Pet Details": "Pet Details",
+          "Pet Info": "Pet Info",
           "Vet": "Vet",
           "Regular flea and tick protection helps keep your dog healthy. Always follow your veterinarian's advice.":
               "Regular flea and tick protection helps keep your dog healthy. Always follow your veterinarian's advice.",
@@ -1349,6 +1360,15 @@ class Translation extends Translations {
           "Enter your password": "Enter your password",
           "Password": "Password",
           "Forgot Password?": "Forgot Password?",
+          "Forgot Password": "Forgot Password",
+          "Enter your email to receive a reset code":
+              "Enter your email to receive a reset code",
+          "Send reset code": "Send reset code",
+          "Create new password": "Create new password",
+          "Enter a new password for your account":
+              "Enter a new password for your account",
+          "Reset Password": "Reset Password",
+          "Password reset successfully": "Password reset successfully",
           "Sign Up": "Sign Up",
           "Create Account": "Create Account",
           "Sign up to start your rewards journey":

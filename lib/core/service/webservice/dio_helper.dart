@@ -102,6 +102,7 @@ class ApiService {
     // bool automaticManageIndicator = true,
     required String url,
     Map<String, dynamic> additionalHeaders = const {},
+    bool skipAuth = false,
   }) async {
     return _hitApi(
       cancelToken: cancelToken,
@@ -115,6 +116,7 @@ class ApiService {
       receiveTimeout: receiveTimeout,
       ignoreError: ignoreError,
       sendTimeOut: sendTimeOut,
+      skipAuth: skipAuth,
     );
   }
 
