@@ -1,0 +1,43 @@
+#!/bin/bash
+# Sign in /tmp so iCloud/Finder xattrs on ~/Documents cannot fail codesign.
+# Then copy the signed binary back into the build dir.
+
+set -- "$@"
+real=/usr/bin/codesign
+workdir="$(mktemp -d "${TMPDIR:-/tmp}/nexgard-codesign.XXXXXX")"
+cleanup() { rm -rf "$workdir"; }
+trap cleanup EXIT
+
+new_args=()
+copies=()
+idx=0
+for arg in "$@"; do
+  case "$arg" in
+    -*)
+      new_args+=("$arg")
+      ;;
+    *)
+      if [ -f "$arg" ]; then
+        copy="$workdir/$idx-$(basename "$arg")"
+        cat "$arg" > "$copy"
+        xattr -c "$copy" >/dev/null 2>&1 || true
+        new_args+=("$copy")
+        copies+=("$copy|$arg")
+        idx=$((idx + 1))
+      else
+        new_args+=("$arg")
+      fi
+      ;;
+  esac
+done
+
+"$real" "${new_args[@]}"
+status=$?
+if [ "$status" -eq 0 ]; then
+  for pair in "${copies[@]}"; do
+    copy="${pair%%|*}"
+    orig="${pair#*|}"
+    cat "$copy" > "$orig"
+  done
+fi
+exit "$status"

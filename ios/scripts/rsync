@@ -1,0 +1,32 @@
+#!/bin/bash
+# Flutter copies Flutter.framework with rsync, which keeps iCloud/Finder xattrs.
+# Strip those attributes from Flutter.framework copies only.
+
+/usr/bin/rsync "$@"
+status=$?
+[ "$status" -eq 0 ] || exit "$status"
+
+is_flutter=0
+for arg in "$@"; do
+  case "$arg" in
+    *Flutter.framework*) is_flutter=1 ;;
+  esac
+done
+[ "$is_flutter" -eq 1 ] || exit 0
+
+dest="${@: -1}"
+binary=""
+if [ -f "$dest/Flutter" ]; then
+  binary="$dest/Flutter"
+elif [ -f "$dest/Flutter.framework/Flutter" ]; then
+  binary="$dest/Flutter.framework/Flutter"
+fi
+[ -n "$binary" ] || exit 0
+
+xattr -cr "$(dirname "$binary")" >/dev/null 2>&1 || true
+tmp="$(mktemp)"
+cat "$binary" > "$tmp"
+cat "$tmp" > "$binary"
+rm -f "$tmp"
+xattr -c "$binary" >/dev/null 2>&1 || true
+exit 0
