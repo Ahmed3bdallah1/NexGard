@@ -26,6 +26,14 @@ abstract class AuthDataSource {
   Future<bool> logOut();
 
   Future<void> deleteAccount();
+
+  Future<void> forgotPassword({required String identifier});
+
+  Future<String?> resetPassword({
+    required String identifier,
+    required String code,
+    required String newPassword,
+  });
 }
 
 class AuthDataSourceImpl extends AuthDataSource {
@@ -111,6 +119,7 @@ class AuthDataSourceImpl extends AuthDataSource {
         'purpose': purpose,
       },
       returnDataOnly: false,
+      skipAuth: true,
     );
   }
 
@@ -138,5 +147,39 @@ class AuthDataSourceImpl extends AuthDataSource {
       url: ApiPath.deleteAccount,
       returnDataOnly: false,
     );
+  }
+
+  @override
+  Future<void> forgotPassword({required String identifier}) async {
+    await apiService.post(
+      url: ApiPath.forgotPassword,
+      requestBody: {
+        'identifier': identifier.trim(),
+      },
+      returnDataOnly: false,
+      skipAuth: true,
+    );
+  }
+
+  @override
+  Future<String?> resetPassword({
+    required String identifier,
+    required String code,
+    required String newPassword,
+  }) async {
+    final res = await apiService.post(
+      url: ApiPath.resetPassword,
+      requestBody: {
+        'identifier': identifier.trim(),
+        'code': code,
+        'newPassword': newPassword,
+      },
+      returnDataOnly: false,
+      skipAuth: true,
+    );
+    if (res is Map) {
+      return res['message']?.toString();
+    }
+    return null;
   }
 }

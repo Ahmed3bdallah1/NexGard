@@ -7,6 +7,8 @@ import 'package:NexGard/core/service/local_data_manager.dart';
 import 'package:NexGard/core/service/user_socket_service.dart';
 import 'package:NexGard/features/auth/domain/use_cases/login_user_use_case.dart';
 import 'package:NexGard/features/auth/domain/use_cases/register_user_use_case.dart';
+import 'package:NexGard/features/auth/domain/use_cases/reset_password_use_case.dart';
+import 'package:NexGard/features/auth/presentation/view/create_password.dart';
 import 'package:NexGard/features/auth/presentation/view/login_page.dart';
 import 'package:NexGard/features/root/presentation/view/root_view.dart';
 import 'package:NexGard/features/verify/data/data_sources/verification_data_source.dart';
@@ -85,6 +87,68 @@ class AuthNotifier extends StateNotifier<bool> {
       'purpose': AuthOtpPurpose.verifyAccount,
     });
     res.fold((l) => throw l, (_) {});
+  }
+
+  Future<void> forgotPassword(String identifier) async {
+    state = true;
+    try {
+      final res = await getIt<ForgotPasswordUseCase>().call(identifier);
+      res.fold((l) => throw l, (_) {
+        ref.read(codeProvider.notifier).state = null;
+        Get.to(
+          () => VerifyView(
+            repo: AuthVerifyOtpRepoImpl(
+              dataSource: getIt<AuthVerifyOtpDataSource>(),
+              sendTo: identifier,
+              purpose: AuthOtpPurpose.resetPassword,
+            ),
+          ),
+        );
+      });
+    } finally {
+      state = false;
+    }
+  }
+
+  Future<void> resendResetPasswordOtp(String identifier) async {
+    final res = await getIt<ForgotPasswordUseCase>().call(identifier);
+    res.fold((l) => throw l, (_) {});
+  }
+
+  Future<void> resetPassword({
+    required String identifier,
+    required String code,
+    required String newPassword,
+  }) async {
+    state = true;
+    try {
+      final res = await getIt<ResetPasswordUseCase>().call({
+        'identifier': identifier,
+        'code': code,
+        'newPassword': newPassword,
+      });
+      res.fold((l) => throw l, (message) async {
+        await UIHelper.showAlert(
+          message ?? 'Password reset successfully'.tr,
+          type: DialogType.success,
+        );
+        Get.offAll(() => const LoginPage());
+      });
+    } finally {
+      state = false;
+    }
+  }
+
+  void openCreatePassword({
+    required String identifier,
+    required String code,
+  }) {
+    Get.to(
+      () => CreatePassword(
+        identifier: identifier,
+        code: code,
+      ),
+    );
   }
 
   Future<void> _handleRegisterResponse(

@@ -1,12 +1,10 @@
 import 'package:NexGard/config/app_font.dart';
+import 'package:NexGard/features/auth/presentation/managers/auth_provider.dart';
+import 'package:NexGard/features/auth/presentation/managers/create_password_actions_mixin.dart';
 import 'package:NexGard/features/auth/presentation/view/login_page.dart';
-import 'package:NexGard/features/root/presentation/managers/root_provider.dart';
-import 'package:NexGard/features/root/presentation/view/root_view.dart';
-import 'package:NexGard/gen/assets.gen.dart';
-import 'package:NexGard/ui/shared_widgets/custom_app_bar.dart';
 import 'package:NexGard/ui/shared_widgets/custom_filled_button.dart';
+import 'package:NexGard/ui/shared_widgets/custom_reactive_form_consumer.dart';
 import 'package:NexGard/ui/shared_widgets/custom_text_field.dart';
-import 'package:NexGard/ui/shared_widgets/image_or_svg.dart';
 import 'package:NexGard/ui/shared_widgets/toggle_show_password_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -14,23 +12,53 @@ import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import 'package:reactive_forms/reactive_forms.dart';
 
-class CreatePassword extends StatefulWidget {
-  const CreatePassword({super.key});
+class CreatePassword extends ConsumerStatefulWidget {
+  const CreatePassword({
+    super.key,
+    required this.identifier,
+    required this.code,
+  });
+
+  final String identifier;
+  final String code;
 
   @override
-  State<CreatePassword> createState() => _CreatePasswordState();
+  ConsumerState<CreatePassword> createState() => _CreatePasswordState();
 }
 
-class _CreatePasswordState extends State<CreatePassword> {
+class _CreatePasswordState extends ConsumerState<CreatePassword>
+    with CreatePasswordActionsMixin {
   late final FormGroup formGroup;
+
+  @override
+  FormGroup get createPasswordFormGroup => formGroup;
+
+  @override
+  String get identifier => widget.identifier;
+
+  @override
+  String get code => widget.code;
 
   @override
   void initState() {
     super.initState();
-    formGroup = FormGroup({
-      'password': FormControl<String>(validators: [Validators.required]),
-      'confirm': FormControl<String>(validators: [Validators.required]),
-    });
+    formGroup = FormGroup(
+      {
+        'password': FormControl<String>(
+          validators: [
+            Validators.required,
+            Validators.minLength(8),
+            Validators.maxLength(64),
+          ],
+        ),
+        'confirm': FormControl<String>(
+          validators: [Validators.required],
+        ),
+      },
+      validators: [
+        Validators.mustMatch('password', 'confirm'),
+      ],
+    );
   }
 
   @override
@@ -42,124 +70,92 @@ class _CreatePasswordState extends State<CreatePassword> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppBar(
-        title: '',
-        customTitleWidget: ImageOrSvg(
-          Assets.base.logo.path,
-          isLocal: true,
-        ),
-      ),
-      body: ReactiveForm(
-        formGroup: formGroup,
-        child: SingleChildScrollView(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 48),
+      backgroundColor: Colors.transparent,
+      body: SafeArea(
+        child: ReactiveForm(
+          formGroup: formGroup,
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(24, 24, 24, 32),
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const Gap(16),
                 Text(
-                  'Create password'.tr,
-                  style: AppFont.font18W700Black,
+                  'Create new password'.tr,
+                  style: AppFont.font24w600White.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
                 const Gap(8),
                 Text(
-                  'Verification completed successfully, complete the following information data'
-                      .tr,
-                  style: AppFont.font13W600Grey2,
-                ),
-                const Gap(16),
-                LinearProgressIndicator(
-                  minHeight: 10,
-                  borderRadius: const BorderRadius.all(Radius.circular(8)),
-                  value: 1,
-                  color: AppColor.primary,
-                  backgroundColor: Colors.transparent,
-                ),
-                const Gap(48),
-                RichText(
-                  text: TextSpan(
-                    children: [
-                      TextSpan(
-                        text: 'password'.tr,
-                        style: AppFont.labelTextField,
-                      ),
-                      TextSpan(
-                        text: '*',
-                        style: AppFont.labelTextField.copyWith(
-                          color: Colors.red,
-                          fontSize: 18,
-                        ),
-                      ),
-                    ],
+                  'Enter a new password for your account'.tr,
+                  style: AppFont.font16W600Gray2.copyWith(
+                    fontWeight: FontWeight.w400,
+                    color: Colors.white.withAlpha(217),
+                    height: 1.45,
                   ),
                 ),
-                const Gap(16),
-                Consumer(
-                  builder: (context, ref, _) {
-                    return CustomTextField(
-                      formControlName: 'password',
-                      hintText: '**********',
-                      iconButton: ToggleShowPasswordButton(
-                        onTap: () {
-                          ref
-                                  .read(securePasswordProvider('password').notifier)
-                                  .state =
-                              !ref.read(securePasswordProvider('password'));
-                        },
-                        showPass: ref.watch(securePasswordProvider('password')),
-                      ),
-                      obscure: ref.watch(securePasswordProvider('password')),
-                    );
-                  },
-                ),
-                const Gap(16),
-                RichText(
-                  text: TextSpan(
-                    children: [
-                      TextSpan(
-                        text: 'confirm password'.tr,
-                        style: AppFont.labelTextField,
-                      ),
-                      TextSpan(
-                        text: '*',
-                        style: AppFont.labelTextField.copyWith(
-                          color: Colors.red,
-                          fontSize: 18,
-                        ),
-                      ),
-                    ],
+                const Gap(32),
+                CustomTextField(
+                  labelText: 'Password'.tr,
+                  hintText: 'Enter your password'.tr,
+                  formControlName: 'password',
+                  obscure: ref.watch(securePasswordProvider('reset_password')),
+                  iconButton: ToggleShowPasswordButton(
+                    iconColor: Colors.white,
+                    onTap: () {
+                      ref
+                          .read(
+                            securePasswordProvider('reset_password').notifier,
+                          )
+                          .state = !ref.read(
+                        securePasswordProvider('reset_password'),
+                      );
+                    },
+                    showPass:
+                        ref.watch(securePasswordProvider('reset_password')),
                   ),
+                  radius: 12,
                 ),
-                const Gap(16),
-                Consumer(
-                  builder: (context, ref, _) {
-                    return CustomTextField(
-                      formControlName: 'confirm',
-                      hintText: '**********',
-                      iconButton: ToggleShowPasswordButton(
-                        onTap: () {
-                          ref
-                                  .read(securePasswordProvider('confirm').notifier)
-                                  .state =
-                              !ref.read(securePasswordProvider('confirm'));
-                        },
-                        showPass: ref.watch(securePasswordProvider('confirm')),
-                      ),
-                      obscure: ref.watch(securePasswordProvider('confirm')),
-                    );
-                  },
+                const Gap(20),
+                CustomTextField(
+                  labelText: 'confirm password'.tr,
+                  hintText: 'Re-Enter Your Password'.tr,
+                  formControlName: 'confirm',
+                  obscure:
+                      ref.watch(securePasswordProvider('reset_confirm')),
+                  iconButton: ToggleShowPasswordButton(
+                    iconColor: Colors.white,
+                    onTap: () {
+                      ref
+                          .read(
+                            securePasswordProvider('reset_confirm').notifier,
+                          )
+                          .state = !ref.read(
+                        securePasswordProvider('reset_confirm'),
+                      );
+                    },
+                    showPass:
+                        ref.watch(securePasswordProvider('reset_confirm')),
+                  ),
+                  radius: 12,
                 ),
-                const Gap(24),
-                ReactiveFormConsumer(
-                  builder: (context, form, _) {
-                    final isValid = form.valid &&
-                        form.controls['password']!.value ==
-                            form.controls['confirm']!.value;
-                    return CustomFilledButton(
-                      text: 'next'.tr,
-                      onPressed: () => Get.to(() => const RootView()),
-                      isValid: isValid,
+                const Gap(32),
+                CustomReactiveFormValidationConsumer(
+                  formGroup: formGroup,
+                  builder: (context, _, child) {
+                    return Consumer(
+                      builder: (context, ref, child) {
+                        final isLoading = ref.watch(authNotifierProvider);
+                        return CustomFilledButton(
+                          isLoading: isLoading,
+                          isValid: formGroup.valid,
+                          text: 'Reset Password'.tr,
+                          textSize: 16,
+                          height: 54,
+                          radius: 12,
+                          onPressed: onResetPasswordSubmit,
+                        );
+                      },
                     );
                   },
                 ),

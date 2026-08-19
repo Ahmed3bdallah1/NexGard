@@ -1,4 +1,5 @@
 import 'package:awesome_dialog/awesome_dialog.dart';
+import 'package:NexGard/features/auth/presentation/view/forget_password.dart';
 import 'package:NexGard/features/auth/presentation/view/register_page.dart';
 import 'package:NexGard/ui/ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -16,7 +17,7 @@ mixin LoginPageActionsMixin<T extends ConsumerStatefulWidget>
   }
 
   void onForgotPassword() {
-    UIHelper.showSnackBar('Forgot Password?'.tr, context);
+    Get.to(() => const ForgetPassword());
   }
 
   Future<void> onLoginSubmit() async {

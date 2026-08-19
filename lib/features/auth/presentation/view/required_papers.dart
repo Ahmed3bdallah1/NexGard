@@ -200,7 +200,12 @@ class _RequiredPapersRegisterState extends State<RequiredPapersRegister> {
                 ),
                 const Gap(20),
                 CustomFilledButton(
-                  onPressed: () => Get.to(() => const CreatePassword()),
+                  onPressed: () => Get.to(
+                    () => const CreatePassword(
+                      identifier: '',
+                      code: '',
+                    ),
+                  ),
                   text: 'next'.tr,
                 ),
               ],

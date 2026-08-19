@@ -95,6 +95,36 @@ class AuthRepoImpl extends AuthRepo {
     }
   }
 
+  @override
+  Future<Either<Failure, void>> forgotPassword({
+    required String identifier,
+  }) async {
+    try {
+      await dataSource.forgotPassword(identifier: identifier);
+      return const Right(null);
+    } catch (e) {
+      return Left(_mapError(e));
+    }
+  }
+
+  @override
+  Future<Either<Failure, String?>> resetPassword({
+    required String identifier,
+    required String code,
+    required String newPassword,
+  }) async {
+    try {
+      final message = await dataSource.resetPassword(
+        identifier: identifier,
+        code: code,
+        newPassword: newPassword,
+      );
+      return Right(message);
+    } catch (e) {
+      return Left(_mapError(e));
+    }
+  }
+
   Failure _mapError(Object e) {
     if (e is DioException) {
       return ServerFailure.fromDioError(e);

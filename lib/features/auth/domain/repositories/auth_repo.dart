@@ -27,4 +27,12 @@ abstract class AuthRepo {
   Future<Either<Failure, void>> deleteAccount();
 
   Future<Either<Failure, UserModel>> getMyProfile();
+
+  Future<Either<Failure, void>> forgotPassword({required String identifier});
+
+  Future<Either<Failure, String?>> resetPassword({
+    required String identifier,
+    required String code,
+    required String newPassword,
+  });
 }
