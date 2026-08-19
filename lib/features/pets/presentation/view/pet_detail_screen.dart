@@ -33,7 +33,7 @@ class PetDetailScreen extends StatelessWidget {
         child: Column(
           children: [
             ProductsScreenHeader(
-              title: 'Pet Details',
+              title: 'Pet Details'.tr,
               onBack: () => Get.back(),
             ),
             Expanded(

@@ -1,4 +1,5 @@
 import 'package:awesome_dialog/awesome_dialog.dart';
+import 'package:NexGard/config/api_path.dart';
 import 'package:NexGard/features/auth/presentation/managers/auth_provider.dart';
 import 'package:NexGard/features/verify/data/repositories/auth_verify_otp_repo_impl.dart';
 import 'package:NexGard/features/verify/presentation/view/widgets/otp_verify_layout.dart';
@@ -108,7 +109,15 @@ class VerifyView extends ConsumerWidget {
     if (code == null || code.length != _kOtpLength) return;
 
     try {
-      if (repo is AuthVerifyOtpRepoImpl) {
+      final otpRepo = repo;
+      if (otpRepo is AuthVerifyOtpRepoImpl) {
+        if (otpRepo.purpose == AuthOtpPurpose.resetPassword) {
+          authNotifier.openCreatePassword(
+            identifier: identifier,
+            code: code,
+          );
+          return;
+        }
         await authNotifier.verifyRegistrationOtp(
           identifier: identifier,
           code: code,
@@ -128,8 +137,13 @@ class VerifyView extends ConsumerWidget {
     String identifier,
   ) async {
     try {
-      if (repo is AuthVerifyOtpRepoImpl) {
-        await authNotifier.resendRegistrationOtp(identifier);
+      final otpRepo = repo;
+      if (otpRepo is AuthVerifyOtpRepoImpl) {
+        if (otpRepo.purpose == AuthOtpPurpose.resetPassword) {
+          await authNotifier.resendResetPasswordOtp(identifier);
+        } else {
+          await authNotifier.resendRegistrationOtp(identifier);
+        }
         await notifier.resend();
       } else {
         await notifier.resend();

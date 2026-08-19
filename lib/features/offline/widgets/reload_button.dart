@@ -14,7 +14,7 @@ class ReloadButton extends StatelessWidget {
 
   final Function()? onTap;
   final double size;
-  final IconData icon;
+  final FaIconData icon;
   final Color color;
 
   @override
@@ -30,7 +30,7 @@ class ReloadButton extends StatelessWidget {
         child: SizedBox(
           width: buttonSize,
           height: buttonSize,
-          child: Icon(
+          child: FaIcon(
             icon,
             size: size,
             color: color,

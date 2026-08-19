@@ -22,6 +22,7 @@ class PetProfileInfoCard extends StatelessWidget {
     );
     final weightLabel = pet.displayWeightKgLabel(isArabic: isArabic);
     final rows = <MapEntry<String, String>>[
+      if (pet.name.trim().isNotEmpty) MapEntry('Pet Name'.tr, pet.name.trim()),
       if (ageLabel != null) MapEntry('Age'.tr, ageLabel),
       if (pet.displayTypeLabel.isNotEmpty)
         MapEntry('Pet Type'.tr, pet.displayTypeLabel.tr),
@@ -52,7 +53,7 @@ class PetProfileInfoCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            'Profile Information'.tr,
+            'Pet Info'.tr,
             style: AppFont.font16W600NearlyWhite.copyWith(
               fontWeight: FontWeight.w700,
             ),

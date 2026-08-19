@@ -2,7 +2,10 @@ import '../../../../../config/api_path.dart';
 import '../../../../../core/service/webservice/dio_helper.dart';
 
 abstract class AuthVerifyOtpDataSource {
-  Future<void> resend(String identifier);
+  Future<void> resend(
+    String identifier, {
+    String purpose = AuthOtpPurpose.verifyAccount,
+  });
 }
 
 class AuthVerifyOtpDataSourceImpl implements AuthVerifyOtpDataSource {
@@ -11,14 +14,18 @@ class AuthVerifyOtpDataSourceImpl implements AuthVerifyOtpDataSource {
   AuthVerifyOtpDataSourceImpl(this.apiService);
 
   @override
-  Future<void> resend(String identifier) async {
+  Future<void> resend(
+    String identifier, {
+    String purpose = AuthOtpPurpose.verifyAccount,
+  }) async {
     await apiService.post<Map<String, dynamic>>(
       url: ApiPath.resendOtp,
       requestBody: {
         'identifier': identifier,
-        'purpose': AuthOtpPurpose.verifyAccount,
+        'purpose': purpose,
       },
       returnDataOnly: false,
+      skipAuth: true,
     );
   }
 }

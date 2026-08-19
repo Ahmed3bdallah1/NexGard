@@ -5,6 +5,7 @@ import 'package:NexGard/features/auth/data/repositories/auth_repo_impl.dart';
 import 'package:NexGard/features/auth/domain/repositories/auth_repo.dart';
 import 'package:NexGard/features/auth/domain/use_cases/login_user_use_case.dart';
 import 'package:NexGard/features/auth/domain/use_cases/register_user_use_case.dart';
+import 'package:NexGard/features/auth/domain/use_cases/reset_password_use_case.dart';
 import 'package:NexGard/features/home/data/data_source/ads_data_source.dart';
 import 'package:NexGard/features/home/data/data_source/services_data_source.dart';
 import 'package:NexGard/features/home/data/repostories/services_repo_impl.dart';
@@ -134,6 +135,10 @@ Future setupLocator() async {
       () => ResendOtpUseCase(getIt<AuthRepo>()));
   getIt.registerLazySingleton<RegisterUserUseCase>(
       () => RegisterUserUseCase(getIt<AuthRepo>()));
+  getIt.registerLazySingleton<ForgotPasswordUseCase>(
+      () => ForgotPasswordUseCase(getIt<AuthRepo>()));
+  getIt.registerLazySingleton<ResetPasswordUseCase>(
+      () => ResetPasswordUseCase(getIt<AuthRepo>()));
   getIt.registerLazySingleton<LogOutUserUseCase>(
       () => LogOutUserUseCase(getIt<AuthRepo>()));
   getIt.registerLazySingleton<DeleteAccountUseCase>(
