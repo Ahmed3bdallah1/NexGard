@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
@@ -5,12 +7,19 @@ import 'package:get/get.dart';
 import '../../ui/ui.dart';
 import 'local_data_manager.dart';
 
+Future<bool> _hasApnsToken() async {
+  if (!Platform.isIOS) return true;
+
+  for (var attempt = 0; attempt < 8; attempt++) {
+    final token = await FirebaseMessaging.instance.getAPNSToken();
+    if (token != null) return true;
+    await Future<void>.delayed(const Duration(milliseconds: 500));
+  }
+  return false;
+}
+
 Future setupNotification() async {
   try {
-    // await Firebase.initializeApp(
-    //   options: DefaultFirebaseOptions.currentPlatform,
-    // );
-
     FlutterError.onError = (errorDetails) {
       FirebaseCrashlytics.instance.recordFlutterFatalError(errorDetails);
     };
@@ -19,9 +28,15 @@ Future setupNotification() async {
       return true;
     };
 
-    await dataManager.setFCMToken(await FirebaseMessaging.instance.getToken());
-  } finally {
     await FirebaseMessaging.instance.requestPermission();
+    if (await _hasApnsToken()) {
+      await dataManager.setFCMToken(
+        await FirebaseMessaging.instance.getToken(),
+      );
+    }
+  } catch (_) {
+    // APNs is unavailable until permission is granted, and on some simulators.
+  } finally {
     FirebaseMessaging.instance.setForegroundNotificationPresentationOptions(
       alert: true,
       badge: true,

@@ -20,6 +20,7 @@ import 'config/app_translation.dart';
 import 'config/constants.dart';
 import 'core/enum/language.dart';
 import 'core/service/localization_service/localization_service.dart';
+import 'core/service/notifications_service.dart';
 import 'features/offline/no_wifi.dart';
 import 'features/splash/controllers/splash_controller.dart';
 import 'features/splash/views/splash_view.dart';
@@ -48,6 +49,9 @@ void main() async {
         DeviceOrientation.portraitDown,
       ])
   ]);
+  if (Platform.isAndroid || Platform.isIOS) {
+    await setupNotification();
+  }
   runApp(UncontrolledProviderScope(
     container: providerContainer,
     child: const MyApp(),
