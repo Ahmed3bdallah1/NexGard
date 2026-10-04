@@ -1,26 +1,44 @@
 #!/bin/sh
-# Drop iCloud/Finder xattrs from the app bundle so Xcode's CodeSign
-# does not fail with "resource fork, Finder information, or similar detritus not allowed".
-set -e
+# The repo lives under iCloud Documents, so Finder/file-provider metadata
+# makes Xcode's CodeSign fail with "resource fork, Finder information, or
+# similar detritus not allowed". Simulator signing is disabled in the Xcode
+# project; this phase ad-hoc signs a clean copy so the simulator can install.
+set +e
 APP="${TARGET_BUILD_DIR}/${WRAPPER_NAME}"
 [ -d "$APP" ] || exit 0
 
-xattr -cr "$APP" >/dev/null 2>&1 || true
-xattr -w com.apple.fileprovider.ignore#P 1 "$APP" >/dev/null 2>&1 || true
+export COPYFILE_DISABLE=1
 
-find "$APP" \( -type f -o -type d \) -print0 2>/dev/null | while IFS= read -r -d '' path; do
-  xattr -c "$path" >/dev/null 2>&1 || true
-done
+clean_tree() {
+  target="$1"
+  [ -e "$target" ] || return 0
+  dot_clean -m "$target" >/dev/null 2>&1
+  find "$target" \( -name '._*' -o -name '.DS_Store' \) -delete >/dev/null 2>&1
+  xattr -cr "$target" >/dev/null 2>&1
+  for attr in \
+    com.apple.FinderInfo \
+    com.apple.ResourceFork \
+    com.apple.quarantine \
+    com.apple.provenance \
+    "com.apple.fileprovider.fpfs#P" \
+    com.apple.macl
+  do
+    xattr -r -d "$attr" "$target" >/dev/null 2>&1
+  done
+}
 
-find "$APP" -type f \( -name 'Flutter' -o -name '*.dylib' -o -perm +111 \) -print0 2>/dev/null | while IFS= read -r -d '' binary; do
-  case "$binary" in
-    *.png|*.jpg|*.json|*.plist|*.nib|*.car|*.strings) continue ;;
-  esac
-  tmp="$(mktemp)"
-  cat "$binary" > "$tmp"
-  cat "$tmp" > "$binary"
-  rm -f "$tmp"
-  xattr -c "$binary" >/dev/null 2>&1 || true
-done
+tmp="$(mktemp -d "${TMPDIR:-/tmp}/nexgard-app.XXXXXX")"
+ditto --norsrc "$APP" "$tmp/App.app"
+clean_tree "$tmp/App.app"
 
+if [ "${PLATFORM_NAME}" = "iphonesimulator" ]; then
+  /usr/bin/codesign --force --sign - --timestamp=none "$tmp/App.app"
+fi
+
+rm -rf "$APP"
+ditto --norsrc "$tmp/App.app" "$APP"
+clean_tree "$APP"
+# Keep this attribute. Clearing it lets iCloud stamp the bundle again.
+xattr -w "com.apple.fileprovider.ignore#P" 1 "$APP" >/dev/null 2>&1
+rm -rf "$tmp"
 exit 0
