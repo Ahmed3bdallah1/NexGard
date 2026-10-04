@@ -1,12 +1,28 @@
 #!/bin/bash
-# Sign in /tmp so iCloud/Finder xattrs on ~/Documents cannot fail codesign.
-# Then copy the signed binary back into the build dir.
+# Sign outside iCloud Documents so Finder metadata cannot fail codesign,
+# while keeping the original filename. App Store Connect rejects identifiers
+# taken from renamed files such as "0-App" and "0-Flutter".
 
 set -- "$@"
 real=/usr/bin/codesign
 workdir="$(mktemp -d "${TMPDIR:-/tmp}/nexgard-codesign.XXXXXX")"
 cleanup() { rm -rf "$workdir"; }
 trap cleanup EXIT
+
+has_identifier=0
+for arg in "$@"; do
+  case "$arg" in
+    --identifier|-i) has_identifier=1 ;;
+  esac
+done
+
+identifier_for() {
+  case "$(basename "$1")" in
+    App) printf '%s\n' 'io.flutter.flutter.app' ;;
+    Flutter) printf '%s\n' 'io.flutter.flutter' ;;
+    *) printf '\n' ;;
+  esac
+}
 
 new_args=()
 copies=()
@@ -18,9 +34,17 @@ for arg in "$@"; do
       ;;
     *)
       if [ -f "$arg" ]; then
-        copy="$workdir/$idx-$(basename "$arg")"
+        slot="$workdir/$idx"
+        mkdir -p "$slot"
+        copy="$slot/$(basename "$arg")"
         cat "$arg" > "$copy"
         xattr -c "$copy" >/dev/null 2>&1 || true
+        if [ "$has_identifier" -eq 0 ]; then
+          identifier="$(identifier_for "$arg")"
+          if [ -n "$identifier" ]; then
+            new_args+=("--identifier" "$identifier")
+          fi
+        fi
         new_args+=("$copy")
         copies+=("$copy|$arg")
         idx=$((idx + 1))

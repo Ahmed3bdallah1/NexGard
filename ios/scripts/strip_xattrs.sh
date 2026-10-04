@@ -32,7 +32,18 @@ ditto --norsrc "$APP" "$tmp/App.app"
 clean_tree "$tmp/App.app"
 
 if [ "${PLATFORM_NAME}" = "iphonesimulator" ]; then
-  /usr/bin/codesign --force --sign - --timestamp=none "$tmp/App.app"
+  entitlements="${CODE_SIGN_ENTITLEMENTS:-}"
+  case "$entitlements" in
+    /*) ;;
+    "") entitlements="" ;;
+    *) entitlements="${SRCROOT}/${entitlements}" ;;
+  esac
+  if [ -n "$entitlements" ] && [ -f "$entitlements" ]; then
+    /usr/bin/codesign --force --sign - --timestamp=none --entitlements "$entitlements" "$tmp/App.app" \
+      || /usr/bin/codesign --force --sign - --timestamp=none "$tmp/App.app"
+  else
+    /usr/bin/codesign --force --sign - --timestamp=none "$tmp/App.app"
+  fi
 fi
 
 rm -rf "$APP"
